@@ -1,4 +1,4 @@
-"""PFC input filter: X-capacitor study for tube_power 5.2.
+"""PFC input filter: X-capacitor study for tube_power 5.2 (stages 18d / 18e: C86 / C117 1 uF, C38 680 nF).
 
 Ladder (5.2 netlist, sheet 05): mains (LISN) - R27 / RL1 (relay closed) - C86 - CM1 - C38 - CM4 - C117 - boost chokes.
 The differential inductance of CM1 / CM4 and the parasitic R / ESR come from the 5.1 bench sweep and its fitted model in
@@ -54,7 +54,8 @@ def r_discharge_max(c_total):
 
 
 CASES = [
-    ("5.2 now 680n / 470n / 680n", 680e-9, 470e-9, 680e-9),
+    ("5.1 as built 680n / 680n / 680n", 680e-9, 680e-9, 680e-9),
+    ("5.2 list before 18d 680/470/680", 680e-9, 470e-9, 680e-9),
     ("same total, equal 610n x 3", 610e-9, 610e-9, 610e-9),
     ("same total, C117 big 470/470/890", 470e-9, 470e-9, 890e-9),
     ("1u / 470n / 1u", 1.0e-6, 470e-9, 1.0e-6),

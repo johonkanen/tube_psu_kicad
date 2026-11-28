@@ -204,6 +204,20 @@ starved_thermal 2, 0 unconnected, 0 clearance, 0 dangling, 0 shorts; `check_next
   retreats locally to 1.2 mm), the GND via in the F.Cu DHB_CURRENT pour (2 mm of pour left south of it). A place
   closer to pin 11 was not found (stage 7 list).
 
+## Stage 18e: C38 470nF → 680 nF (as fitted on 5.1), R4–R6 120k → 110k (2026-11-28)
+
+The owner's 5.1 board has **680 nF** at C38 (an X2 bought from Mouser, part number not recorded); the 470 nF of the
+parts list was never fitted, so the fitted model in `simulation/hVHDL_ode/misc` (680 nF × 3) is the 5.1 board as built
+and the stage-18d note about the mismatch is resolved. Value-only, procedure of stage 18d (`update_board_parts.py C38 R4
+R5 R6`, 8 field changes, the board diff is those lines only).
+
+* **C38** → 680 nF X2, **no LCSC part, status consigned**: the owner fits the 5.1 part by hand (the CM1 / CM4 outlines
+  are about 5.8 mm apart at C38, the same position as on 5.1, so the 5.1 part fits). Footprint unchanged.
+* **R4, R5, R6** → **110k, UNI-ROYAL 1206W4F1103T5E, C17904** (10 633 in stock): 2.68 µF through 330 kΩ, 60 V after
+  1.49 s (230 V), 1.62 s (264 V), **1.94 s** (264 V, every cap +20 %); 70 mW per resistor at 264 Vrms.
+* Ripple into the mains at 140 kHz against 5.1 as built (−67.6 dB): 18d −3.1 dB, **18e −7.5 dB** (`x_cap_study.py`).
+* Fab: C38 leaves the BOM / CPL and goes into `HAND_ASSEMBLY.md` group 3 (fit before CM1 / CM4; note in `jlc_fab.py`).
+
 ## Stage 18d: X capacitors C86 / C117 680n → 1 µF, R4–R6 180k → 120k (2026-11-28)
 
 Owner decision 2026-11-28 after the PFC input-filter study (CHANGES_5_2.md 6.11). Value-only change, procedure of stage
@@ -217,8 +231,8 @@ the board diff is those 10 property lines and nothing else), so `check_creepage.
   at C117 and measures the current into a differential LISN. Redistributing the present 1.83 µF changes ≤ 1 dB; only the
   total helps, and the footprints limit it (C86 / C117 11.5 mm wide, C38 6 mm). 1 µF / 470 nF / 1 µF: **−7.6 dB** at
   140 kHz. Absolute figures above ≈ 200 kHz are not credible (choke self-capacitance and layout coupling are not in
-  the model); the relative gain at the switching frequency is. Note: the fitted model uses 680 nF for the middle cap, the
-  5.1 / 5.2 parts list has C38 = 470 nF.
+  the model); the relative gain at the switching frequency is. The fitted model's 680 nF middle cap is what the 5.1 board has
+  fitted (stage 18e).
 * **C86, C117** → **TDK B32923C3105M026, C125439** (1 µF ±20 % X2 305 VAC, JLC extended, 1481 in stock 2026-11-28,
   $0.57): max 11.0 × 20.5 × 26.5 mm (TDK data sheet p 5), inside the 11.5 mm outline; resolves the "body size to verify"
   note of the 680n Dongtong part.

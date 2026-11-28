@@ -92,10 +92,9 @@ No orientation to check (0 and 180 degrees are the same part); only that each si
 * `C_Disc_D12.5mm_W5.0mm_P7.50mm`: 5 parts (top 5, bottom 0)
 * `C_Rect_L13.0mm_W5.0mm_P10.00mm_FKS3_FKP3_MKS4`: 2 parts (top 2, bottom 0)
 * `C_Rect_L26.5mm_W11.5mm_P22.50mm_MKS4`: 2 parts (top 2, bottom 0)
-* `C_Rect_L26.5mm_W6.0mm_P22.50mm_MKS4`: 1 part (top 1, bottom 0)
 * `R_0508`: 4 parts (top 1, bottom 3)
 * `R_0603`: 76 parts (top 18, bottom 58)
 * `R_0805`: 31 parts (top 8, bottom 23)
 * `R_1206`: 44 parts (top 11, bottom 33)
 
-67 rows to tick + 273 non-polarised two-pin parts = 340 CPL rows.
+67 rows to tick + 272 non-polarised two-pin parts = 339 CPL rows.

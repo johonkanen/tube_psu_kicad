@@ -1180,6 +1180,8 @@ def generate(out):
         "GND HT_6V3 HT_GND IN1 IN2 N15V_OUT N80V_OUT P15V_OUT P400V P5V_OUT PE SEC_GND":
             "faston blade terminals (2 x 1 pins, 5.0 mm, drill 1.4 mm). Fit them before the tall parts.",
         "R27": "Ohmite TWW10 47 Ω 10 W radial (TWW10J47RE), not stocked at JLC: consign. No polarity. Stands upright.",
+        "C38": "680 nF X2 film, 22.5 mm pitch: the owner's part as fitted on the 5.1 board (Mouser; stage 18e). No "
+               "polarity. It stands between CM1 and CM4 (outlines about 5.8 mm apart): fit it before the two chokes.",
         "Q5 Q6": "C2M0160120D TO-247-3 (obsolete at Wolfspeed: 5.1 spares, or C3M0160120D, same pin-out 1 G / 2 D / "
                  "3 S, tab = drain). **0.25 mm insulating pad** under the tab (live, drain). Tab against the primary "
                  "plate.",
@@ -1220,7 +1222,7 @@ def generate(out):
         ("1. Not fitted", ["C10 C26"]),
         ("2. SMD by hand (before any through-hole part)", ["DB1"]),
         ("3. Low through-hole parts", ["GND HT_6V3 HT_GND IN1 IN2 N15V_OUT N80V_OUT P15V_OUT P400V P5V_OUT PE SEC_GND",
-                                       "R27"]),
+                                       "R27", "C38"]),
         ("4. Heatsink-mounted semiconductors - fit the plates first", ["Q5 Q6", "SICD1 SICD2", "Q7 Q19", "Q8 Q21"]),
         ("5. Magnetics (last: tallest and heaviest)", ["L1 L2", "TR1", "TR2", "TR3", "WP1 WP2 WP3 WP4"]),
         ("6. Mounting hardware", ["H1 H2 H3 H4 H6 H7 H8"]),

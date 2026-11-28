@@ -47,8 +47,10 @@ Read first: this file, `kicad_next/review/RESOLUTIONS.md` (status of every shoul
   bench sweep fit: 19 µH DM per CM choke, ESR 0.1 Ω). Only total X capacitance helps; **C86 / C117 → 1 µF TDK
   B32923C3105M026 (C125439)**, C38 stays 470n (6 mm footprint): −7.6 dB PFC ripple into the mains at 140 kHz.
   **R4–R6 → 120k (C17908)** for the 2 s discharge with ±20 % caps (1.92 s worst case). CHANGES 6.11, README stage 18d.
-- Open: the fitted model uses 680 nF for the middle cap, parts list C38 = 470 nF (ask the owner what 5.1 has fitted).
-- Fab BOM / assembly drawings regenerated (Gerbers unchanged); `/mnt/c/dev/tube_psu_5v2_jlc` refreshed.
+- **Stage 18e**: the 5.1 board has 680 nF at C38 (owner's Mouser part), so the model is 5.1 as built. **C38 → 680 nF,
+  hand-fitted (no LCSC, HAND_ASSEMBLY group 3, before CM1 / CM4)**, R4–R6 → 110k (C17904, 1.94 s worst case).
+  −7.5 dB ripple into the mains at 140 kHz against 5.1 as built. CHANGES 6.12, README stage 18e.
+- Fab BOM / CPL / assembly drawings regenerated (Gerbers unchanged); `/mnt/c/dev/tube_psu_5v2_jlc` refreshed.
 
 ## Where the design stands
 
