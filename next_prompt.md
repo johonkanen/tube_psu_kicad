@@ -36,8 +36,10 @@ Read first: this file, `kicad_next/review/RESOLUTIONS.md` (status of every shoul
   still to run" line removed.
 - Owner will hand-solder the large parts and choose Q5 / Q6 / SICD1 / SICD2 on the bench (TO-247-3 G-D-S,
   TO-220-2 KA = pin 1 / tab cathode; DSC04C065 checked compatible). The plate is made after the parts are chosen, so
-  the package caliper check is no longer an ordering blocker. **Only remaining bare-board blocker: J2 mating height /
-  orientation against the card.** Then the order-time items (SMD-only assembly, rotation check, stock, stackup, DFM).
+  the package caliper check is no longer an ordering blocker. J2 mating
+  checked 2026-11-28 (position / pin 1 identical to 5.1, owner photo of the card in the 5.1 socket). **No bare-board
+  blockers left.** Fab set copied to `/mnt/c/dev/tube_psu_5v2_jlc`; owner checks JLC placement (`ROTATION_CHECK.md`), then
+  the order-time items (SMD-only assembly, stock, stackup, DFM).
 
 ## Where the design stands
 

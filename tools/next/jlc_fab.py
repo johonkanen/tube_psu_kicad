@@ -1276,8 +1276,8 @@ def generate(out):
            f"{len(tht_bom_refs)} parts: {' '.join(tht_bom_refs)} (README \"Through-hole parts in the BOM\"). If they "
            "are unticked at the order, fit them after group 3 here. Orientation as `ROTATION_CHECK.md` (electrolytics: "
            "+ on the square pad). Notes:", "",
-           "* **J2** (XKB X1321FV-2x25-C43D24, female 2 x 25, 1.27 mm): check mating height (4.3 mm insulator + card "
-           "pin length) and orientation / pin 1 against the control card's male right-angle header before soldering.",
+           "* **J2** (XKB X1321FV-2x25-C43D24, female 2 x 25, 1.27 mm): same position and pin 1 as on the 5.1 board "
+           "(mating checked 2026-11-28): the control card plugs in as on 5.1. Square pad = pin 1.",
            "* **J4** (UART 1 x 6, 2.54 mm): 1 ISO_UART_GND, 2 TXD in, 3 ISO_UART_GND, 4 RXD out, 5 ISO_UART_GND, "
            "6 UART_3V3 in. Pin 6 must be the far end's 3.3 V I/O supply and must always be connected (findings 04 F6).",
            "* **C102** (56 µF 250 V): + on ISO_GND, - on -100V BIAS (negative rail): the square pad is + as on every "

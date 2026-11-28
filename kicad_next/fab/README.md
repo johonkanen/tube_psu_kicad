@@ -240,7 +240,7 @@ The CPL position is the footprint anchor (what `kicad-cli pcb export pos` writes
    * C86 C117 (C2888216 MKP62-275V684KP22.5): X2 680n: generic brand, body size to verify
    * CM1 CM4 (C1534140 SCF20-05-550): LOW STOCK 20 (< 100): 10 boards max
    * ISO1 ISO2 (C528659 CA-IS3761LW): owner accepted 2026-11-24; VDE certificate scope for the LW (WB) not confirmed
-   * J2 (C2881768 X1321FV-2x25-C43D24): owner: check mating height / orientation against the card J1 (male right-angle 2x25 1.27 mm)
+   * J2 (C2881768 X1321FV-2x25-C43D24): mating checked 2026-11-28: position / pin 1 identical to 5.1, where the card J1 (male right-angle 2x25 1.27 mm) mates; socket height 4.3 mm vs the 5.1 socket may shift the card by about 1 mm
    * J4 (C492405 PZ254V-11-06P): stock / price not read
    * PWM2 (C17699638 ICE5AR0680AGXUMA1): user bought 10 pcs into the JLC parts stock (2026-11-19); JLC public stock 3. JLC package string BSOP-12-EP-300mil is wrong: PG-DSO-12 = SO-16 narrow body with two positions per side empty, no exposed pad (datasheet figure 39); footprint and CPL anchor (= body centre, 0.42 mm from the pad centroid because the pads are removed asymmetrically) are right - check pin 1 in the JLC preview against datasheet figure 3
    * R1 R14 R19 R20 (C2999547 FRC1206F4R99TS): 5 Ω -> 4.99 Ω (E96, -0.2 %)
