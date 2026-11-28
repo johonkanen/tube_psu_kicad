@@ -1553,7 +1553,7 @@
 				)
 			)
 		)
-		(property "Value" "180k"
+		(property "Value" "120k"
 			(at 0 1.83 270)
 			(layer "F.Fab")
 			(uuid "4b6f1202-61f7-421f-9e02-2ec93a740537")
@@ -1598,7 +1598,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17923"
+		(property "LCSC" "C17908"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20028,7 +20028,7 @@
 				)
 			)
 		)
-		(property "Value" "180k"
+		(property "Value" "120k"
 			(at 0 1.83 270)
 			(layer "F.Fab")
 			(uuid "1a678d59-da10-472e-ad5b-15e325f39a6a")
@@ -20073,7 +20073,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17923"
+		(property "LCSC" "C17908"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -37491,7 +37491,7 @@
 				)
 			)
 		)
-		(property "Value" "680n"
+		(property "Value" "1u"
 			(at 11.25 7 270)
 			(layer "F.Fab")
 			(uuid "0a9d2bbc-c2ab-43a4-ba94-76c6f575ea5f")
@@ -37536,7 +37536,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2888216"
+		(property "LCSC" "C125439"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -40050,7 +40050,7 @@
 				)
 			)
 		)
-		(property "Value" "180k"
+		(property "Value" "120k"
 			(at 0 1.83 270)
 			(layer "F.Fab")
 			(uuid "1d6bd4c3-4fa9-48cf-b5ca-d24250703479")
@@ -40095,7 +40095,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C17923"
+		(property "LCSC" "C17908"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -47289,7 +47289,7 @@
 				)
 			)
 		)
-		(property "Value" "680n"
+		(property "Value" "1u"
 			(at 11.25 7 270)
 			(layer "F.Fab")
 			(uuid "ca523964-0a17-459e-b846-5674760f96ad")
@@ -47334,7 +47334,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2888216"
+		(property "LCSC" "C125439"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

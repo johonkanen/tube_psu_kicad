@@ -141,8 +141,8 @@ No slot is narrower than JLC's minimum non-plated slot width. The slot outlines 
 ## Assembly
 
 * Board footprints 380 = 369 parts in `lib/jlc_parts_next.csv` + 11 board-only footprints (H1 H2 H3 H4 H6 H7 H8 WP1 WP2 WP3 WP4).
-* Parts by status: equivalent 202, exact 78, changed 60, consigned 21, missing 6, dnp 2.
-* In the BOM / CPL: **340 parts in 104 BOM lines (= LCSC numbers)** - top 118 (94 SMD + 24 THT), bottom 222 (222 SMD + 0 THT). JLC library type of the placed parts (CSV, checked 2026-11-17 ... 2026-11-24): basic 165 parts / 38 LCSC numbers, extended 175 parts / 66 LCSC numbers.
+* Parts by status: equivalent 200, exact 78, changed 62, consigned 21, missing 6, dnp 2.
+* In the BOM / CPL: **340 parts in 104 BOM lines (= LCSC numbers)** - top 118 (94 SMD + 24 THT), bottom 222 (222 SMD + 0 THT). JLC library type of the placed parts (CSV, checked 2026-11-17 ... 2026-11-28): basic 165 parts / 38 LCSC numbers, extended 175 parts / 66 LCSC numbers.
 * Not in the BOM / CPL: **29 parts** (missing 6, consigned 21, dnp 2) - `NOT_ASSEMBLED.md`.
 * 18 BOM lines cover parts with different value texts or footprint names that use the same JLC part (Comment / Footprint then list each text, separated by " / "): C106211, C12891, C14663, C15849, C1674, C17514, C1848, C21190, C22356719, C22775, C23140, C23630, C368302, C38523, C51890374, C528659, C575578, C6119856.
 * BOM: **one line per LCSC number** (the 5.1 tool `tools/jlc_bom.py` wrote one line per value / footprint / LCSC group; here a JLC part number never appears twice). Comment = schematic value, or the MPN where the CSV status is `changed` (as `tools/jlc_bom.py`).
@@ -162,7 +162,7 @@ No slot is narrower than JLC's minimum non-plated slot width. The slot outlines 
 | C38 | 1 | 470nF | C_Rect_L26.5mm_W6.0mm_P22.50mm_MKS4 | C3297747 | R46KN347000P1K | Top |
 | C64 C66 | 2 | 47n | C_Rect_L13.0mm_W5.0mm_P10.00mm_FKS3_FKP3_MKS4 | C3298405 | B32921C3473K289 | Top |
 | C65 C81 C82 C84 C85 | 5 | 2n2 | C_Disc_D12.5mm_W5.0mm_P7.50mm | C96522 | CS45-E2GA222M-NKA | Top |
-| C86 C117 | 2 | 680n | C_Rect_L26.5mm_W11.5mm_P22.50mm_MKS4 | C2888216 | MKP62-275V684KP22.5 | Top |
+| C86 C117 | 2 | 1u | C_Rect_L26.5mm_W11.5mm_P22.50mm_MKS4 | C125439 | B32923C3105M026 | Top |
 | C102 | 1 | 56u 250V | CP_Radial_D10.0mm_P5.00mm_H18mm | C22464691 | KCXE1802E560MF | Top |
 | CM1 CM4 | 2 | SCF20-05-550 | L_CommonMode_SCF20-05-550 | C1534140 | SCF20-05-550 | Top |
 | J2 | 1 | 2x25 SOCKET 1.27mm | PinSocket_2x25_P1.27mm_Vertical_XKB_X1321FV | C2881768 | X1321FV-2x25-C43D24 | Top |
@@ -230,14 +230,13 @@ The CPL position is the footprint anchor (what `kicad-cli pcb export pos` writes
 2. **Stock / price not read** for these LCSC numbers (CSV column `stock_at_check` empty) - look them up on the day of the order:
    * C105987 C1206N332J631T: C22 C41 C42 C49 (row dated 2026-11-23)
    * C492405 PZ254V-11-06P: J4 (row dated 2026-11-23)
-3. **All other stock figures are from 2026-11-17 ... 2026-11-24**, not from today: JLC's BOM page shows the current stock; parts flagged low in the review column below are the likely shortfalls.
-4. **Review notes of the CSV** for parts that are in the BOM (33 parts):
+3. **All other stock figures are from 2026-11-17 ... 2026-11-28**, not from today: JLC's BOM page shows the current stock; parts flagged low in the review column below are the likely shortfalls.
+4. **Review notes of the CSV** for parts that are in the BOM (31 parts):
    * AD1 AD2 (C74860 ADC121S101CIMF/NOPB): stock 276
    * C19 C30 (C913388 KCXE5002W680MF): stock 103
    * C22 C41 C42 C49 (C105987 C1206N332J631T): stock / price not read
    * C38 (C3297747 R46KN347000P1K): X2 body width vs 6 mm outline
    * C73 (C445674 C5750X6S2W225KT000N): 450 V MLCC on DC+ as designed (stock 758)
-   * C86 C117 (C2888216 MKP62-275V684KP22.5): X2 680n: generic brand, body size to verify
    * CM1 CM4 (C1534140 SCF20-05-550): LOW STOCK 20 (< 100): 10 boards max
    * ISO1 ISO2 (C528659 CA-IS3761LW): owner accepted 2026-11-24; VDE certificate scope for the LW (WB) not confirmed
    * J2 (C2881768 X1321FV-2x25-C43D24): mating checked 2026-11-28: position / pin 1 identical to 5.1, where the card J1 (male right-angle 2x25 1.27 mm) mates; socket height 4.3 mm vs the 5.1 socket may shift the card by about 1 mm

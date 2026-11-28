@@ -166,6 +166,7 @@ slot unchanged.
 | 6.8 | yes | **SICD1 / SICD2 footprint `tube_psu:TO-220-2_Vertical_AK` → `tube_psu_next_parts:TO-220-2_Vertical_KA`** (design review 2026-11-24, finding 13 F1, blocker). Wolfspeed C3D02060A data sheet Rev. 10 p 6: pin 1 = cathode, pin 2 = anode, case = cathode; the AK footprint named the pin-1 pad A, and since stage 4k the outlines face the heatsink plate, so a diode clamped tab-to-plate had its cathode on the PFC drain. The KA footprint names pin 1 (rect) K and pin 2 A (same drills / pads / model); the copper of the two pad sites was swapped (stage 16a, kicad_next/README.md): cathode on DC+, anode on PFC_DRAIN_1 / PFC_DRAIN_2. Schematic connectivity unchanged. **Fit the diodes tab to the plate; pin 1 / tab on the DC+ pad K** |
 | 6.9 | yes | **C69 100n → 1 µF X5R 50 V 0603** (Samsung CL10A105KB8NNNC, C15849, JLC basic, the part of C68 / C43 / C75 …: no new BOM line), owner decision 2026-11-24 (findings 04 F5, 13 F5), sheet 4. C69 is the **output** capacitor of REF1 (REF3325AIDBZR): datasheet pin 2 OUT – pin 3 GND (board: pad "3" Net-(REF1-VOUT) – GND of the Proteus-numbered `SOT-23_Proteus` footprint; the input capacitor is C68 1 µF on pin 1 IN = +3V3). TI SBOS392 allows **0.1 … 10 µF** on OUT; 100 nF X7R ±10 % could be 90 nF, 1 µF ±10 % (0.9 … 1.1 µF; X5R DC-bias loss at 2.5 V on a 50 V part negligible) sits inside the range with margin on both sides. U9 (TLV316) input is high impedance, the R110 / R3 divider and C128 are unchanged; slower REF start-up (the reference charges 1 µF through its current limit) is irrelevant at power-up. Board: value / LCSC fields only (stage 18a) |
 | 6.10 | yes | **R4, R5, R6 200k → 180k 1 % 1206** (UNI-ROYAL 1206W4F1803T5E, **C17923**, 200 V / 250 mW, JLC extended, LCSC stock 17 230 on 2026-11-24 (LCSC listing; JLC stock not read), same family as the 200k C17954), owner decision 2026-11-24 (open question of 6.5, findings 05 F5), sheet 5. Method as 6.5: X capacitance **1.83 µF** (C86 680n + C38 470n + C117 680n), discharge path IN2 → R4–R6 → RES_IN = **540 kΩ** (was 600 kΩ), with the 6 MΩ VAC divider in parallel **495 kΩ**. τ = **0.988 s** (0.907 s with the divider). Time to 60 V: from 325 V peak (230 Vrms) **1.67 s** (1.53 s with the divider); from 373 V peak (264 Vrms) **1.81 s** (1.66 s); with +10 % X capacitance at 264 Vrms **1.99 s** (1.82 s) – now inside 2 s in every case (200k: 2.01 / 2.21 s). Stress at 264 Vrms: 88 Vrms / 124 V peak per resistor (62 % of 200 V, unchanged: the three share the line voltage equally) and **43 mW** (17 % of 250 mW; 200k 39 mW); 130 mW for the three. Board: value / LCSC fields only (stage 18a) |
+| 6.11 | yes | **C86, C117 680n → 1 µF X2 305 VAC, TDK B32923C3105M026 (C125439); R4, R5, R6 180k → 120k 1 % 1206 (UNI-ROYAL 1206W4F1203T5E, C17908)** – owner 2026-11-28, stage 18d. PFC input-filter study `simulation/emi_filter/x_cap_study.py` on the 5.1 bench sweep and its fitted model (`simulation/hVHDL_ode/misc`: CM1 / CM4 differential inductance 19 µH + 0.2 Ω each, X-cap ESR 0.1 Ω; `fit_check.py`: within ±3 dB from 1 kHz to 200 kHz; ESL 20 nH assumed). PFC ripple current injected at C117, mains = differential LISN: at 140 kHz the ripple reaching the mains goes as the product C86 · C38 · C117, so redistributing a fixed total changes ≤ 1 dB; the total is limited by the footprints (C86 / C117 outline 11.5 mm wide, C38 6 mm) and the discharge time. 1 µF / 470 nF / 1 µF: **−7.6 dB** ripple into the mains at 140 kHz (−7.1 dB at 280 kHz), filter output impedance peak seen by the PFC 21 → 16 Ω (PFC |Rin| 98 Ω at 230 V / 540 W), reactive current 132 → 178 mA at 230 V. TDK B32921C…B32928C data sheet p 5: 1.0 µF / 22.5 mm max **11.0 × 20.5 × 26.5 mm**, lead 0.8 mm (1.2 mm holes), ±20 %. Discharge (method 6.5): X capacitance 2.47 µF (worst case +20 % / +10 %: 2.92 µF), R4–R6 = 360 kΩ (335 kΩ with the 6 MΩ VAC divider): 60 V after **1.50 s** from 230 Vrms, **1.62 s** from 264 Vrms, **1.92 s** at 264 Vrms with worst-case capacitance (1.42 / 1.53 / 1.81 s with the divider) – inside 2 s in every case (130k would give 2.08 s worst case). Per resistor at 264 Vrms: 88 Vrms / 124 V peak (62 % of 200 V) and **65 mW** (26 % of 250 mW), 194 mW for the three. Supersedes the values of 6.10. Board: value / LCSC fields only |
 | 6.b | doc | Stale statements corrected 2026-11-24: J4 1×4 text (README, NEXT_REVISION_PLAN, NEXT_REVISION 3b.5 now "5.1 only", sheet04.py docstring); NEXT_REVISION 4.5 / 4b: C61 = 100 nF behind U10A, 5V_MEAS τ 0.6 ms (findings 09 F4); README ERC 15 warnings / 3 ground_pin_not_ground (DRV5, DRV6, **DRV3** VSSA); DAB_SIMULATION.md heater resonant capacitor 13.2 nF C0G; NEXT_REVISION DRV3 row: Q11 high side / Q10 low side; PWM2 JLC package-string warning in the parts-table review column (appears in fab/README "Review notes", findings 01 F4); `.kicad_dru` H7 comment 5.18 → 5.08 mm (comment only). **Not done:** C10 / C26 DNP attribute on the board footprints – the schematic symbols are not DNP (the sheet generator does not set it) and a board-only DNP flag would be a parity difference; the fab files already leave them out (CSV status `dnp`, NOT_ASSEMBLED.md) |
 
 ## Isolation domains after phase 2
@@ -243,6 +244,7 @@ Parts: 5.1 315, 5.2 369; removed 12, added 66.
 | C67 |  |  | Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder -> Capacitor_SMD:C_1210_3225Metric |
 | C69 | 100n -> 1u |  |  |
 | C70 |  |  | Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder -> Capacitor_SMD:C_1210_3225Metric |
+| C86 | 680n -> 1u |  |  |
 | C89 |  |  | Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder -> Capacitor_SMD:C_1210_3225Metric |
 | C90 |  |  | Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder -> Capacitor_SMD:C_1210_3225Metric |
 | C91 |  |  | Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder -> Capacitor_SMD:C_1210_3225Metric |
@@ -251,6 +253,7 @@ Parts: 5.1 315, 5.2 369; removed 12, added 66.
 | C100 |  |  | Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder -> Capacitor_SMD:C_1210_3225Metric |
 | C101 |  |  | Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder -> Capacitor_SMD:C_1210_3225Metric |
 | C102 | UCS2G560MND9 -> 56u 250V |  | Capacitor_THT:CP_Radial_D10.0mm_P5.00mm -> tube_psu_next_parts:CP_Radial_D10.0mm_P5.00mm_H18mm |
+| C117 | 680n -> 1u |  |  |
 | CM1 |  |  | tube_psu:L_CommonMode_SCF20-05-550 -> tube_psu_next_parts:L_CommonMode_SCF20-05-550 |
 | CM4 |  |  | tube_psu:L_CommonMode_SCF20-05-550 -> tube_psu_next_parts:L_CommonMode_SCF20-05-550 |
 | D4 | ES1A -> ES1D |  |  |
@@ -292,9 +295,9 @@ Parts: 5.1 315, 5.2 369; removed 12, added 66.
 | Q21 | STF7N60M2 -> IPA60R280CFD7 |  |  |
 | R2 | 1k -> 100R |  |  |
 | R3 | 470 -> 1.96k |  |  |
-| R4 | 470k -> 180k |  |  |
-| R5 | 470k -> 180k |  |  |
-| R6 | 470k -> 180k |  |  |
+| R4 | 470k -> 120k |  |  |
+| R5 | 470k -> 120k |  |  |
+| R6 | 470k -> 120k |  |  |
 | R8 | 2.49R -> 1.37R |  |  |
 | R9 | 2.49R -> 1.37R |  |  |
 | R21 | 4m -> 5m |  | tube_psu:R_0508_1220Metric_KRL2012 -> tube_psu_next_parts:R_0508_1220Metric_KRL2012 |

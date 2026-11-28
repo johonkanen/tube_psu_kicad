@@ -41,6 +41,15 @@ Read first: this file, `kicad_next/review/RESOLUTIONS.md` (status of every shoul
   blockers left.** Fab set copied to `/mnt/c/dev/tube_psu_5v2_jlc`; owner checks JLC placement (`ROTATION_CHECK.md`), then
   the order-time items (SMD-only assembly, stock, stackup, DFM).
 
+## Session 2026-11-28: stage 18d, PFC input filter (value-only)
+
+- `simulation/emi_filter/` (`fit_check.py`, `x_cap_study.py`): 5.1 filter model from the hVHDL_ode submodule (`misc/`,
+  bench sweep fit: 19 µH DM per CM choke, ESR 0.1 Ω). Only total X capacitance helps; **C86 / C117 → 1 µF TDK
+  B32923C3105M026 (C125439)**, C38 stays 470n (6 mm footprint): −7.6 dB PFC ripple into the mains at 140 kHz.
+  **R4–R6 → 120k (C17908)** for the 2 s discharge with ±20 % caps (1.92 s worst case). CHANGES 6.11, README stage 18d.
+- Open: the fitted model uses 680 nF for the middle cap, parts list C38 = 470 nF (ask the owner what 5.1 has fitted).
+- Fab BOM / assembly drawings regenerated (Gerbers unchanged); `/mnt/c/dev/tube_psu_5v2_jlc` refreshed.
+
 ## Where the design stands
 
 - Fully routed: 0 unconnected, 0 shorts, 0 clearance, 0 dangling, 0 parity, 0 isolation violations; DRC 138 items

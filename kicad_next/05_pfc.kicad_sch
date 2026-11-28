@@ -4456,8 +4456,8 @@
 				)
 			)
 		)
-		(property "Value" "680n"
-			(at 136.82 100.33 0)
+		(property "Value" "1u"
+			(at 135.72 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4491,7 +4491,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C2888216"
+		(property "LCSC" "C125439"
 			(at 132.08 99.06 0)
 			(effects
 				(font
@@ -5192,8 +5192,8 @@
 				)
 			)
 		)
-		(property "Value" "680n"
-			(at 218.1 100.33 0)
+		(property "Value" "1u"
+			(at 217 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5227,7 +5227,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C2888216"
+		(property "LCSC" "C125439"
 			(at 213.36 99.06 0)
 			(effects
 				(font
@@ -7567,7 +7567,7 @@
 				)
 			)
 		)
-		(property "Value" "180k"
+		(property "Value" "120k"
 			(at 60.96 193.04 90)
 			(effects
 				(font
@@ -7602,7 +7602,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C17923"
+		(property "LCSC" "C17908"
 			(at 60.96 190.5 0)
 			(effects
 				(font
@@ -7653,7 +7653,7 @@
 				)
 			)
 		)
-		(property "Value" "180k"
+		(property "Value" "120k"
 			(at 73.66 193.04 90)
 			(effects
 				(font
@@ -7688,7 +7688,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C17923"
+		(property "LCSC" "C17908"
 			(at 73.66 190.5 0)
 			(effects
 				(font
@@ -7739,7 +7739,7 @@
 				)
 			)
 		)
-		(property "Value" "180k"
+		(property "Value" "120k"
 			(at 86.36 193.04 90)
 			(effects
 				(font
@@ -7774,7 +7774,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C17923"
+		(property "LCSC" "C17908"
 			(at 86.36 190.5 0)
 			(effects
 				(font
