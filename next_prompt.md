@@ -62,7 +62,7 @@ Read first: this file, `kicad_next/review/RESOLUTIONS.md` (status of every shoul
   channel zeros, AD1 / AD2 scales, heater P7S guard); fuse / mounting hardware / TR2 notes; **primary plate L
   brackets at H4 and H7** (nylon, insulating spacer under the feet, plate extended south to y ≈ 18.5, cut-out above
   the H4 countersunk screw; not H2 = UART island). Fab regenerated, `/mnt/c/dev/tube_psu_5v2_jlc` refreshed.
-- **At the order:** confirm PWM2 private stock (public 3, need 5); stock CM1 / CM4 20, C19 / C30 43; record the
+- PWM2: 10 pcs in the owner's private JLC stock (confirmed 2026-11-29; public 3). **At the order:** stock CM1 / CM4 20, C19 / C30 43; record the
   external mains fuse rating of the 5.1 amplifier.
 
 ## Where the design stands

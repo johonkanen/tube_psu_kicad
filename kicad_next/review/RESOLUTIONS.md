@@ -111,6 +111,6 @@ Checklists `kicad_next/review/preorder/P1 … P5`, findings in `preorder/finding
 (GO after order-form and document fixes; no blocker). Fixed in stage 18f (README): SMD-only assembly (`THT_BY_HAND`,
 P5 F1 / P4 F1), J2_PINOUT channel map / zeros / AD1-AD2 scales / heater P7S guard (P2 F1–F3, P1 F1), fuse and
 mounting-hardware notes (P3 F1, F3), TR2 statement (P3 F2 = 06 F6 above), stale lines (P2 F5, P4 F3 / F5, P1 F2,
-P5 F5). Owner additions: primary plate L brackets at H4 / H7 (not H2). Open at the order: PWM2 private stock
-(P5 F2); record the external mains fuse rating.
+P5 F5). Owner additions: primary plate L brackets at H4 / H7 (not H2). PWM2 private stock: 10 pcs, confirmed by
+the owner (P5 F2 closed). Open: record the external mains fuse rating.
 

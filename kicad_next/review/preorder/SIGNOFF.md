@@ -1,6 +1,6 @@
 # Pre-order sign-off: tube_power 5.2 (2026-11-29, commit 8c86a96 = stage 18e + checklists)
 
-**Status after stage 18f (same day):** item 1 done (SMD-only assembly, `THT_BY_HAND`); D1–D9 done except the external fuse rating (owner to record) and the C19 / C30 stock figure in the parts table (check on the day). Item 2 (PWM2 private stock) stays for the order. Owner addition: primary plate L brackets at H4 / H7 (README stage 18f).
+**Status after stage 18f (same day):** item 1 done (SMD-only assembly, `THT_BY_HAND`); D1–D9 done except the external fuse rating (owner to record) and the C19 / C30 stock figure in the parts table (check on the day). Item 2 closed: owner confirmed 2026-11-29 that the 10 PWM2 are in the private JLC stock. Owner addition: primary plate L brackets at H4 / H7 (README stage 18f).
 
 **Overall verdict: GO after the fixes listed below.** None of the five agents found a blocker in the copper, the
 schematic or the bare-board files. Everything below is either a decision to make in the order form or a document
@@ -34,7 +34,7 @@ What was confirmed:
 | # | Item | Source | Action |
 |---|---|---|---|
 | 1 | **Through-hole split.** The fab package puts 23 THT parts in the JLC BOM / CPL ("top 117 parts"). The owner's plan is SMD-only assembly with the large parts hand-soldered, and HAND_ASSEMBLY's order (DB1 first, C38 before CM1 / CM4) needs that. If JLC fits them, C117 (TDK, 11.0 mm max) covers 1.33 mm of DB1's west pads and DB1 can no longer be seated. | P5 F1, P4 F1 | **Decide:** SMD-only assembly. Untick the 23 THT lines, change the remark to "top 94" and list the 23 refdes as not placed. Regenerating the package with them excluded is cleaner. Either way, measure the 5.1 X-cap width: C86 / C117 overlap C84 / CM1 / R4–R6 and C64 / C66 at maximum size, the same geometry as on 5.1 |
-| 2 | **PWM2 (C17699638)** has public stock of 3; five boards need 5 | P5 F2 | Confirm the 10 pieces in your private JLC stock on the BOM page |
+| 2 | **PWM2 (C17699638)** has public stock of 3; five boards need 5 | P5 F2 | **Closed** – owner 2026-11-29: 10 pcs in the private JLC stock |
 
 ## Document fixes (no board change)
 
