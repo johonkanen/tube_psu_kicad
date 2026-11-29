@@ -52,6 +52,19 @@ Read first: this file, `kicad_next/review/RESOLUTIONS.md` (status of every shoul
   −7.5 dB ripple into the mains at 140 kHz against 5.1 as built. CHANGES 6.12, README stage 18e.
 - Fab BOM / CPL / assembly drawings regenerated (Gerbers unchanged); `/mnt/c/dev/tube_psu_5v2_jlc` refreshed.
 
+## Session 2026-11-29: pre-order verification, stage 18f (no copper change)
+
+- Five fresh-context agents ran `kicad_next/review/preorder/P1 … P5` on `8c86a96`: **no blocker**; sign-off
+  `kicad_next/review/preorder/SIGNOFF.md`. Creepage run of 2026-11-24 still valid (board diff since `21db0c2` is
+  values / DNP only).
+- Stage 18f (README): **SMD-only assembly** (`THT_BY_HAND` in `jlc_fab.py`, BOM / CPL top 94 + bottom 222, the 23 THT
+  parts with LCSC numbers in NOT_ASSEMBLED / HAND_ASSEMBLY); J2_PINOUT firmware fixes (ADC channel moves vs 5.1,
+  channel zeros, AD1 / AD2 scales, heater P7S guard); fuse / mounting hardware / TR2 notes; **primary plate L
+  brackets at H4 and H7** (nylon, insulating spacer under the feet, plate extended south to y ≈ 18.5, cut-out above
+  the H4 countersunk screw; not H2 = UART island). Fab regenerated, `/mnt/c/dev/tube_psu_5v2_jlc` refreshed.
+- **At the order:** confirm PWM2 private stock (public 3, need 5); stock CM1 / CM4 20, C19 / C30 43; record the
+  external mains fuse rating of the 5.1 amplifier.
+
 ## Where the design stands
 
 - Fully routed: 0 unconnected, 0 shorts, 0 clearance, 0 dangling, 0 parity, 0 isolation violations; DRC 138 items

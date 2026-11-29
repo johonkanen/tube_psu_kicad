@@ -1,5 +1,7 @@
 # Pre-order sign-off: tube_power 5.2 (2026-11-29, commit 8c86a96 = stage 18e + checklists)
 
+**Status after stage 18f (same day):** item 1 done (SMD-only assembly, `THT_BY_HAND`); D1–D9 done except the external fuse rating (owner to record) and the C19 / C30 stock figure in the parts table (check on the day). Item 2 (PWM2 private stock) stays for the order. Owner addition: primary plate L brackets at H4 / H7 (README stage 18f).
+
 **Overall verdict: GO after the fixes listed below.** None of the five agents found a blocker in the copper, the
 schematic or the bare-board files. Everything below is either a decision to make in the order form or a document
 fix.

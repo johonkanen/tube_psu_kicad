@@ -35,6 +35,7 @@ gap / temperature / leakage both ways, heatsinks.
 | 05 | F7 | Q9 schematic value 2n7000 | **fixed** – `867ed8c`: value BSS138 (schematic + board) |
 | 06 | F1 | HEATER_I sense tapped at the Q10 source via | **fixed** – stage 14a (`f51c950`): Kelvin tap at R30 |
 | 06 | F2 | SR window / frequency floor tuned on the 5.1 tank | **fixed (documents)** – `6f0e231`: SR window from ≤ 2.2 µs, f_min to ≈ 130 kHz, 13.2 nF C0G (J2_PINOUT.md firmware section). **Open:** TR2 leakage both ways (owner measurement) |
+| 06 | F6 | TR2 (reused 5.1 EF25) not reinforced as wound, board laid out for a reinforced PRI ↔ HEATER barrier | **accepted, documented** – stage 18f (pre-order P3 F2): as on 5.1 the barrier relies on the heater circuit being earth-referenced through the earthed secondary; README D6 row and stage 18f say so; a TIW / taped re-wind is not planned |
 | 06 | F3 | Q14_DRAIN (Q1 drain) copper narrower than 5.1 | **fixed** – stage 14d (`610762a`): tab vias 12 → 16 (width rule met) |
 | 07 | F1 | Primary HF commutation loop returns over 22.7 mm of In2 | **accepted by the owner** – no extra 100 nF on the DAB primary loop: loop measured equal or better than 5.1 (findings 11 F2) |
 | 07 | F2 | Ringing / snubber: DNP C / RC at the switch node suggested | **resolved by the part change** – stage 15d: the slope is inside the CFD7 rating; no switch-node capacitor footprints (owner) |
@@ -103,3 +104,13 @@ west), secondary plate south of Q8 / Q21 (keep-out "Q21 / Q8 to ISO2 under the h
 - Bench: TR3 Lm tuning for soft switching at light load, DAB zero-power phase offset and loop gain, ESL-compensation
   tuning of the current channels (5 mΩ), SR window and f_min of the heater LLC, DRV6 VDDB ringing, ISO2 / U11 outputs
   during DAB switching (CMTI margin, CHANGES 6.a).
+
+## Pre-order verification 2026-11-29 (five agents, `preorder/`)
+
+Checklists `kicad_next/review/preorder/P1 … P5`, findings in `preorder/findings/`, verdict in `preorder/SIGNOFF.md`
+(GO after order-form and document fixes; no blocker). Fixed in stage 18f (README): SMD-only assembly (`THT_BY_HAND`,
+P5 F1 / P4 F1), J2_PINOUT channel map / zeros / AD1-AD2 scales / heater P7S guard (P2 F1–F3, P1 F1), fuse and
+mounting-hardware notes (P3 F1, F3), TR2 statement (P3 F2 = 06 F6 above), stale lines (P2 F5, P4 F3 / F5, P1 F2,
+P5 F5). Owner additions: primary plate L brackets at H4 / H7 (not H2). Open at the order: PWM2 private stock
+(P5 F2); record the external mains fuse rating.
+

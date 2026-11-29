@@ -7,24 +7,34 @@ ball-named pins are unused on the control card.
 ## Firmware constants and bring-up cautions (5.2)
 
 Collected 2026-11-24 from the design review (kicad_next/review/findings, RESOLUTIONS.md) and the owner decisions of
-that day. All analog channels are referred to **+1V65_BIAS ≈ 1.642 V** (1.6554 V divider − 13.6 mV over R131;
-±14 mV tolerance, common to all channels: calibrate the zero at start-up); usable ADC input 0.04–3.26 V.
+that day. **Zero of each channel:** the four current channels and VAC_MEAS are referred to **+1V65_BIAS ≈ 1.642 V**
+(1.6554 V divider − 13.6 mV over R131; ±14 mV tolerance, common to these channels: calibrate the zero at start-up).
+**DC_LINK_MEAS, AUX_MEAS and 5V_MEAS are referred to GND (zero = 0 V)**: R17 / R12 / R134 go to GND; do not subtract
+the bias there (it would read DC+ about 328 V low; pre-order verification P2 F2). Usable ADC input 0.04–3.26 V.
 
-| Channel (J2, card ADC) | 5.2 scale | 5.1 / earlier value | Range (from the bias) | Source |
-|---|---|---|---|---|
-| VAC_MEAS (J2-47, ADB1) | **0.004 V/V** (4.0072 mV/V simulated) | 0.005 V/V | ≈ ±400 V peak (clips at ≈ 400 V peak = 283 Vrms) | R49 / R80 12k (CHANGES 4.3), findings 09 F1 |
-| DC_LINK_MEAS (J2-41, ADB4) | 0.0050 V/V | unchanged | full scale ≈ 652 V | FINDINGS 11.1 / 11.2 |
-| AUX_MEAS (J2-43, ADB3) | 0.17603 V/V | 5.1 unbuffered | full scale ≈ 18.5 V | FINDINGS 11.1 |
-| 5V_MEAS (J2-49, ADB0) | 0.4000 V/V | new | full scale ≈ 8.15 V | CHANGES 4b |
-| PFC_I1 / PFC_I2 (J2-42 ADA4 / J2-44 ADA3) | **9.71 A/V** (103.0 mV/A) | 12.13 A/V (4 mΩ) | −15.6 / +15.7 A | 5 mΩ shunts R93 / R21, CHANGES 6.2 |
-| DHB_I (J2-38, ADA6) | **4.40 A/V** (227.1 mV/A) | 5.50 A/V (4 mΩ) | −7.1 / +7.1 A | 5 mΩ shunt R83, CHANGES 6.2 |
-| HEATER_I (J2-45, ADB2) | **2.00 A/V** (499.2 mV/A) | 2.50 A/V (4 mΩ) | −3.2 / +3.2 A | 5 mΩ shunt R30, CHANGES 6.2 |
+**The ADC channel map changed against 5.1 (pre-order verification P2 F1).** Update the card's channel map before the
+first power-up with the PFC enabled. With the 5.1 firmware on 5.2, the PFC_I1 input (ADB3) reads AUX_MEAS ≈ 2.64 V, a
+phantom +9.7 A, and the DHB_I input (ADB6) reads GND = −7.2 A. Also update the card repository's
+`power_board_header.csv` (still the 5.1 map).
+
+| Channel (J2, card ADC) | Card ADC 5.1 → 5.2 | Zero | 5.2 scale | 5.1 / earlier value | Range | Source |
+|---|---|---|---|---|---|---|
+| VAC_MEAS (J2-47, ADB1) | ADB1 (unchanged) | bias | **0.004 V/V** (4.0072 mV/V simulated) | 0.005 V/V | ≈ ±400 V peak (clips at ≈ 400 V peak = 283 Vrms) | R49 / R80 12k (CHANGES 4.3), findings 09 F1 |
+| DC_LINK_MEAS (J2-41, ADB4) | ADB4 (unchanged) | **GND** | 0.0050 V/V | unchanged | 0 … ≈ 652 V | FINDINGS 11.1 / 11.2 |
+| AUX_MEAS (J2-43, ADB3) | **ADA5 (J2-40) → ADB3 (J2-43)** | **GND** | 0.17603 V/V | 5.1 unbuffered, same ratio | 0 … ≈ 18.5 V | FINDINGS 11.1 |
+| 5V_MEAS (J2-49, ADB0) | **new: ADB0** | **GND** | 0.4000 V/V | new | 0 … ≈ 8.15 V | CHANGES 4b |
+| PFC_I1 (J2-42, ADA4) | **ADB3 (J2-43) → ADA4 (J2-42)** | bias | **9.71 A/V** (103.0 mV/A) | 12.13 A/V (4 mΩ) | −15.6 / +15.7 A | 5 mΩ shunt R93, CHANGES 6.2 |
+| PFC_I2 (J2-44, ADA3) | ADA3 (unchanged) | bias | **9.71 A/V** | 12.13 A/V (4 mΩ) | −15.6 / +15.7 A | 5 mΩ shunt R21, CHANGES 6.2 |
+| DHB_I (J2-38, ADA6) | **ADB6 (J2-37) → ADA6 (J2-38)** | bias | **4.40 A/V** (227.1 mV/A) | 5.50 A/V (4 mΩ) | −7.1 / +7.1 A | 5 mΩ shunt R83, CHANGES 6.2 |
+| HEATER_I (J2-45, ADB2) | ADB2 (unchanged) | bias | **2.00 A/V** (499.2 mV/A) | 2.50 A/V (4 mΩ) | −3.2 / +3.2 A | 5 mΩ shunt R30, CHANGES 6.2 |
+| AD1 heater 6.3 V (SPI via ISO1, HT_SDATA) | unchanged | GND | 0.4533 V/V (6.3 V → 2.856 V), 12 bit, ref = VA 3.3 V (MIC5205) | same as 5.1 | 0 … 7.28 V | R54 / R55 / R121 / R122 (pre-order P2 F3) |
+| AD2 420 V (SPI via ISO2, CUK_SDATA) | unchanged | GND | 0.0050 V/V (420 V → 2.100 V), 12 bit, ref = VA 3.3 V | same as 5.1 | 0 … 660 V | R23 / R34 / R39 / R38, R118–R120 / R113 (pre-order P2 F3) |
 
 - **Current channels:** LMH6643 offset up to 7 mV over temperature = 1.4 A input-referred on every current channel
   (5 mΩ): zero-current calibration at start-up is required (ranges after an uncalibrated worst-case offset ±14.1 /
   ±5.6 / ±1.8 A). The ESL compensation caps were sized for 4 mΩ and over-compensate by about 25 % with 5 mΩ: tune on
-  the bench (slow over/undershoot = C too large). **HEATER_I** is a Kelvin tap at the shunt R30 since stage 14a (the
-  5.1 / early-5.2 tap at the Q10 source via read 12.5 mm of power track); its 0.16–0.18 % gain error is a calibration
+  the bench (slow over/undershoot = C too large). **HEATER_I** is a Kelvin tap at the shunt R30 pad 1, as on 5.1, since
+  stage 14a (the early-5.2 tap at the Q10 source via read 12.5 mm of power track); its 0.16–0.18 % gain error is a calibration
   item. Check the PFC range against the low-line DCM peak and the heater range against the LLC primary peak.
 - **DAB (Q7 / Q8 / Q19 / Q21 = IPA60R280CFD7 since 2026-11-24):** dead time **200 ns total, not above 200 ns** (was
   150 ns with the STF7N60M2); the UCC21520 DT of 100 ns is a hardware minimum, not added. TR3 Lm starts at ≈ 120 µH
@@ -41,6 +51,14 @@ that day. All analog channels are referred to **+1V65_BIAS ≈ 1.642 V** (1.6554
   current reverses (drain overshoot on Q1 / Q2). Measure TR2 leakage both ways first (simulation/llc/TR2_OPENMAGNETICS.md).
   The minimum frequency may have to go down to **≈ 130 kHz** (FHA: ≈ 137–159 kHz needed at 380–400 V with the higher
   leakage; the ZVS boundary is at 73–90 kHz); keep the 270 kHz start (findings 06 F2).
+  **Q10 / Q11 are IPD60R280P7S with a standard body diode** (Qrr 1.1 µC, trr 158 ns; 5.1 had IPA60R280CFD7 here,
+  0.29 µC / 77 ns): hard commutation of the body diode must never happen (pre-order verification P1 F1).
+  (1) **Capacitive-mode guard** (simulation/dab/DAB_SIMULATION.md §4): start high (270 kHz), raise the frequency on
+  HEATER_I over-current (cold heaters are 1/5–1/10 of the hot resistance), and treat a half-bridge current that does
+  not lag the switching edge (wrong HEATER_I sign at the edge) as a fault: raise f or stop.
+  (2) **Dead time for ZVS** ≥ 2 · Co(tr) · 400 V / I_m with Co(tr) 280 pF: **≈ 210 ns at 150 kHz, ≈ 390 ns at the
+  270 kHz start** (about 12 % more than the 5.1 parts needed; I_m from the TR2 Lm of findings 06 A9, so re-check once
+  TR2 is measured). Check the switch node at the 270 kHz start.
 - **5V_MEAS** time constant 0.6 ms (6 kΩ × 100 nF); **AUX** divider filter C61 = 100 nF (findings 09 F4).
 - **J4 (UART, isolated by U11):** pin 6 must be the far end's 3.3 V I/O supply and always connected (findings 04 F6).
 

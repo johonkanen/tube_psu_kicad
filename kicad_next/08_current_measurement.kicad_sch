@@ -3887,7 +3887,7 @@
 		)
 		(uuid "af857225-70bc-5c7f-8f15-8a6fa457ecd1")
 	)
-	(text "LMH6643 Vos <= 5 mV (7 mV over temperature) = 1.0 A (1.4 A) on 5 mOhm: zero-current offset calibrated at start-up (firmware)."
+	(text "LMH6643 Vos <= 3.4 mV at 25 C (7 mV over temperature) = 0.68 A (1.4 A) on 5 mOhm: zero-current offset calibrated at start-up (firmware)."
 		(exclude_from_sim no)
 		(at 76.2 201.93 0)
 		(effects

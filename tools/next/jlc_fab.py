@@ -74,6 +74,34 @@ ASM_BOT = NAME + "-assembly_bottom.pdf"
 OWNED = ("README.md", "NOT_ASSEMBLED.md", "ROTATION_CHECK.md", "HAND_ASSEMBLY.md", "ORDER_REMARK.md")
 MOUNT = re.compile(r"^H\d+$")
 MOUNT_DRILL = 3.0
+# Owner 2026-11-29 (pre-order verification P5 F1 / P4 F1): JLC assembles SMD parts only. Every through-hole part,
+# also those with an LCSC number, is left out of the BOM / CPL and fitted by the owner (HAND_ASSEMBLY.md order: DB1
+# first, then the low THT parts; C117 would otherwise cover DB1's pads).
+THT_BY_HAND = True
+# Owner 2026-11-29: the primary heatsink plate is held by L brackets at mounting holes (no board change). Geometry from
+# the board (KiCad x / y): plate x 6.40 ... 8.96 between the rows (back faces + 0.25 mm pads, stage 17b), parts on the
+# east face at y -66.1 ... -44.2 (Q7, Q19) and -29.2 ... 5.8 (SICD1, Q6). H2 is inside the isolated UART island
+# (ISO_UART_GND / UART_TXD 1.6 - 2.3 mm from the hole edge) and must not carry a part of the primary plate.
+PLATE_BRACKETS = (
+    "**Plate brackets (owner 2026-11-29): two L brackets, at H4 and H7, no board change.** Each bracket's upright leg "
+    "is screwed to the plate's **east face** where no part sits, and its foot runs **west under the plate**, so the "
+    "plate rests in the inner corner of the L and the foot hole lands on the mounting hole. "
+    "**H4** (5.84, -40.13): leg on the east face in the free gap y -44.2 ... -29.2 between Q19 and SICD1 (bracket "
+    "about 8 mm wide, centred on y -40.1); the hole is 3.1 mm west of the east face, i.e. under the plate, so the "
+    "plate has a **cut-out above the screw head** (y -43.6 ... -36.6, about 4 mm high) and the screw is a **nylon "
+    "M3 countersunk** (flush with the foot; a 5.5 mm pan head would touch the bend radius). "
+    "**H7** (3.37, 14.48): **extend the plate south to y about 18.5** (no top-side part at x 1.8 ... 14 between "
+    "y 5.8 and the board edge; L1 stands about 12.7 mm above the screw head), leg on the east face at y 10.5 ... "
+    "18.5; the hole is 5.6 mm west of the leg and the head lies west of the plate, so no cut-out; nylon M3 pan "
+    "head <= 6.0 mm. No hole near the north end (Q7): **not H2**, which is inside the isolated UART island "
+    "(ISO_UART_GND / UART_TXD 1.6 - 2.3 mm from the hole edge). "
+    "**Electrically the brackets change nothing**: nylon screw and standoff at H4 / H7 as before (primary copper is "
+    "3.4 - 3.6 mm from the hole edges, closer than an earthed 6 mm head allows), and **each foot on a nylon / "
+    "polyimide spacer at least the size of the foot** - the foot must not touch the solder mask, which is not "
+    "insulation and lies over DC+, PFC_DRAIN_1, GND and HV divider copper there. The plate and brackets stay "
+    "floating, insulated from the live tabs by the 0.25 mm pads (the plate potential is still an open item; earthing "
+    "it through H4 / H7 would need copper pulled back first). The plate then stands foot + spacer above the board, "
+    "which also lifts it off the exposed pads under the strip; drill the tab holes of the plate for that height.")
 
 # JLC limits (kicad_next/README.md "JLC manufacturing limits", multilayer 1 oz; slot widths from
 # jlcpcb.com/capabilities/pcb-capabilities read 2026-11-23)
@@ -592,7 +620,7 @@ def generate(out):
     tht = {p["ref"] for p in g["pads"] if p["kind"] == "pth"}
     groups = collections.defaultdict(list)          # LCSC number -> refs: one BOM line per JLC part
     texts = collections.defaultdict(list)           # LCSC number -> (comment, footprint) of each ref
-    cpl, skipped = [], []
+    cpl, skipped, hand_tht = [], [], []
     for ref in sorted(set(fps) & set(parts), key=refkey):
         f, p = fps[ref], parts[ref]
         if p["footprint"] != f["fpid"]:
@@ -609,6 +637,9 @@ def generate(out):
             continue
         if f.get("no_bom") or f.get("no_pos"):
             problems.append(f"{ref}: has an LCSC number but is excluded from the BOM / position files on the board")
+        if THT_BY_HAND and ref in tht:
+            hand_tht.append(ref)
+            continue
         comment = p["mpn"] if p["status"] == "changed" else p["value"]     # as tools/jlc_bom.py
         groups[p["lcsc"]].append(ref)
         texts[p["lcsc"]].append((comment, f["fpid"].split(":", 1)[-1]))
@@ -726,8 +757,8 @@ def generate(out):
     order = {"missing": 0, "consigned": 1, "dnp": 2}
     na_rows = sorted(na.items(), key=lambda kv: (order.get(kv[0][0], 9), refkey(kv[1][0])))
     by_status = collections.Counter(parts[r]["status"] for r in fps if r in parts)
-    tht_jlc = collections.defaultdict(list)
-    for ref, *_ in cpl:
+    tht_jlc = collections.defaultdict(list)         # THT parts with an LCSC number: in the BOM, or fitted by hand
+    for ref in [c[0] for c in cpl] + hand_tht:
         if ref in tht:
             p = parts[ref]
             tht_jlc[(p["value"], fps[ref]["fpid"].split(":", 1)[-1], p["lcsc"], p["mpn"],
@@ -744,7 +775,17 @@ def generate(out):
            "not fitted (KiCad \"Do not populate\" on symbol and footprint since stage 18b; their top paste apertures "
            "stay in the stencil, which leaves small solder bumps on the bare pads - harmless).", "",
            md_table(["Status", "Refdes", "Qty", "Value", "Footprint", "Type", "Review", "Note (CSV)"],
-                    [(k[0], " ".join(refs), len(refs), k[1], k[2], k[3], k[4], k[5]) for k, refs in na_rows]), "",
+                    [(k[0], " ".join(refs), len(refs), k[1], k[2], k[3], k[4], k[5]) for k, refs in na_rows]), ""]
+    if hand_tht:
+        txt += ["## Through-hole parts with an LCSC number, fitted by the owner (SMD-only assembly)", "",
+                f"{len(hand_tht)} parts. JLC assembles SMD parts only (owner 2026-11-29, pre-order verification P5 F1): "
+                "these are left out of the BOM / CPL. Buy them with the LCSC numbers below (LCSC parts order or JLC "
+                "parts stock) and solder them in the order of `HAND_ASSEMBLY.md`.", "",
+                md_table(["Refdes", "Qty", "Value", "Footprint", "LCSC", "MPN", "Side"],
+                         [(" ".join(refs), len(refs), k[0], k[1], k[2], k[3], k[4]) for k, refs in
+                          sorted(tht_jlc.items(), key=lambda kv: refkey(kv[1][0]))]), ""]
+    txt += [
+           "## Board-only footprints (no part, not in the CSV)", "",
            "## Board-only footprints (no part, not in the CSV)", "",
            md_table(["Refdes", "Footprint"],
                     [(" ".join(r for r in board_only if fps[r]["fpid"] == fid), fid)
@@ -937,7 +978,8 @@ def generate(out):
       ", ".join(f"{t} {lib_types[t]} parts / {lib_lines[t]} LCSC numbers" for t in sorted(lib_types)) + ".")
     A(f"* Not in the BOM / CPL: **{len(skipped)} parts** (" +
       ", ".join(f"{s} {sum(1 for r in skipped if parts[r]['status'] == s)}" for s in ("missing", "consigned", "dnp")) +
-      ") - `NOT_ASSEMBLED.md`.")
+      ") - `NOT_ASSEMBLED.md`." + (f" Also not in the BOM / CPL: **{len(hand_tht)} through-hole parts with an LCSC "
+                                    "number** (SMD-only assembly, fitted by the owner; section below)." if hand_tht else ""))
     if multi:
         A(f"* {len(multi)} BOM lines cover parts with different value texts or footprint names that use the same JLC part "
           "(Comment / Footprint then list each text, separated by \" / \"): " + ", ".join(sorted(multi)) + ".")
@@ -952,10 +994,18 @@ def generate(out):
       "holes of the board are at the same coordinates in the PTH drill file. **Origin and Y direction of CPL, Gerbers "
       "and drill files agree.**")
     A("")
-    A("### Through-hole parts in the BOM (JLC solders these by hand / wave: extra cost, owner's decision)")
-    A("")
-    A(f"{n_tht_jlc} parts, {tht_pins} pins. To fit them yourself instead, delete their lines from `{BOM}` and `{CPL}` in "
-      "JLC's BOM page (untick) - do not edit the generated files.")
+    if THT_BY_HAND:
+        A("### Through-hole parts with an LCSC number: NOT in the BOM, fitted by the owner (SMD-only assembly)")
+        A("")
+        A(f"{n_tht_jlc} parts, {tht_pins} pins. Owner decision 2026-11-29 (pre-order verification P5 F1, P4 F1): JLC "
+          f"assembles the SMD parts only; `THT_BY_HAND` in `tools/next/jlc_fab.py` leaves these out of `{BOM}` and "
+          f"`{CPL}`. Reason: if JLC fitted C117 (TDK, up to 11.0 mm wide) before the hand-fitted DB1, it would cover "
+          "1.33 mm of DB1's west pads; `HAND_ASSEMBLY.md` fits DB1 first. Buy these with the LCSC numbers below.")
+    else:
+        A("### Through-hole parts in the BOM (JLC solders these by hand / wave: extra cost, owner's decision)")
+        A("")
+        A(f"{n_tht_jlc} parts, {tht_pins} pins. To fit them yourself instead, delete their lines from `{BOM}` and `{CPL}` in "
+          "JLC's BOM page (untick) - do not edit the generated files.")
     A("")
     A(md_table(["Refdes", "Qty", "Value", "Footprint", "LCSC", "MPN", "Side"],
                [(" ".join(refs), len(refs), k[0], k[1], k[2], k[3], k[4]) for k, refs in tht_rows]))
@@ -1026,7 +1076,11 @@ def generate(out):
     A(f"{n}. **Rotations and bottom-side convention not verified** (section above): tick off `ROTATION_CHECK.md` in JLC's "
       "placement preview before paying.")
     n += 1
-    A(f"{n}. **Through-hole parts in the BOM** ({n_tht_jlc} parts): decide whether JLC solders them (table above).")
+    if THT_BY_HAND:
+        A(f"{n}. **Buy the {n_tht_jlc} through-hole parts** of the table above (LCSC numbers) for hand assembly; JLC "
+          "places SMD parts only.")
+    else:
+        A(f"{n}. **Through-hole parts in the BOM** ({n_tht_jlc} parts): decide whether JLC solders them (table above).")
     n += 1
     if at_min or narrow:
         A(f"{n}. **Slots at JLC's minimum width**: {len(at_min)} slots are {fmt(JLC['slot'], 1)} mm wide" +
@@ -1071,8 +1125,7 @@ def generate(out):
       "Q19 / Q7 8.96 (KiCad x, mm). **Insulating pads only under Q5, Q6, SICD1, SICD2** (live tabs); Q19 / Q7 are "
       "FullPAKs and go on the plate without pad. With 0.25 mm pads the flat plate between the rows can be **2.34 mm "
       "(touching Q5 and Q6) to 2.56 mm (touching Q5, SICD1, Q19, Q7; Q6 leads pushed 0.22 mm)**, 2.5 mm suggested; "
-      "SICD2 stays 0.17 mm off the plate (lead flex). **Cut-out for the H4 screw head** (6 mm head / standoff at "
-      "(5.84, -40.13), plate side y -43.1 ... -37.1, at least 7 mm wide, or nylon head below the plate). **Notch at "
+      "SICD2 stays 0.17 mm off the plate (lead flex). " + PLATE_BRACKETS + " **Notch at "
       "C87** (0603 on F.Cu, body x 4.9 ... 6.5, y -60.2 ... -58.6, 0.9 mm high) is still needed: the west face of "
       "the plate is at x 6.15 ... 6.4 there. Exposed F.Cu under the plate strip (x 6.15 ... 9.3): pad 1 of C87 "
       "(+3V3), pads 2 / 4 of DB1 (DC+ / GND), pad 1 of C73 (DC+) - as on 5.1 for DB1 / C73; the rest of the strip is "
@@ -1178,8 +1231,32 @@ def generate(out):
                "footprint, position and pad nets of the bench-verified 5.1 board. Under the primary heatsink strip "
                "(fab README open item: exposed DC+ / GND pads under the plate).",
         "GND HT_6V3 HT_GND IN1 IN2 N15V_OUT N80V_OUT P15V_OUT P400V P5V_OUT PE SEC_GND":
-            "faston blade terminals (2 x 1 pins, 5.0 mm, drill 1.4 mm). Fit them before the tall parts.",
+            "faston blade terminals (2 x 1 pins, 5.0 mm, drill 1.4 mm). Fit them before the tall parts. **The board has "
+            "no fuse (neither had 5.1): feed IN1 / IN2 only through the external slow-blow mains fuse in the inlet / "
+            "chassis** - input current up to 4.9 Arms at 115 V / 540 W, 2.5 Arms at 230 V; record the fuse fitted to "
+            "the 5.1 amplifier in README stage 18f (pre-order P3 F1).",
         "R27": "Ohmite TWW10 47 Ω 10 W radial (TWW10J47RE), not stocked at JLC: consign. No polarity. Stands upright.",
+        "J4": "UART 1 x 6, 2.54 mm: 1 ISO_UART_GND, 2 TXD in, 3 ISO_UART_GND, 4 RXD out, 5 ISO_UART_GND, 6 UART_3V3 in. "
+              "Pin 6 must be the far end's 3.3 V I/O supply and must always be connected (findings 04 F6).",
+        "J2": "XKB X1321FV-2x25-C43D24, female 2 x 25, 1.27 mm: same position and pin 1 as on the 5.1 board (mating "
+              "checked 2026-11-28): the control card plugs in as on 5.1. Square pad = pin 1.",
+        "C65 C81 C82 C84 C85": "2.2 nF Y2 disc capacitors. No polarity. Fit **before C86**: at the TDK's maximum width "
+                               "C86 reaches about 1.25 mm into C84's outline (pre-order P4 F1, same positions as 5.1) - "
+                               "lean C84 away from C86.",
+        "C64 C66": "47 nF film. No polarity. Fit **before C117** (about 0.5 mm outline overlap at maximum widths: lean "
+                   "them away from C117).",
+        "C86 C117": "1 µF X2 film TDK B32923C3105M026, 22.5 mm pitch, up to 11.0 mm wide (stage 18d). No polarity. Fit "
+                    "**after DB1, C64 / C66, C84 and R4 - R6**: C117 stands over DB1 (1.5 mm high). Compare with the X caps "
+                    "on the 5.1 board (same footprint positions) before soldering.",
+        "RL1": "Songle SRD-05VDC-SL-C relay; the 5-pin pattern fits one way only.",
+        "CM1 CM4": "SCF20-05-550 common-mode chokes (LCSC stock was 20 on 2026-11-29). No polarity mark needed (pattern "
+                   "as 5.1). Fit **after C38**, which stands between them.",
+        "C31 C32": "1500 µF 10 V electrolytics: + on the square pad.",
+        "C19 C30": "68 µF electrolytics: + on the square pad.",
+        "C102": "56 µF 250 V: + on ISO_GND, - on -100V BIAS (negative rail): the square pad is + as on every "
+                "electrolytic.",
+        "C28 C29 C37 C56": "82 µF 450 V bulk capacitors: + on the square pad (DC+). Tall (45 mm): fit after the low parts; "
+                           "C28 / C56 stand behind the control card as on 5.1.",
         "C38": "680 nF X2 film, 22.5 mm pitch: the owner's part as fitted on the 5.1 board (Mouser; stage 18e). No "
                "polarity. It stands between CM1 and CM4 (outlines about 5.8 mm apart): fit it before the two chokes.",
         "Q5 Q6": "C2M0160120D TO-247-3 (obsolete at Wolfspeed: 5.1 spares, or C3M0160120D, same pin-out 1 G / 2 D / "
@@ -1214,21 +1291,27 @@ def generate(out):
         "H1 H2 H3 H4 H6 H7 H8": "plain 3.0 mm NPTH mounting holes, no copper (stage 13c). **H2, H4, H7, H8: nylon screw "
                                 "and nylon standoff** (or nylon washers under head and standoff) - copper of other domains "
                                 "is closer than a metal 6 mm head allows; **no washer wider than 6.4 mm at H2** (J4 "
-                                "housing). H1, H3, H6: metal M3 allowed (they bond the board to the earthed chassis). "
-                                "**H4 head under the primary plate: cut-out in the plate** (y -43.1 ... -37.1 KiCad, "
-                                ">= 7 mm wide) or a nylon head below it.",
+                                "housing). H1, H3, H6: metal M3 allowed (they bond the board to the earthed chassis), **but "
+                                "only a round head and a round standoff of at most 6.0 mm diameter, no washer, no hex "
+                                "standoff** on either side: H6 is 3.212 mm from IN2 (limit 3.2) and H3 4.265 mm from the "
+                                "secondary (limit 4.2), measured from a 6 mm circle (pre-order P3 F3). "
+                                "**H4 and H7 also hold the primary plate's L brackets** (group 5 note: nylon "
+                                "countersunk M3 at H4 under the plate cut-out, nylon pan head at H7, an insulating "
+                                "spacer under each foot).",
     }
     groups_hand = [
         ("1. Not fitted", ["C10 C26"]),
         ("2. SMD by hand (before any through-hole part)", ["DB1"]),
         ("3. Low through-hole parts", ["GND HT_6V3 HT_GND IN1 IN2 N15V_OUT N80V_OUT P15V_OUT P400V P5V_OUT PE SEC_GND",
-                                       "R27", "C38"]),
-        ("4. Heatsink-mounted semiconductors - fit the plates first", ["Q5 Q6", "SICD1 SICD2", "Q7 Q19", "Q8 Q21"]),
-        ("5. Magnetics (last: tallest and heaviest)", ["L1 L2", "TR1", "TR2", "TR3", "WP1 WP2 WP3 WP4"]),
-        ("6. Mounting hardware", ["H1 H2 H3 H4 H6 H7 H8"]),
+                                       "J4", "J2", "C65 C81 C82 C84 C85", "C64 C66"]),
+        ("4. Mains filter, relay and electrolytics (in this order)",
+         ["C86 C117", "C38", "CM1 CM4", "RL1", "R27", "C31 C32", "C19 C30", "C102", "C28 C29 C37 C56"]),
+        ("5. Heatsink-mounted semiconductors - fit the plates first", ["Q5 Q6", "SICD1 SICD2", "Q7 Q19", "Q8 Q21"]),
+        ("6. Magnetics (last: tallest and heaviest)", ["L1 L2", "TR1", "TR2", "TR3", "WP1 WP2 WP3 WP4"]),
+        ("7. Mounting hardware", ["H1 H2 H3 H4 H6 H7 H8"]),
     ]
     covered = [r for _g, keys in groups_hand for k in keys for r in k.split()]
-    must = set(skipped) | set(board_only)
+    must = set(skipped) | set(board_only) | set(hand_tht)
     if sorted(covered, key=refkey) != sorted(must, key=refkey) or len(covered) != len(set(covered)):
         problems.append("HAND_ASSEMBLY.md groups do not cover the parts JLC does not place exactly once: "
                         f"missing {sorted(must - set(covered), key=refkey)}, extra {sorted(set(covered) - must, key=refkey)}")
@@ -1248,8 +1331,8 @@ def generate(out):
     HA = [f"# tube_power 5.2 - hand assembly sheet", "",
           f"Generated by `tools/next/jlc_fab.py` from `kicad_next/{NAME}.kicad_pcb` and `lib/jlc_parts_next.csv`; "
           "do not edit by hand. Stage 18c, findings 14 F5.", "",
-          f"Every part JLC does **not** place ({len(skipped)} parts without an LCSC number + {len(board_only)} board-only "
-          f"footprints), in soldering order. **The board has no silkscreen**: use the assembly drawings `{ASM_TOP}` "
+          f"Every part JLC does **not** place ({len(skipped)} parts without an LCSC number + {len(hand_tht)} through-hole "
+          f"parts with an LCSC number (SMD-only assembly) + {len(board_only)} board-only footprints), in soldering order. **The board has no silkscreen**: use the assembly drawings `{ASM_TOP}` "
           f"(top) and `{ASM_BOT}` (bottom, mirrored = seen from below) for the positions; they show the Fab outline, "
           "the pads with their numbers and the refdes. Directions below are top-view board directions (north = up "
           "in the drawing). Pin 1 of a through-hole footprint is the square / rectangular pad.", ""]
@@ -1268,13 +1351,15 @@ def generate(out):
             rows_h.append((" ".join(refs), len(refs), val, fpn, st, orient_txt, HAND_NOTES[k]))
         HA.append(md_table(["Refdes", "Qty", "Value", "Footprint", "Status", "Orientation", "Notes"], rows_h))
         HA.append("")
-        if title.startswith("4."):
+        if "Heatsink-mounted" in title:
             HA += ["Primary plate (stages 17a / 17b; nominal data-sheet lead-to-back distances, caliper check open): flat "
                    "plate 2.34 ... 2.56 mm thick between the rows (2.5 mm suggested), insulating pads only under Q5, Q6, "
-                   "SICD1, SICD2; notch at C87 and the H4 head cut-out (fab README open items). Clamp every part to its "
-                   "plate, then solder the leads, so no lead is stressed.", ""]
+                   "SICD1, SICD2; notch at C87 (fab README open items). Clamp every part to its plate, then solder the "
+                   "leads, so no lead is stressed.", "", PLATE_BRACKETS + " Fit the brackets and the plate before "
+                   "soldering the heatsink parts.", ""]
     tht_bom_refs = sorted((r for v in tht_jlc.values() for r in v), key=refkey)
-    HA += ["## Through-hole parts in the BOM (JLC fits them unless unticked)", "",
+    if not THT_BY_HAND:
+      HA += ["## Through-hole parts in the BOM (JLC fits them unless unticked)", "",
            f"{len(tht_bom_refs)} parts: {' '.join(tht_bom_refs)} (README \"Through-hole parts in the BOM\"). If they "
            "are unticked at the order, fit them after group 3 here. Orientation as `ROTATION_CHECK.md` (electrolytics: "
            "+ on the square pad). Notes:", "",
@@ -1291,11 +1376,11 @@ def generate(out):
     def slot_owner(s):
         x0, y0, x1, y1 = s["bounds"]
         best = None
-        for r in ("ISO1", "ISO2", "U11", "TR1"):
+        for r, dmax in (("ISO1", 8), ("ISO2", 8), ("U11", 8), ("TR1", 8), ("TR3", 25)):   # TR3: the L-slot by Q21 (P3 / P5)
             if r in fps:
                 fx, fy = fps[r]["x"], -fps[r]["y"]
                 d = math.hypot(max(x0 - fx, 0, fx - x1), max(y0 - fy, 0, fy - y1))
-                if d < 8 and (best is None or d < best[0]):
+                if d < dmax and (best is None or d < best[0]):
                     best = (d, r)
         return best[1] if best else None
 
@@ -1308,7 +1393,7 @@ def generate(out):
         if rest:
             what.append(f"{rest} {'other' if owners else ''} cut-out{'s' if rest > 1 else ''}".replace("  ", " "))
         slot_txt.append(f"{len(ss)} x {fmt(w, 2)} mm ({'; '.join(what)})")
-    na_txt = " ".join(sorted(skipped, key=refkey))
+    na_txt = " ".join(sorted(skipped + hand_tht, key=refkey))
     pcb_remark = (
         f"6-layer board, please use stackup JLC06161H-7628D (1.6 mm, outer 1 oz, inner 0.5 oz). Layer order: GTL = L1 "
         "(top), G1 = L2, G2 = L3, G3 = L4, G4 = L5, GBL = L6 (bottom); the Gerber X2 file attributes give the same "
@@ -1335,8 +1420,10 @@ def generate(out):
           "by hand\"** - one source, not repeated here. Below: the remark texts, ready to paste.", "",
           "## PCB order remark", "", "```text", pcb_remark, "```", "",
           "## PCBA order remark", "", "```text", pcba_remark, "```", "",
-          "If the THT parts in the BOM are unticked at the order (README \"Through-hole parts in the BOM\"), add their "
-          "refdes to the \"NOT to be placed\" sentence. Character count: PCB remark "
+          ("All through-hole parts are fitted by the owner (SMD-only assembly, `THT_BY_HAND`): they are in the \"NOT "
+           "to be placed\" sentence and in neither the BOM nor the CPL. " if THT_BY_HAND else
+           "If the THT parts in the BOM are unticked at the order (README \"Through-hole parts in the BOM\"), add their "
+           "refdes to the \"NOT to be placed\" sentence. ") + "Character count: PCB remark "
           f"{len(pcb_remark)}, PCBA remark {len(pcba_remark)} (JLC's remark field length limit was not checked).", ""]
     with open(os.path.join(out, "ORDER_REMARK.md"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(OR))

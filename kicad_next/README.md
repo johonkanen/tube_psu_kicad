@@ -204,6 +204,49 @@ starved_thermal 2, 0 unconnected, 0 clearance, 0 dangling, 0 shorts; `check_next
   retreats locally to 1.2 mm), the GND via in the F.Cu DHB_CURRENT pour (2 mm of pour left south of it). A place
   closer to pin 11 was not found (stage 7 list).
 
+## Stage 18f: pre-order verification fixes, SMD-only assembly, plate brackets (2026-11-29)
+
+Five fresh-context agents checked commit `8c86a96` against `kicad_next/review/preorder/P1 … P5`; findings and the
+sign-off are in `kicad_next/review/preorder/`. No blocker in copper, schematic or Gerbers. Fixes of this stage
+(no copper change, the board file is untouched):
+
+* **SMD-only assembly (P5 F1, P4 F1).** `THT_BY_HAND` in `tools/next/jlc_fab.py`: every through-hole part, also the
+  23 with an LCSC number (C19 C28 C29 C30 C31 C32 C37 C56 C64 C65 C66 C81 C82 C84 C85 C86 C102 C117 CM1 CM4 J2 J4
+  RL1), is out of the BOM / CPL (now 316 parts: top 94, bottom 222) and in `NOT_ASSEMBLED.md` (with the LCSC numbers
+  to buy) and `HAND_ASSEMBLY.md` (groups 3 / 4: discs and C64 / C66 before C86 / C117, C38 before CM1 / CM4, then the
+  electrolytics). If JLC fitted C117 (TDK, up to 11.0 mm wide) before the hand-fitted DB1, it would cover 1.33 mm of
+  DB1's west pads. At the TDK maximum width C86 reaches 1.25 mm into C84's outline, 0.78 mm into CM1's and 0.35 mm
+  into R4–R6, and C117 0.5 mm into C64 / C66 and over DB1 (1.5 mm high): the same positions as on 5.1, so compare
+  with the X caps fitted there; the stage-18d sentence "inside the 11.5 mm outline" holds for the own outline only.
+* **Primary plate brackets (owner).** L brackets at **H4** and **H7**, screwed to the plate's east face, foot under
+  the plate onto the hole; H4 needs a nylon countersunk M3 and a plate cut-out above it, H7 needs the plate extended
+  south to y ≈ 18.5. **Not H2** (inside the isolated UART island). Nylon screws and an insulating spacer under each
+  foot: the plate stays floating, the isolation analysis is unchanged. Full text: `PLATE_BRACKETS` in
+  `jlc_fab.py` → fab README open items and `HAND_ASSEMBLY.md` group 5.
+* **Mounting hardware (P3 F3):** metal M3 at H1 / H3 / H6 only with a round head and round standoff ≤ 6.0 mm, no
+  washer, no hex standoff (H6 → IN2 3.212 mm against 3.2, H3 → secondary 4.265 against 4.2).
+* **Fuse (P3 F1):** the board has no fuse (5.1 neither): IN1 / IN2 must be fed through the external slow-blow mains
+  fuse in the inlet / chassis (input up to 4.9 Arms at 115 V / 540 W). **Open: record the rating fitted to the 5.1
+  amplifier.**
+* **TR2 insulation (P3 F2, review 06 F6):** TR2 is the reused 5.1 EF25, not reinforced as wound
+  (`simulation/llc/TR2_OPENMAGNETICS.md`). The board keeps the 8.2 mm reinforced primary ↔ heater spacing, but the
+  safety of that barrier rests, as on 5.1, on the heater circuit being earth-referenced through the earthed secondary
+  (−100 V bias / ISO_GND tied to the chassis): a TR2 insulation fault goes to earth, not to an accessible part. A
+  TIW / taped re-wind would be needed for a true reinforced transformer (not planned).
+* **Firmware document (P2 F1 / F2 / F3, P1 F1):** `J2_PINOUT.md` now gives the ADC channel moves against 5.1 (DHB_I
+  ADB6 → ADA6, PFC_I1 ADB3 → ADA4, AUX ADA5 → ADB3, new 5V_MEAS ADB0), the zero of each channel (DC_LINK / AUX / 5V
+  referred to GND, not to the bias), the AD1 / AD2 scales, and the heater-LLC capacitive-mode guard and ZVS dead time
+  for the standard-diode IPD60R280P7S (≈ 210 ns at 150 kHz, ≈ 390 ns at 270 kHz).
+* **Stale lines:** sheet-8 note LMH6643 Vos 3.4 mV at 25 °C (schematic regenerated, text only); CHANGES 1.1
+  −15V_SEC; stage-16a PFC leg-2 loop 46.7 / 99.0 → 46.3 mm / 96.4 mm² after stage 17a; stage 17b left 2 vias (was 3)
+  on the DC+ F.Cu → B.Cu transition at C70 (0.8 / 0.4 at (17.6, −49.5) and 0.6 / 0.3 in the C70 pad; 1.7 A capacity
+  for ≈ 1.2 Arms, P4 F3); EMI model fit ±3 dB except +7.8 dB at the 3.3 kHz resonance and −3.8 dB at 200 kHz, and
+  `fit_check.py` compares the second sweep with node N04 (P1 F2); ORDER_REMARK names the TR3 slot.
+* **Not changed (notes, same as 5.1 or no action for this order):** PFC FETs driven at 15 V, PFC gate resistors 5 Ω
+  each way (P1 F7); Q8 without gate pull-down (P1 F4); 1 MΩ 0805 dividers at 93 % of 150 V (P2 F4); IN2 / PFC drains
+  on one layer at 1.29–1.86 × the current rule (P4 F2, thermal camera on the first board); no rule for hole / PE ↔
+  heater / UART (P3 F4). Stock on the day: PWM2 public stock 3 (owner's private stock 10), CM1 / CM4 20, C19 / C30 43.
+
 ## Stage 18e: C38 470nF → 680 nF (as fitted on 5.1), R4–R6 120k → 110k (2026-11-28)
 
 The owner's 5.1 board has **680 nF** at C38 (an X2 bought from Mouser, part number not recorded); the 470 nF of the
@@ -227,14 +270,14 @@ the board diff is those 10 property lines and nothing else), so `check_creepage.
 
 * **Study** (`simulation/emi_filter/`): `fit_check.py` compares the fitted model of the 5.1 filter in
   `simulation/hVHDL_ode/misc` (CM1 / CM4 differential inductance 19 µH + 0.2 Ω, X-cap ESR 0.1 Ω) with the two 5.1 bench
-  sweeps (±3 dB from 1 kHz to 200 kHz; the sweep has a floor above ≈ 300 kHz). `x_cap_study.py` injects the PFC ripple
+  sweeps (±3 dB from 1 kHz to 200 kHz except +7.8 dB at the 3.3 kHz resonance and −3.8 dB at 200 kHz; the sweep has a floor above ≈ 300 kHz). `x_cap_study.py` injects the PFC ripple
   at C117 and measures the current into a differential LISN. Redistributing the present 1.83 µF changes ≤ 1 dB; only the
   total helps, and the footprints limit it (C86 / C117 11.5 mm wide, C38 6 mm). 1 µF / 470 nF / 1 µF: **−7.6 dB** at
   140 kHz. Absolute figures above ≈ 200 kHz are not credible (choke self-capacitance and layout coupling are not in
   the model); the relative gain at the switching frequency is. The fitted model's 680 nF middle cap is what the 5.1 board has
   fitted (stage 18e).
 * **C86, C117** → **TDK B32923C3105M026, C125439** (1 µF ±20 % X2 305 VAC, JLC extended, 1481 in stock 2026-11-28,
-  $0.57): max 11.0 × 20.5 × 26.5 mm (TDK data sheet p 5), inside the 11.5 mm outline; resolves the "body size to verify"
+  $0.57): max 11.0 × 20.5 × 26.5 mm (TDK data sheet p 5), inside its own 11.5 mm outline (which overlaps the neighbours' outlines as on 5.1, stage 18f); resolves the "body size to verify"
   note of the 680n Dongtong part.
 * **R4, R5, R6** → **120k 1 % 1206, UNI-ROYAL 1206W4F1203T5E, C17908** (200 V, 250 mW, 100 056 in stock): 2.47 µF
   through 360 kΩ; 60 V after 1.50 s (230 V), 1.62 s (264 V), **1.92 s** (264 V, worst-case C 2.92 µF); 88 Vrms / 65 mW
@@ -492,7 +535,7 @@ the electrolytics) found no other reversal (table in `review/RESOLUTIONS.md`, 13
 | drain ↔ DC+ (smallest, outer) | 1.200 / 1.052 mm (D1 / D2; 1.052 = pad L1.1 ↔ SICD2.K) | 1.200 / 1.200 mm | |
 | drain ↔ GND (smallest, outer) | D1 2.63, D2 1.065 mm | D1 1.61, D2 1.065 mm (pad Q6.2 ↔ B.Cu GND pad, unchanged) | |
 | loop Q5.2 SICD1.A SICD1.K C73.1 C73.2 R93 Q5.3 (path / area, pad centres) | 52.6 mm / 66.1 mm² | **46.4 mm** / 74.5 mm² | 46.3 / 73.0 |
-| loop Q6.2 SICD2.A SICD2.K C73.1 C73.2 R21 Q6.3 | 50.5 mm / 60.7 mm² | **46.7 mm** / 99.0 mm² | 44.3 / 92.2 |
+| loop Q6.2 SICD2.A SICD2.K C73.1 C73.2 R21 Q6.3 | 50.5 mm / 60.7 mm² | **46.7 mm** / 99.0 mm² (46.3 / 96.4 after stage 17a) | 44.3 / 92.2 |
 
 The loop paths are now as 5.1 (the stage-4k path doubled back through the pad pair); the plan-view areas grew to the 5.1
 values because the polygon no longer crosses itself. No DC+ / drain copper on an inner layer (inner-layer copper
@@ -2794,7 +2837,7 @@ netlist). Count after phase 2: primary 156 nets (HV_PRIMARY 43, PRIMARY_LV 5, SI
 | Barrier | Grade | Working voltage (assumption) | Creepage | Clearance | Inner layers |
 |---|---|---|---|---|---|
 | Primary ↔ DAB secondary (TR3, TR1, ISO2, heatsink) | reinforced | 420V rail vs GND: 420 + 358·\|sin\| in the negative half-wave → **552 Vrms, 778 Vpk** (ISO_GND earthed through the amplifier chassis) | 2 × 5.52 = **11.1 mm** | **4.0 mm** | 11.1 mm |
-| Primary ↔ heater (TR2, ISO1) | reinforced | DC+ vs HT_GND: earthed 318 Vrms; at the −100 V bias DC+ − HT = 400 + 100 + GND(t), GND(t) = min(0, 358·sin) – the 100 V DC shift adds linearly, not in quadrature (√(318² + 100²) = 333 Vrms was wrong): **410 Vrms, 500 Vpk** (design review 2026-11-23) | basic 4.1 (400 / 500 V rows 4.0 / 5.0 interpolated) → 2 × 4.1 = **8.2 mm** (8.0 until stage 13d) | **4.0 mm** | 8.2 mm |
+| Primary ↔ heater (TR2, ISO1; TR2 itself not reinforced as wound, see stage 18f) | reinforced | DC+ vs HT_GND: earthed 318 Vrms; at the −100 V bias DC+ − HT = 400 + 100 + GND(t), GND(t) = min(0, 358·sin) – the 100 V DC shift adds linearly, not in quadrature (√(318² + 100²) = 333 Vrms was wrong): **410 Vrms, 500 Vpk** (design review 2026-11-23) | basic 4.1 (400 / 500 V rows 4.0 / 5.0 interpolated) → 2 × 4.1 = **8.2 mm** (8.0 until stage 13d) | **4.0 mm** | 8.2 mm |
 | Primary ↔ UART island (U11 CA-IS3721HW; Si8621BD in the plan) | reinforced, user-touchable | PC ground = earth: 318 Vrms | 6.4 → **8.0 mm** (plan target; own rules "PRI-UART …" since stage 13d) | **4.0 mm** | 8.0 mm |
 | DAB secondary ↔ UART | reinforced (ES3 to touchable) | 420 V DC → 420 Vrms | 2 × 4.2 = **8.4 mm** | 3.0 mm (1500 V transient behind reinforced insulation → 1.5 mm, margin) | 8.4 mm |
 | DAB secondary ↔ heater | functional (user 2026-11-17: heater tied to −100V BIAS or to signal ground via 100 Ω) | to 420V: up to 520 V; to ISO_GND / LV secondary: ≤ 115 V | **5.2 mm** to HV_SECONDARY, **1.5 mm** to SECONDARY_LV | 1.5 / 1.0 mm | 5.2 mm / – |

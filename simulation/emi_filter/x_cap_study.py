@@ -3,7 +3,8 @@
 Ladder (5.2 netlist, sheet 05): mains (LISN) - R27 / RL1 (relay closed) - C86 - CM1 - C38 - CM4 - C117 - boost chokes.
 The differential inductance of CM1 / CM4 and the parasitic R / ESR come from the 5.1 bench sweep and its fitted model in
 simulation/hVHDL_ode/misc (L 19 uH + 0.2 ohm per choke, ESR 0.1 ohm per X cap; checked by fit_check.py: within
-+-3 dB of the measurement from 1 kHz to 200 kHz). ESL is not visible in that sweep (floor above ~300 kHz): assumed.
++-3 dB of the measurement from 1 kHz to 200 kHz except +7.8 dB at the 3.3 kHz resonance peak and -3.8 dB
+at 200 kHz; 1.6 dB at 140 kHz). ESL is not visible in that sweep (floor above ~300 kHz): assumed.
 
 The PFC is a current source at the C117 node (the boost choke impedance is far above the filter impedance at fsw).
 Metric: current into the differential LISN (2 x [50 ohm || (50 uH + 5 ohm)]) per ampere of ripple current at C117,

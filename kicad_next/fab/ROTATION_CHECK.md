@@ -66,20 +66,6 @@ How to read the table:
 | [ ] | C58 | CP_Elec_5x5.4 | C2887274 | Bottom | 90 | 270 | 180 | 1 (Net-(D10-K)) | + (pad 1) **south** (0 / -2.2 mm) | south |
 | [ ] | C1 | CP_Elec_6.3x7.7_EEEFTE221XAP | C190724 | Top | 0 | 180 | 180 | 1 (15V) | + (pad 1) **west** (-2.25 / 0 mm) | - |
 | [ ] | C2 | CP_Elec_6.3x7.7_EEEFTE221XAP | C190724 | Top | 270 | 90 | 180 | 1 (15V_ISO_SEC) | + (pad 1) **north** (0 / 2.25 mm) | - |
-| [ ] | C102 | CP_Radial_D10.0mm_P5.00mm_H18mm | C22464691 | Top | 90 | 90 | 0 | 1 (ISO_GND) | + (pad 1) **south** (0 / -2.5 mm) | - |
-| [ ] | C19 | CP_Radial_D10.0mm_P5.00mm_H50mm | C913388 | Top | 180 | 180 | 0 | 1 (420V) | + (pad 1) **east** (2.5 / 0 mm) | - |
-| [ ] | C30 | CP_Radial_D10.0mm_P5.00mm_H50mm | C913388 | Top | 0 | 0 | 0 | 1 (420V) | + (pad 1) **west** (-2.5 / 0 mm) | - |
-| [ ] | C29 | CP_Radial_D12.5mm_P5.00mm_H45mm | C51890374 | Top | 0 | 0 | 0 | 1 (DC+) | + (pad 1) **west** (-2.5 / 0 mm) | - |
-| [ ] | C28 | CP_Radial_D12.5mm_P5.00mm_Proteus_H45mm | C51890374 | Top | 0 | 0 | 0 | 1 (DC+) | + (pad 1) **west** (-2.5 / 0 mm) | - |
-| [ ] | C37 | CP_Radial_D12.5mm_P5.00mm_Proteus_H45mm | C51890374 | Top | 0 | 0 | 0 | 1 (DC+) | + (pad 1) **west** (-2.5 / 0 mm) | - |
-| [ ] | C56 | CP_Radial_D12.5mm_P5.00mm_Proteus_H45mm | C51890374 | Top | 0 | 0 | 0 | 1 (DC+) | + (pad 1) **west** (-2.5 / 0 mm) | - |
-| [ ] | C31 | CP_Radial_D8.0mm_P3.50mm_H20mm | C432399 | Top | 0 | 0 | 0 | 1 (6V3) | + (pad 1) **west** (-1.75 / 0 mm) | - |
-| [ ] | C32 | CP_Radial_D8.0mm_P3.50mm_H20mm | C432399 | Top | 0 | 0 | 0 | 1 (6V3) | + (pad 1) **west** (-1.75 / 0 mm) | - |
-| [ ] | J4 | PinHeader_1x06_P2.54mm_Vertical | C492405 | Top | 0 | 0 | 0 | 1 (ISO_UART_GND) | pin 1 **north** (0 / 6.35 mm) | - |
-| [ ] | CM1 | L_CommonMode_SCF20-05-550 | C1534140 | Top | 0 | 0 | 0 | 1 (Net-(RL1-COM)) | pin 1 **north-west** (-6 / 7 mm) | - |
-| [ ] | CM4 | L_CommonMode_SCF20-05-550 | C1534140 | Top | 0 | 0 | 0 | 1 (/05 PFC/L1_PRI2) | pin 1 **north-west** (-6 / 7 mm) | - |
-| [ ] | J2 | PinSocket_2x25_P1.27mm_Vertical_XKB_X1321FV | C2881768 | Top | 0 | 0 | 0 | 1 (GND) | pin 1 **north** (-0.63 / 15.24 mm) | - |
-| [ ] | RL1 | Relay_Songle_SRD_5pin | C35449 | Top | 0 | 0 | 0 | 1 (Net-(RL1-COM)) | pin 1 **east** (7.12 / 0 mm) | - |
 
 ## Two-pin parts without polarity
 
@@ -89,12 +75,9 @@ No orientation to check (0 and 180 degrees are the same part); only that each si
 * `C_1206`: 27 parts (top 15, bottom 12)
 * `C_1210`: 11 parts (top 6, bottom 5)
 * `C_2220`: 5 parts (top 5, bottom 0)
-* `C_Disc_D12.5mm_W5.0mm_P7.50mm`: 5 parts (top 5, bottom 0)
-* `C_Rect_L13.0mm_W5.0mm_P10.00mm_FKS3_FKP3_MKS4`: 2 parts (top 2, bottom 0)
-* `C_Rect_L26.5mm_W11.5mm_P22.50mm_MKS4`: 2 parts (top 2, bottom 0)
 * `R_0508`: 4 parts (top 1, bottom 3)
 * `R_0603`: 76 parts (top 18, bottom 58)
 * `R_0805`: 31 parts (top 8, bottom 23)
 * `R_1206`: 44 parts (top 11, bottom 33)
 
-67 rows to tick + 272 non-polarised two-pin parts = 339 CPL rows.
+53 rows to tick + 263 non-polarised two-pin parts = 316 CPL rows.

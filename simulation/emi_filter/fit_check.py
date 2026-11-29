@@ -21,7 +21,7 @@ def model(f, L=(1.2e-3, 19e-6, 19e-6), RL=(0.5, 0.2, 0.2), C=(680e-9,)*3, ESR=(0
     v3 = v2*z3/(zl[2]+z3)
     return v1, v2, v3
 
-for fn, node in (("L1C1_resp.csv", 0), ("L1C1_resp_50k1M.csv", 1)):
+for fn, node in (("L1C1_resp.csv", 0), ("L1C1_resp_50k1M.csv", 0)):   # both sweeps are of node N04 (pre-order P1 F2)
     f, m, p = load(fn)
     v = model(f)[node]
     md = 20*np.log10(abs(v))
