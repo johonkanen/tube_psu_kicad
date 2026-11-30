@@ -3,14 +3,14 @@
 Ready-to-paste prompt for the next agent session. Replaced at the end of every phase or session, see
 PLAN.md section 9.
 
-State written 2026-11-24, end of the review-resolution session (tube_power 5.2, `kicad_next/`).
+State written 2026-11-30, after the pre-order verification and the documentation audit (tube_power 5.2, `kicad_next/`).
 
 ---
 
 Continue the tube_power 5.2 board in `/home/jari/dev/tube_psu_kicad` (`kicad_next/tube_psu_5_2.kicad_pcb`, 6 layers).
-Read first: this file, `kicad_next/review/RESOLUTIONS.md` (status of every should-fix finding of the twelve reviews),
-`kicad_next/review/README.md`, `kicad_next/CHANGES_5_2.md` section 6, `kicad_next/fab/README.md`, and the newest
-"Stage" sections at the top of `kicad_next/README.md` (18c … 15a).
+Read first: this file, `kicad_next/review/RESOLUTIONS.md` (status of every should-fix finding of the fourteen reviews
+and the pre-order verification), `kicad_next/review/preorder/SIGNOFF.md`, `kicad_next/CHANGES_5_2.md` section 6,
+`kicad_next/fab/README.md`, and the newest "Stage" sections at the top of `kicad_next/README.md` (18f … 15a).
 
 ## Session 2026-11-25 (status check only, no design change)
 
@@ -65,16 +65,31 @@ Read first: this file, `kicad_next/review/RESOLUTIONS.md` (status of every shoul
 - PWM2: 10 pcs in the owner's private JLC stock (confirmed 2026-11-29; public 3). **At the order:** stock CM1 / CM4 20, C19 / C30 43; record the
   external mains fuse rating of the 5.1 amplifier.
 
+## Session 2026-11-30 (documents only)
+
+- **J4 stays a plain 1x6 2.54 mm pin header** (owner; the far control board uses a KK-254 friction-lock header, the
+  harness is discrete wires). Its pin order 1 GND, 2 TXD in, 3 GND, 4 RXD out, 5 GND, 6 3V3 in is now the reference for
+  the amplifier's W18 serial link (tube_amplifier_kicad docs/interfaces.md 6.6): **do not change it without telling the
+  amplifier session.**
+- U11 cable-side supply from J4-6, CA-IS372x datasheet Version 1.08 (2024-12-17) table 7.9.2: ≈ 4.3 mA typ / 6.0 mA max
+  at 12 Mbit/s, ≈ 7 mA with the cable; VDDB 2.375–5.5 V; pin 6 always connected. Review 04 B1 / D4 and P2 A2 corrected
+  (rev C had 3.2 mA). Sent to the amplifier session.
+- Plate earthing discussed: floating (as documented) needs no change; earthing through the H4 / H7 brackets would need
+  copper pulled back ≥ 3.2 mm (board change); a separate PE wire needs rated pads and shoulder washers. Waiting on how
+  the 5.1 heatsink is connected.
+- Documentation audit by two agents; stale lines fixed across the documents.
+- Commits 8c86a96 … are local, not pushed.
+
 ## Where the design stands
 
 - Fully routed: 0 unconnected, 0 shorts, 0 clearance, 0 dangling, 0 parity, 0 isolation violations; DRC 138 items
   (courtyards_overlap 136, pth_inside_courtyard 2); gate `tools/next/check_next.sh` passes;
   `python3 tools/next/check_creepage.py` (four layer-split passes, ≈ 8 min) 0 violations after stage 17b. Acceptance bar: match the bench-verified 5.1 board and add creepage.
 - All fourteen design reviews done (`kicad_next/review/findings/` 01–14). Fixes on the board: stages 13a–13d,
-  14a–14h, 15a–15g, 16a–16b, 17a–17b, 18a–18c. **Stage 16a fixed a blocker found by review 13: SICD1 / SICD2 were reversed for a diode
+  14a–14h, 15a–15g, 16a–16b, 17a–17b, 18a–18f; pre-order verification P1–P5 GO (`review/preorder/SIGNOFF.md`). **Stage 16a fixed a blocker found by review 13: SICD1 / SICD2 were reversed for a diode
   clamped tab-to-plate (cathode on the PFC drain); new footprint `TO-220-2_Vertical_KA`, copper swapped. Boards must
   not be made from any revision before d3be2f7.** Stage 16b moved C102 clear of the H8 screw head. Stages 17a / 17b put the primary heatsink line on one flat plate (SICD2 pins x 3.40, Q19 / Q7 pins x 11.60, DRV5 group 0.85 mm west). Owner decisions of 2026-11-24, all in the design:
-  - 15a C141 100 nF at DRV6 VDDB; 15b R68 → six 73.2k 1206 (97 mW each); 15c R4–R6 200k (X-cap discharge 1.9 s), 18a R4–R6 180k (1.81 s at 264 V) and C69 1 µF at REF3325;
+  - 15a C141 100 nF at DRV6 VDDB; 15b R68 → six 73.2k 1206 (97 mW each); R4–R6 200k (15c) → 180k (18a) → 120k (18d) → **110k (C17904, 18e, X-cap discharge 1.94 s worst case)**; C69 1 µF at REF3325 (18a); C38 680 nF hand-fitted (18e);
   - 15d DAB FETs Q7 / Q8 / Q19 / Q21 → IPA60R280CFD7 (consigned from the owner's stock), TR3 gapped with tape,
     start Lm ≈ 120 µH (≈ 0.83 mm), DAB dead time 200 ns;
   - 15e shunts 5 mΩ KRL2012E-M-R005-F-T5 (scales PFC 9.71 / DAB 4.40 / heater 2.00 A/V);
@@ -84,7 +99,7 @@ Read first: this file, `kicad_next/review/RESOLUTIONS.md` (status of every shoul
     footprints.
 - Documents: TR1 winding specification consolidated at the top of `simulation/flyback/EEL19_DESIGN.md`; firmware
   constants and bring-up cautions in `kicad_next/J2_PINOUT.md`.
-- Fabrication set: `kicad_next/fab/` from `tools/next/jlc_fab.py` (regenerated after stage 18c with rotation check list, hand-assembly sheet, order remarks and assembly drawings; `--check` up to date).
+- Fabrication set: `kicad_next/fab/` from `tools/next/jlc_fab.py` (regenerated after stage 18f: SMD-only assembly, rotation check list, hand-assembly sheet, order remarks and assembly drawings; `--check` up to date; copy in `/mnt/c/dev/tube_psu_5v2_jlc`).
 - New one-shot board-edit helpers: `tools/next/s15_common.py` (add / replace footprints from the netlist) on top of
   `s14_common.py`; `tools/next/update_board_parts.py` now also empties an LCSC field the schematic leaves empty.
 
@@ -93,8 +108,9 @@ Read first: this file, `kicad_next/review/RESOLUTIONS.md` (status of every shoul
 1. Heatsink line (findings 12 F1, F3): **board side done** (stages 17a / 17b): SICD2 pins x 3.40, Q19 / Q7 pins
    x 11.60 (DRV5 group 0.85 mm west). Nominal back faces west Q5 6.15 / SICD2 5.99, east Q6 8.99 / SICD1 9.22 /
    Q19 / Q7 8.96; flat plate 2.34 - 2.56 mm with 0.25 mm pads under Q5 / Q6 / SICD1 / SICD2 only (README stage 17b).
-   Still open: the owner's caliper check of the three packages, plate cut-out at the H4 head, notch at C87, plate
-   potential and tab insulation (fab README open items).
+   Plate fastening specified in stage 18f (insulated L brackets at H4 / H7, H4 cut-out, plate extended south).
+   Still open: the owner's caliper check of the packages chosen, the plate drawing (fab README open items), notch at
+   C87, plate potential (floating as documented, or earthed by a separate PE wire) and tab insulation.
 2. **Update `simulation/dab/dab_spice.py` to the IPA60R280CFD7** (it still models the STF7N60M2; the CFD7 check in
    DAB_SIMULATION.md 2.9 is a scratch-run result) and re-run ZVS / losses, start-up and the ±2 % mismatch at
    Lm 120 µH / 200 ns.
@@ -102,7 +118,8 @@ Read first: this file, `kicad_next/review/RESOLUTIONS.md` (status of every shoul
    `HAND_ASSEMBLY.md`, `ORDER_REMARK.md` and the assembly drawings; rails / fiducials note and anchor list in the fab
    README; C10 / C26 DNP. **Left for the owner at the order:** tick off `ROTATION_CHECK.md` in JLC's placement preview
    (the rotation corrections and the bottom-side rule come from the common KiCad → JLC tools and are not verified),
-   decide the 24 THT parts in the BOM, the parts with status `missing`, paste the remarks, "confirm production file".
+   buy the 23 THT parts listed in `NOT_ASSEMBLED.md` (SMD-only assembly since stage 18f), check stock on the day,
+   paste the remarks, "confirm production file".
 4. Bench items once a board exists: listed at the end of RESOLUTIONS.md (TR3 Lm tuning, DAB phase offset / loop gain,
    ESL caps, heater SR window / f_min, DRV6 VDDB ringing, isolator outputs during DAB switching).
 
@@ -114,11 +131,11 @@ Read first: this file, `kicad_next/review/RESOLUTIONS.md` (status of every shoul
   (pin 1, tab) on the DC+ pad.
 - Q5 / Q6 (C2M0160120D) and SICD1 / SICD2 (C3D02060A) are obsolete at Wolfspeed: 5.1 spares, or C3M0160120D /
   C6D04065A (diode pin-out to check).
-- Caliper measurements: TR1 (EEL19 4+6) and TR3 (EC42) pin diameters and bobbin bases against the drills
-  (findings 01 F2, 14 F2).
+- TR1 bobbin base outline (pin diameters closed 2026-11-27, 14 F2).
 - L1 / L2 inductance; TR2 real turns (64 / 66), gap, winding temperature at 10 / 15 A, leakage both ways.
-- Heatsinks: outlines, potential, insulation (findings 10 F4).
-- J2 socket against the card: mating height (4.3 mm insulator + card pin length) and orientation / pin 1.
+- Heatsinks: outlines, insulation, **potential: is the 5.1 heatsink floating or earthed?** (findings 10 F4).
+- External mains fuse rating of the 5.1 amplifier (record it); C19 / C30 stock on the day (43 on 2026-11-29).
+- J2: only the socket body height (4.3 mm) may shift the card by about 1 mm (position / pin 1 checked 2026-11-28).
 - The CA-IS3761LW VDE certificate scope for the WB part.
 - The card's `power_board_header.csv`: J2-18 = J1-17 = ball R3 = DAB_DIS, 5.2 ADC map.
 

@@ -1,6 +1,6 @@
 # J2 control-card header (2 × 25, 1.27 mm) – tube_power 5.2 pin use
 
-Generated from the 5.2 schematic netlist (kicad-cli, 2026-11-20); the FPGA ball / card pin name is the
+Generated from the 5.2 schematic netlist (kicad-cli, 2026-11-20; re-checked against the netlist 2026-11-30); the FPGA ball / card pin name is the
 5.1 PDF name in `tools/next/sheets/sheet04.py` `J2_PINS`. The user confirmed 2026-11-20 that the
 ball-named pins are unused on the control card.
 
@@ -42,7 +42,7 @@ phantom +9.7 A, and the DHB_I input (ADB6) reads GND = −7.2 A. Also update the
   loop gain** (the larger Co(tr) and lower Lm change both). Light load: keep V(420V) / V(DC+) ≈ 21 / 20 (NEXT_REVISION
   2.7).
 - **DAB_DIS = J2-18 → card J1-17 = Ti60 ball R3** (card net J1_P17, direct HVIO; weak pull-up 25–67 kΩ during
-  configuration against R129 10k pull-down on the board). The "F16" in the pin table above and the "D15" of older notes
+  configuration against R129 10k pull-down on the board). The "F16" in the pin table below and the "D15" of older notes
   are the 5.1 PDF names, not the card ball (findings 04 F3). High = all four DAB gates off.
 - **Heater LLC:** resonant capacitors **13.2 nF C0G** (4 × 3.3 nF, no bias / temperature drift; 5.1 had about 12.5 nF of
   biased X7R). **Synchronous-rectifier conduction window: start at ≤ 2.2 µs and lengthen** while watching the secondary
@@ -60,7 +60,10 @@ phantom +9.7 A, and the DHB_I input (ADB6) reads GND = −7.2 A. Also update the
   270 kHz start** (about 12 % more than the 5.1 parts needed; I_m from the TR2 Lm of findings 06 A9, so re-check once
   TR2 is measured). Check the switch node at the 270 kHz start.
 - **5V_MEAS** time constant 0.6 ms (6 kΩ × 100 nF); **AUX** divider filter C61 = 100 nF (findings 09 F4).
-- **J4 (UART, isolated by U11):** pin 6 must be the far end's 3.3 V I/O supply and always connected (findings 04 F6).
+- **J4 (UART, isolated by U11; plain 1×6 2.54 mm header, owner 2026-11-30):** 1 GND, 2 TXD in, 3 GND, 4 RXD out,
+  5 GND, 6 3V3 in. This order is the reference for the amplifier's W18 serial link and must not change. Pin 6 must be
+  the far end's I/O supply (VDDB 2.375–5.5 V, ≈ 6 mA max at 12 Mbit/s, ≈ 7 mA with the cable, CA-IS372x Version 1.08;
+  ask the far end for ≥ 10 mA) and must always be connected (findings 04 F6).
 
 ## Free pins (12) – not connected on the 5.2 board
 

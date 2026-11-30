@@ -1,6 +1,6 @@
 # Pre-order sign-off: tube_power 5.2 (2026-11-29, commit 8c86a96 = stage 18e + checklists)
 
-**Status after stage 18f (same day):** item 1 done (SMD-only assembly, `THT_BY_HAND`); D1–D9 done except the external fuse rating (owner to record) and the C19 / C30 stock figure in the parts table (check on the day). Item 2 closed: owner confirmed 2026-11-29 that the 10 PWM2 are in the private JLC stock. Owner addition: primary plate L brackets at H4 / H7 (README stage 18f).
+**Status after stage 18f (same day):** item 1 done (SMD-only assembly, `THT_BY_HAND`); D1–D9 done except the external fuse rating (owner to record) and the C19 / C30 stock figure in the parts table (check on the day). Item 2 closed: owner confirmed 2026-11-29 that the 10 PWM2 are in the private JLC stock. Owner addition: primary plate L brackets at H4 / H7 (README stage 18f). 2026-11-30: J4 stays a plain 1×6 header (pin order = reference for the amplifier's W18 link); U11 side-2 current corrected to CA-IS372x Version 1.08 (≈ 6 mA max at 12 Mbit/s); documentation audit applied. Plate earthing open (floating as built).
 
 **Overall verdict: GO after the fixes listed below.** None of the five agents found a blocker in the copper, the
 schematic or the bare-board files. Everything below is either a decision to make in the order form or a document

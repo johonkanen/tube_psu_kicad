@@ -1,21 +1,22 @@
 # Design review 2026-11-24 – resolutions
 
-Status of every **should-fix / blocker finding** of the twelve reviews in `findings/` (01–11, 14), plus the checklist
+Status of every **should-fix / blocker finding** of the fourteen reviews in `findings/` (01–14), plus the checklist
 FAIL rows that the owner asked to track separately (07 B1). The findings files themselves are not edited. Stages
-13a–13d, 14a–14h, 15a–15g, 16a–16b, 17a–17b and 18a–18c are described in `kicad_next/README.md`; design changes are in
-`kicad_next/CHANGES_5_2.md` (section 6 for the 2026-11-24 owner decisions). State: 2026-11-24, after commit
-`867ed8c` (Part 2 documents) and this file.
+13a–13d, 14a–14h, 15a–15g, 16a–16b, 17a–17b and 18a–18f are described in `kicad_next/README.md`; design changes are in
+`kicad_next/CHANGES_5_2.md` (section 6 for the 2026-11-24 owner decisions). State: 2026-11-30 (after commit
+`04b3cc2` and the documentation audit of that day).
 
 Owner decisions (2026-11-24): mounting hardware at H2 / H4 / H7 / H8 is **nylon** (insulating); **no extra 100 nF on the
 DAB primary loop** (loop measured equal or better than 5.1, findings 11 F2); **isolators accepted** (CA-IS3761LW,
 CA-IS3721HW); **DAB FETs → IPA60R280CFD7** (stage 15d); **TR3 gapped with tape, Lm tuned on the bench**; no switch-node
-capacitor footprints. Open owner measurements: TR1 / TR3 pin diameters and bobbins, L1 / L2 inductance, TR2 turns /
-gap / temperature / leakage both ways, heatsinks.
+capacitor footprints. Open owner measurements: TR1 bobbin base outline (pin diameters closed 2026-11-27), L1 / L2 inductance, TR2 turns /
+gap / temperature / leakage both ways, heatsinks (potential: floating or earthed); external mains fuse rating;
+C19 / C30 stock on the order day.
 
 | Review | Finding | One line | Status |
 |---|---|---|---|
 | 01 | F1 | R68 −100V BIAS bleeder at 0.53–0.59 W in a 250 mW 1206, under C102 | **fixed** – stage 15b (`8606411`): 6 × 73.2k 1206 = 12.2k, 97 mW each, moved away from C102 |
-| 01 | F2 | TR1 bobbin pin diameter / base outline / base creepage not measured | **open** – owner measurement (calipers on the bought EEL19 4+6 bobbin); then footprint drills checked (also 14 F2) |
+| 01 | F2 | TR1 bobbin pin diameter / base outline / base creepage not measured | **partly closed** – pin diameters fit the drills (owner 2026-11-27, 14 F2); base outline / base creepage still unmeasured |
 | 01 | F3 | No single TR1 winding spec; Summary / 12.3 show the −5 V build | **fixed** – `fc38d55`: consolidated spec at the top of `simulation/flyback/EEL19_DESIGN.md`, 12.3 / 14.4 marked superseded |
 | 01 | F4 | Wrong JLC package string of PWM2 not in the order notes | **fixed** – `867ed8c`: warning in the parts-table review column, printed in `fab/README.md` review notes |
 | 02 | F1 | DRV6 VDDB (pin 11) without a capacitor near the pins | **fixed** – stage 15a (`7a1a153`): C141 100 nF X7R 0603 at pins 11 / 9 |
@@ -50,7 +51,7 @@ gap / temperature / leakage both ways, heatsinks.
 | 10 | F3 | Primary ↔ heater 410 Vrms → 8.2 mm | **fixed** – stage 13d (`07a9b1a`) |
 | 10 | F4 | Heatsink potentials and insulation not defined | **open** – owner (heatsinks: potential, insulation pads, mounting); checklist 12 |
 | 11 | F1 | DAB secondary switch node reaches Q8 drain through one via | **fixed** – stage 13a |
-| 14 | F1 | Rotations / polarity unverified, JLC polarity check needs silkscreen (blocker, PCBA) | **prepared, owner check open** – stage 18c: `ROTATION_FIX` from the common KiCad → JLC tools (SOT-23 / SOIC / TSSOP / VSSOP 270, CP_Elec 180; PG-DSO-12 / CP_Elec_5x5.4 by geometry), bottom rule 180 − rot + corr, `fab/ROTATION_CHECK.md` (67 parts, marker direction top view / seen from below). **Open:** tick it off in JLC's placement preview; none of the corrections is verified |
+| 14 | F1 | Rotations / polarity unverified, JLC polarity check needs silkscreen (blocker, PCBA) | **prepared, owner check open** – stage 18c: `ROTATION_FIX` from the common KiCad → JLC tools (SOT-23 / SOIC / TSSOP / VSSOP 270, CP_Elec 180; PG-DSO-12 / CP_Elec_5x5.4 by geometry), bottom rule 180 − rot + corr, `fab/ROTATION_CHECK.md` (67 parts at stage 18c, 53 since the SMD-only assembly of stage 18f, marker direction top view / seen from below). **Open:** tick it off in JLC's placement preview; none of the corrections is verified |
 | 14 | F2 | Transformer pin drills not confirmed (blocker, bare board) | **closed** – owner 2026-11-27: TR1 (EEL19) and TR3 (EC42) pins are square, diagonal just below the limits (≈ 0.7 / 0.8 mm for the 0.9 / 1.0 mm TR1 drills, ≈ 1.0 mm for the 1.2 mm TR3 drill); drills unchanged |
 | 14 | F3 | Three slots exactly 1.0 mm | **fixed** – stage 13b |
 | 14 | F4 | Fiducials / edge rails: none, not documented | **fixed (documents)** – stage 18c: fab README order parameters (no fiducials / rails → tooling holes, rails and fiducials added by JLCPCB, shipped with rails, 15 parts < 2.5 mm from the edge; no local fiducials needed, min pitch 0.65 mm), remark in `fab/ORDER_REMARK.md` |
@@ -58,8 +59,8 @@ gap / temperature / leakage both ways, heatsinks.
 | 14 | F6 | NPTH mounting-hole copper rings 0.25 mm | **fixed** – stage 13c (no copper ring) |
 | 14 | F7 | No ready-to-paste order remark | **fixed** – stage 18c: `fab/ORDER_REMARK.md` (PCB and PCBA remarks; form parameters referenced in the fab README) |
 | 14 | F10 (note) | C10 / C26 (dnp) not flagged DNP on the board | **fixed** – stage 18b: CSV status `dnp` → symbol dnp / not in BOM / not in position files (sheet generator), board footprints DNP / exclude from BOM / exclude from position files (`route_s18b_dnp.py`); parity 0; `jlc_fab.py` checks the agreement; paste apertures kept (harmless) |
-| 14 | F8 | README "anchor off centre" list wrong | **fixed** – stage 18c: pad bounding-box method, 25 parts (24 THT, TO-252 0.84 mm, LFPAK 0.36 mm) with the pad-box centre; PWM2 / SOT-23 removed from the list |
-| 12 | F1 | East-row tab faces not coplanar; a flat plate cannot touch Q19 / Q7 | **fixed on the board** – owner approval 2026-11-24, stages 17a / 17b: SICD2 pins x 3.09 → 3.40 (back face 5.99, 0.17 mm off Q5's plane), Q19 / Q7 pins x 12.75 → 11.60 (FullPAK back face 8.96 = SICD1 face 9.22 minus its 0.25 mm pad). Nominal back faces: west Q5 6.15 / SICD2 5.99, east Q6 8.99 / SICD1 9.22 / Q19 / Q7 8.96; flat plate 2.34 – 2.56 mm with 0.25 mm pads under Q5 / Q6 / SICD1 / SICD2 only (README stage 17b table). DRV5 group 0.85 mm west to make room for R26; DC+ entry, commutation loop and gate loops not worse (README stage 17b). **Open** – caliper check of the three packages (datasheet nominal values used), H4 head cut-out and C87 notch in the plate (fab README open items) |
+| 14 | F8 | README "anchor off centre" list wrong | **fixed** – stage 18c: pad bounding-box method, 25 parts (24 THT, TO-252 0.84 mm, LFPAK 0.36 mm) with the pad-box centre (since stage 18f only the 4 placed parts Q10 / Q11 / Q1 / Q2 remain, THT is hand-fitted); PWM2 / SOT-23 removed from the list |
+| 12 | F1 | East-row tab faces not coplanar; a flat plate cannot touch Q19 / Q7 | **fixed on the board** – owner approval 2026-11-24, stages 17a / 17b: SICD2 pins x 3.09 → 3.40 (back face 5.99, 0.17 mm off Q5's plane), Q19 / Q7 pins x 12.75 → 11.60 (FullPAK back face 8.96 = SICD1 face 9.22 minus its 0.25 mm pad). Nominal back faces: west Q5 6.15 / SICD2 5.99, east Q6 8.99 / SICD1 9.22 / Q19 / Q7 8.96; flat plate 2.34 – 2.56 mm with 0.25 mm pads under Q5 / Q6 / SICD1 / SICD2 only (README stage 17b table). DRV5 group 0.85 mm west to make room for R26; DC+ entry, commutation loop and gate loops not worse (README stage 17b). **Open** – caliper check of the three packages (datasheet nominal values used), H4 head cut-out (specified in stage 18f with the L brackets; plate still to be made) and C87 notch in the plate (fab README open items) |
 | 12 | F2 | C102 can overlaps a 6 mm screw head at H8 (0.12 mm; 7 mm washer 0.62 mm) | **fixed** – stage 16b: C102 1.25 mm west, can 1.04 mm clear of a 6 mm head and 0.54 mm of a 7 mm washer; TR1 slot-end pour keep-out gave up x 74.5…77.0, y 6.8…18.4 so the pours still reach the pads; C102.1 plane contact one spoke → three (both `starved_thermal` items gone, DRC 139 → 137). H8 keeps nylon hardware (pour edges at 6.27 mm). Washer check of the other holes in README stage 16b: H2 – J4 housing overlaps a 7 mm washer by 0.29 mm (**open**, owner: washer ≤ 6.4 mm at H2), H7 – L1 outline in plan only (toroid high above the board) |
 | 13 | F1 | SICD1 / SICD2 reversed when clamped tab-to-plate (C3D02060A pin 1 = cathode on the pad named A) (blocker) | **fixed** – stage 16a: footprint `TO-220-2_Vertical_KA` (pin 1 = K), copper of the two pad sites swapped (cathode on DC+, anode on the drain); DC+ island ↔ trunk F.Cu 1.34 → 2.48 mm neck (5.27 mm at x = 13), PFC_DRAIN_1 neck 2.78 → 3.13 mm, loops 52.6 / 50.5 → 46.4 / 46.7 mm (5.1 46.3 / 44.3). Fab open item: hold a C3D02060A over the sites before soldering. Orientation check of the other parts below |
 
@@ -112,5 +113,9 @@ Checklists `kicad_next/review/preorder/P1 … P5`, findings in `preorder/finding
 P5 F1 / P4 F1), J2_PINOUT channel map / zeros / AD1-AD2 scales / heater P7S guard (P2 F1–F3, P1 F1), fuse and
 mounting-hardware notes (P3 F1, F3), TR2 statement (P3 F2 = 06 F6 above), stale lines (P2 F5, P4 F3 / F5, P1 F2,
 P5 F5). Owner additions: primary plate L brackets at H4 / H7 (not H2). PWM2 private stock: 10 pcs, confirmed by
-the owner (P5 F2 closed). Open: record the external mains fuse rating.
+the owner (P5 F2 closed). Open: external mains fuse rating; C19 / C30 stock on the order day (43 on 2026-11-29); plate earthing (10 F4).
+
+**2026-11-30:** J4 stays a plain 1×6 pin header (owner); its pin order is the reference for the amplifier's W18 serial
+link. U11 side-2 supply re-read from CA-IS372x Version 1.08: ≈ 6 mA max at 12 Mbit/s (rev C 3.2 mA); findings 04 B1 /
+D4 and P2 A2 corrected in place.
 

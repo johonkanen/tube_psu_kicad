@@ -8,13 +8,20 @@ State: **phase 3 done (2026-11-18)** – footprints and 3D models for every part
 questions and the generated netlist diff 5.1 → 5.2: [CHANGES_5_2.md](CHANGES_5_2.md)); phase 1 (2026-11-17):
 6-layer board skeleton, stackup, JLC rules, net classes per isolation domain, creepage / clearance rules.
 
+**Current state (2026-11-30): routed and checked; pre-order sign-off GO** ([review/preorder/SIGNOFF.md](review/preorder/SIGNOFF.md)).
+Last stage 18f: SMD-only JLC assembly with every THT part hand-fitted (BOM 92 lines / 316 parts, top 94 / bottom 222,
+30 parts not assembled), fuse external, primary plate on insulated L brackets at H4 / H7 (floating as built). J4 stays
+a plain 1×6 header; its pin order is the reference for the amplifier's W18 serial link (2026-11-30). Open owner items:
+external fuse rating, C19 / C30 stock on the order day, plate earthing (floating or earthed: how is the 5.1 heatsink
+connected?), caliper check, L1 / L2 inductance, TR2 data. The stage sections below are a dated log, newest first.
+
 ## What is where
 
 | Path | Content | Made by |
 |---|---|---|
 | `kicad_next/tube_psu_5_2.kicad_pro` | project: ERC settings (as 5.1), net classes + netclass patterns (one per net), board minimums (JLC) | copied from 5.1 once; classes / rules by `tools/next/setup_project.py` |
 | `kicad_next/tube_psu_5_2.kicad_sch` + `01_…11_*.kicad_sch` | schematic (root + 11 sheets) | `tools/next/gen_schematic.py` (do not edit by hand while the scripts are the source) |
-| `kicad_next/tube_psu_5_2.kicad_pcb` | **the 5.2 board** (since 2026-11-20): placement of trial step 3 (all 375 footprints, slots, keep-outs, the kept 5.1 copper), 5.1 outline, H1–H8, 6 copper layers, JLC stackup; not routed yet | skeleton by `tools/next/make_board.py`, then `tools/next/promote_trial_board.py` (kipy) once from the step-3 trial board; **from here on edited in KiCad / by the routing (phase 5/6), only checked** |
+| `kicad_next/tube_psu_5_2.kicad_pcb` | **the 5.2 board** (since 2026-11-20): routed (first draft 2026-11-22, stages 7–18f); 380 footprints (369 parts + H1–H4 / H6–H8 / WP1–WP4; 375 at the trial-step-3 placement), slots, keep-outs, 5.1 outline, 6 copper layers, JLC stackup | skeleton by `tools/next/make_board.py`, then `tools/next/promote_trial_board.py` (kipy) once from the step-3 trial board; **from here on edited in KiCad / by the routing (phase 5/6), only checked** |
 | `kicad_next/tube_psu_5_2.kicad_dru` | custom rules: JLC limits, HV functional spacing, creepage / clearance between domains | by hand (this file is the source) |
 | `kicad_next/sym-lib-table`, `fp-lib-table` | `tube_psu_next` → `lib/tube_psu_next.kicad_sym` (used), `tube_psu` → `lib/tube_psu.kicad_sym` (5.1, reference); footprints `tube_psu` → `lib/tube_psu.pretty`, `tube_psu_next` → `lib/tube_psu_next.pretty`, `tube_psu_next_parts` → `lib/tube_psu_next_parts.pretty` | `gen_schematic.py` |
 | `tools/next/sheets/sheetNN.py`, `_common.py` | sheet scripts, copies of `tools/sheets/` (sheet scripts unchanged; `_common.py` redirects output, symbol library, CSVs) | phase 2 edits these |
@@ -109,7 +116,7 @@ checked for ordering. No part moved in this pass. PNGs of all six copper layers 
   one via shared by C67 pad 1 / C70 pad 1 (18.3, -48.5) and one by D10 pad A / R142 pad 2 (36.8, 3.2), and one each
   at AD1 pad 3, AD2 pad 3, C125 pad 2, C139 pad 1, C22 pad 1, C27 pad 1, C68 pad 2, C79 pad 2, C80 pad 2, C95 pads 1
   and 2, DRV2 pad 1, DRV5 pad 11, Q9 pad 1, Q10 pad 1, R103 pad 1, R128 pad 1, R142 pad 1, R21 pad 1, R51 pad 2,
-  R54 pad 2, R83 pad 1, R89 pad 1, U1 pad 4. Open: plugged vias at JLC or move them.
+  R54 pad 2, R83 pad 1, R89 pad 1, U1 pad 4. Open: plugged vias at JLC or move them (closed later: via-in-pad accepted on the JLC 6-layer process, ORDER_REMARK).
 * Tight spots that pass: round DRV5 (x -10 ... 20, y -60 ... -40) the In2 control bus (nine lanes, 0.152 mm gaps
   for the 0.15 mm inner rule) and the four In3 lanes in the 15V window (0.158 mm) are at the rule by design; the
   +1V65_BIAS via (13.0, -44.076) is 0.164 mm from the $HT_CS and SYNCH_2 lanes. None was nudged (each lane has a
@@ -121,7 +128,7 @@ checked for ordering. No part moved in this pass. PNGs of all six copper layers 
 * Heatsink footprint and height against C73 (12.5, -14.0) and C87 (5.7, -59.4) on F.Cu.
 * Measured body positions of L1 / L2.
 * Bobbin measurements of the transformers.
-* J2 pin 18.
+* J2 pin 18 (closed later: DAB_DIS = card J1-17 = ball R3, CHANGES 3.3).
 * TR2 dot / turns.
 
 
@@ -221,7 +228,9 @@ sign-off are in `kicad_next/review/preorder/`. No blocker in copper, schematic o
 * **Primary plate brackets (owner).** L brackets at **H4** and **H7**, screwed to the plate's east face, foot under
   the plate onto the hole; H4 needs a nylon countersunk M3 and a plate cut-out above it, H7 needs the plate extended
   south to y ≈ 18.5. **Not H2** (inside the isolated UART island). Nylon screws and an insulating spacer under each
-  foot: the plate stays floating, the isolation analysis is unchanged. Full text: `PLATE_BRACKETS` in
+  foot: the plate floats as built and the isolation analysis is unchanged. **Open (owner): floating or earthed plate,
+  waiting on how the 5.1 heatsink is connected**; earthing through H4 / H7 would first need the copper pulled back
+  ≥ 3.2 mm from those holes (board change), a separate PE wire needs rated pads and insulating shoulder washers. Full text: `PLATE_BRACKETS` in
   `jlc_fab.py` → fab README open items and `HAND_ASSEMBLY.md` group 5.
 * **Mounting hardware (P3 F3):** metal M3 at H1 / H3 / H6 only with a round head and round standoff ≤ 6.0 mm, no
   washer, no hex standoff (H6 → IN2 3.212 mm against 3.2, H3 → secondary 4.265 against 4.2).
@@ -2723,7 +2732,7 @@ ISO_GND, both outputs secondary) are each in one domain (`check_footprints.py` a
 | TR1 | `Transformer_EEL19_V_4+6_FlyLeads` | slot 1.2 × **28 mm** (y −10 … +18); **fly-lead holes moved 1.5 mm down to y 15.5** and the barrier pads without unused inner-layer rings (`remove_unused_layers`): the inner layers get no slot credit (11.1 mm straight-line rule) and FL_DC's barrel was 10.1 mm from pin 5's (now 11.2 mm). Surface path **12.86 mm** (supersedes the 13.18 mm of EEL19_DESIGN.md 12.6, which used exact circles and the old hole position) |
 | TR3 | `Transformer_EC42x15_2Slot_2x8_P5mm` | PCB creepage pin row ↔ row 37.6 mm – no slot. Added a **12 mm barrier keep-out** (rule area: no tracks / vias / pours on all six layers) under the divider (x −7 … +5). The core counts as primary and sits over the pin rows: secondary pin wraps ↔ core is a transformer item (3 tape layers on the secondary core plate or a core cap, DAB_TRANSFORMER.md 8) – Fab note in the footprint |
 | TR2 | (5.1 EF25, copied) | heater barrier 10.37 mm ≥ 8.0 – no slot |
-| heatsink | `tube_psu_next:Heatsink_Plate_Keepout_L120mm` | outline helper only: the 5.1 board has no bracket holes or pads (only H1–H8; H4 sits beside the TO row), so the plate footprint (120 × 3 mm, parameters in `HEATSINK`) with 4.0 mm / 11.1 mm keep-off lines to secondary copper (plate = primary / earthed); board-only, no BOM / CPL. Bracket feet and holes come out of the placement |
+| heatsink | `tube_psu_next:Heatsink_Plate_Keepout_L120mm` | outline helper only: the 5.1 board has no bracket holes or pads (only H1–H8; H4 sits beside the TO row), so the plate footprint (120 × 3 mm, parameters in `HEATSINK`) with 4.0 mm / 11.1 mm keep-off lines to secondary copper (plate assumed at primary potential or earth for the keep-off; as built it floats on insulated L brackets at the existing holes H4 / H7, stage 18f; earthing open); board-only, no BOM / CPL |
 | C19/C30, C102, C29, C28/C37/C56, C31/C32 | `tube_psu_next_parts:CP_Radial_…_H50mm / _H18mm / _H45mm / _Proteus_H45mm / D8 _H20mm` | library pads, 3D model with the real height |
 | DB1, CM1/CM4, R21/R30/R83/R93, RL1, terminals, TR2 | `tube_psu_next_parts:<5.1 name>` | 5.1 pads unchanged, 3D model added |
 | PWM2 | `tube_psu_next_parts:PG-DSO-12_3.9x9.9mm_P1.27mm` | ICE5AR0680AG (2026-11-19): KiCad SOIC-16 narrow with SO-16 pads 5, 6, 11, 12 removed, renumbered 1–12 (datasheet figure 39: e 1.27, b1 3.81 mm = pin 4 → 5); DRAIN 5–8 ↔ CS 4 / NC 9 copper gap 3.21 mm; stock SOIC-16 3D model (16 leads drawn) |
@@ -2739,8 +2748,8 @@ TR3 31.5, TR1 29.2, R27 26 (library model), TO-247 25.4, CM1/CM4 25. R27 (TWW10,
 
 *Pin diameters done (owner 2026-11-27, findings 14 F2): the EEL19 and EC42 square pins fit the 0.9 / 1.0 / 1.2 mm drills.*
 **Still to confirm with calipers** (then change the generator constants and rerun): EEL19 4+6 bobbin base
-outline (15.8 × 22.5 is 5+5 data), pin diameter (drills 1.0 / 0.9 mm), seated height and the real base
-creepage between the rows; EC42 set: pin diameter (drill 1.2), base 46 × 40, core depth, seated height and
+outline (15.8 × 22.5 is 5+5 data), seated height and the real base
+creepage between the rows; EC42 set: base 46 × 40, core depth, seated height and
 the core-plate height above the board at the secondary pins (≥ 4.0 mm clearance or tape); toroids L1 / L2: body
 position relative to the RM8 holes on the built board (photo estimate ±3 mm), OD / width with the winding; EF25
 (TR2) height; TBS bridge height; heatsink plate size from the placement.
@@ -2803,9 +2812,9 @@ starting values; phase 6 sizes the power paths from the currents (D5 copper).
 ## Isolation domains and creepage / clearance (D6)
 
 Domains are found from the schematic by `setup_project.py` (flood fill from GND / ISO_GND / HT_GND, not
-through the barrier parts TR1, TR2, TR3, ISO1, ISO2; no other part bridges two domains in the 5.1
+through the barrier parts TR1, TR2, TR3, ISO1, ISO2 (and U11 since phase 2); no other part bridges two domains in the 5.1
 netlist). Count after phase 2: primary 156 nets (HV_PRIMARY 43, PRIMARY_LV 5, SIGNAL 108; after the ICE5AR0680AG change and NR 2.8; since routing stage 3c 158 nets: HV_PRIMARY 43, PRIMARY_LV 5, SIGNAL 110), DAB secondary 42
-(HV_SECONDARY 14, SECONDARY_LV 28), heater 22, UART island 12 (ground ISO_UART_GND, barrier U11), PE 1.
+(HV_SECONDARY 14, SECONDARY_LV 28), heater 22, UART island 12 at phase 2, 9 since 2026-11-19 (ground ISO_UART_GND, barrier U11), PE 1.
 
 ### Basis
 

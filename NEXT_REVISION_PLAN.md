@@ -1,5 +1,11 @@
 # Next revision (tube_power 5.2) – implementation plan
 
+**Status 2026-11-30: phases 1–6 done** (board fully routed and reviewed, stages in
+[kicad_next/README.md](kicad_next/README.md)); **phase 7:** fab package ready (`kicad_next/fab`, SMD-only JLC assembly),
+pre-order sign-off GO ([kicad_next/review/preorder/SIGNOFF.md](kicad_next/review/preorder/SIGNOFF.md)), not yet ordered.
+The plan below is kept as written; parts and tools it names were later superseded where marked (current parts:
+[kicad_next/CHANGES_5_2.md](kicad_next/CHANGES_5_2.md)).
+
 Status 2026-11-18: **phase 1 done** (kicad_next/ fork, 6-layer skeleton, stackup, rules – see
 [kicad_next/README.md](kicad_next/README.md)); **phase 2 done** (schematic changes, ERC clean – see
 [kicad_next/CHANGES_5_2.md](kicad_next/CHANGES_5_2.md)); phases 3–7 not started. **What** changes is in
@@ -31,7 +37,7 @@ Decided by the user 2026-11-17:
 | D1 | DAB transformer | **Option B, 20:21** (leakage ≈ 41 µH, φ ≈ 24° at 400 W, gap by a tape spacer under all legs: starting target Lm ≈ 120 µH with the CFD7 FETs (≈ 0.83 mm, `gap_for_lm`), tuned on the bench for soft switching at light load (owner 2026-11-24; CHANGES_5_2 2.1 / 6.6; was Lm ≈ 200 µH with STF7N60M2, before that gap 0.35 mm / Lm ≈ 300 µH)), L3 removed – NR 2.1 |
 | D2 | Current amplifiers | **LMH6643** difference amplifiers (NR 4.10b), INA241A not used; shunt-ESL compensation via balanced feedback caps (NR 4.11) |
 | D3 | Mechanics | **Board outline and mounting holes unchanged.** The DAB TO-220 row (Q7/Q8/Q19/Q21) sits on a bent aluminium plate that is rebuilt to match, so the row may move; the control card next to it is tightly packed (keep J2 and give the card more room, not less). The PFC parts (Q5/Q6 TO-247, SICD1/2 TO-220-2) are on the **same** plate (its left part), so the whole power row may move with the new bracket. The heater LLC TO-220s (Q10/Q11) have no heatsink: free to move or become SMD |
-| D4 | Flyback controller | **iW1819-00** – NR 1.5 |
+| D4 | Flyback controller | **ICE5AR0680AG** (was iW1819-00, then ICE5AR4780BZS) – NR 1.5 |
 | D5 | Copper | **1 oz top and bottom, 0.5 oz inner** |
 | D6 | Isolation | **Primary to secondary reinforced** (all isolated domains below). ISO_GND is always earthed (via the amplifier); the mounting screws are bonded to the earthed chassis (basic 3.2 / 4.2 mm around the holes); the heater is tied to the −100 V bias or signal ground via 100 Ω |
 
@@ -45,7 +51,7 @@ between layers):
 | Primary | GND (mains-referenced), DC+ 400 V, AC1/AC2, 15V, 5V, +3V3 | – | functional: HV nets 1.2 mm outer / 0.5 mm inner |
 | DAB secondary | ISO_GND, 420V, 15V_ISO_SEC, 5V_ISOL, −80 V | TR3, TR1, ISO2 | **reinforced** (D6): 552 Vrms / 778 Vpk → creepage **11.1 mm**, clearance **4.0 mm**, inner layers 11.1 mm (16 mm if ISO_GND may float) |
 | Heater | HT_GND, 6V3 | TR2, ISO1 | **reinforced** (D6): 318–333 Vrms → 6.7 mm, **8.0 mm** used; clearance **4.0 mm**; to the DAB secondary functional (heater tied to −100V BIAS or signal ground via 100 Ω): 5.2 mm to 420V / −100V, 1.5 mm to ISO_GND |
-| UART island (new) | ISO_UART_GND, cable 5 V / 3.3 V | Si8621BD | **reinforced, ≥ 8 mm** (user-touchable): creepage **8.0 mm**, clearance 4.0 mm; to the DAB secondary reinforced 8.4 mm |
+| UART island (new) | ISO_UART_GND, cable 5 V / 3.3 V | Si8621BD (superseded: CA-IS3721HW) | **reinforced, ≥ 8 mm** (user-touchable): creepage **8.0 mm**, clearance 4.0 mm; to the DAB secondary reinforced 8.4 mm |
 | AD1 / AD2 isolated measurements | HT_GND / ISO_GND side | ISO1 / ISO2 | reinforced (part of the domains above) |
 
 **Consequences of D6 (reinforced primary ↔ secondary), to work through in phases 1–3:**
@@ -54,7 +60,7 @@ between layers):
   voltage, PD2, MG IIIa from IEC 62368-1 (expect well above 5.1's ≈ 6.4 mm) and use it for every
   barrier on L1 / L6, the slots if needed, and the minimum distance through insulation (prepreg) for
   the inner-layer plane splits (reinforced: ≥ 0.4 mm solid insulation or a rated thin-sheet build).
-- Isolator parts must carry a reinforced rating: ISO1 / ISO2 are **Si8661BD** (user: 5 kVrms reinforced,
+- Isolator parts must carry a reinforced rating: ISO1 / ISO2 are **Si8661BD** (superseded: CA-IS3761LW, CHANGES 6.a) (user: 5 kVrms reinforced,
   SOIC-16W) – OK; the UART Si8621BD is reinforced; DRV5 / DRV6
   (Si8275BB, 2.5 kVrms basic) do not cross the primary ↔ secondary barrier (both sides of each are
   in one domain) – keep it that way.
@@ -67,7 +73,7 @@ between layers):
 - **The common heatsink is part of the barrier:** the plate carries primary devices (Q5/Q6 TO-247 with
   bare drain tabs at the PFC switch nodes, SICD1/2 tabs at DC+, Q7/Q19 primary bridge) **and**
   secondary devices (Q8/Q21, the secondary bridge on ISO_GND / 420V). Primary tab → pad → plate →
-  pad → secondary tab must be reinforced in total: e.g. the STF7N60M2 FullPAK body (insulated
+  pad → secondary tab must be reinforced in total: e.g. the STF7N60M2 (superseded: IPA60R280CFD7, stage 15d) FullPAK body (insulated
   package) plus a rated pad on Q8/Q21, rated insulating pads + shoulder washers under the bare tabs,
   and the plate itself treated as primary (or earthed) with reinforced spacing to every secondary
   part and trace near the bracket feet. Alternative: split the bracket into a primary and a
@@ -77,7 +83,7 @@ Tasks:
 1. **Done** (2026-11-17, STATUS.md "Phase 1 of 5.2"). Fork: `kicad_next/` with a new project file, `tools/next/` (copies of the sheet scripts,
    `gen_symbols.py`, the footprint map) and `lib/tube_psu_next.pretty` (already holds the EEL19 and
    EC42 footprints) in its fp-lib-table.
-2. **Done:** JLC06161H-3313 in `kicad_next/tube_psu_5_2.kicad_pcb` (outline + H1–H8 from 5.1, no footprints).
+2. **Done:** JLC06161H-3313 (later JLC06161H-7628D, fab README) in `kicad_next/tube_psu_5_2.kicad_pcb` (outline + H1–H8 from 5.1, no footprints).
    **Stackup (6 layers, JLC 1.6 mm, e.g. JLC06161H-3313 as on the control card):**
    L1 components + power copper, L2 GND planes (one per domain), L3 signals / HV routing,
    L4 power distribution (DC+, 15V, +3V3 pours), L5 GND planes, L6 bottom components + signals.
@@ -97,7 +103,7 @@ Sheet by sheet (NR items):
 
 | Sheet | Changes |
 |---|---|
-| 1 aux supply | TR1 → EEL19 4+6 + 2 fly-lead pins (NR 1.1/1.2); PWM2 → iW1819-00 (new symbol, recheck Vcc / Vsense / Rsense, NR 1.5/1.6); preloads 2.2 k / 1 k, R124 2.61 k (1.7/1.8); D8 ≥ 600 V, D4/D5 ≥ 100 V (1.9/1.10); C102 ≥ 160 V |
+| 1 aux supply | TR1 → EEL19 4+6 + 2 fly-lead pins (NR 1.1/1.2); PWM2 → iW1819-00 (superseded: ICE5AR0680AG, NR 1.5) (new symbol, recheck Vcc / Vsense / Rsense, NR 1.5/1.6); preloads 2.2 k / 1 k, R124 2.61 k (1.7/1.8); D8 ≥ 600 V, D4/D5 ≥ 100 V (1.9/1.10); C102 ≥ 160 V |
 | 2 DHB gate drive | DRV5/DRV6 Si8275BB (done in 5.1 KiCad); R40/R25 DNP (3.2); optional EN to FPGA (3.3) |
 | 4 MCU connector | J2 channel map: PFC_I1 → J2-42, DHB_I → J2-38, AUX → J2-43, 5V_MEAS → J2-49, spares to GND (NR 4b); serial: CA-IS3721HW + header J4 (1×6 since 2026-11-23: 1 GND, 2 TXD in, 3 GND, 4 RXD out, 5 GND, 6 3V3 in; was a 4-pin header GND / 3V3 from the minimodule / TXD / RXD) on the UART island (NR 3b) |
 | 4 / 9 measurements | bias buffer (4.1); VAC Cf + R49/R80 12 k (4.2/4.3); DC_LINK Cf, R2 100 Ω, no C4 (4.4); AUX + 5V_MEAS TLV9062 followers (4c, 4b); C61 per the buffer decision |
@@ -179,7 +185,7 @@ before routing.
 - Simulations of phase 4 rerun on the final values.
 - Board plots / 3D renders (`.github/workflows/board-plots.yml` – add the 5.2 board), height check.
 - JLC outputs: gerbers + drill (6 layers, JLC06161H stackup), BOM + CPL from `lib/jlc_parts.csv`
-  (`tools/jlc_bom.py`), rotation check of the CPL in JLC's viewer.
+  (`tools/jlc_bom.py`; done instead with `lib/jlc_parts_next.csv` / `tools/next/jlc_fab.py`), rotation check of the CPL in JLC's viewer.
 - Bring-up list: what to measure first (transformer Lm / Lleak, flyback rails at idle and 12 W, DAB
   ZVS at no load and phase shift at 400 W, ADC channel leakage, UART isolation test).
 

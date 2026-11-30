@@ -20,10 +20,12 @@ The method follows `tools/p2k/CONVERSION_PLAYBOOK.md`. The tools are the shared
   design, and what comes next.
 - `next_prompt.md`: the prompt for the next work session, replaced at the end of every
   phase.
+- `NEXT_REVISION.md` / `NEXT_REVISION_PLAN.md`: what changes in 5.2 and how; `kicad_next/README.md`: the 5.2 design
+  log (stages); `kicad_next/CHANGES_5_2.md`: every 5.1 → 5.2 change; `kicad_next/fab/`: the JLC order package.
 
 ## Board
 
-3D renders and copper layers of the 5.2 board `kicad_next/tube_psu_5_2.kicad_pcb` (6 layers, in work) and of the
+3D renders and copper layers of the 5.2 board `kicad_next/tube_psu_5_2.kicad_pcb` (6 layers, routed, fab package ready, not yet ordered) and of the
 5.1 board `kicad/tube_psu.kicad_pcb`, made by GitHub Actions on every board change
 ([kicad-board-plots](https://github.com/johonkanen/kicad-board-plots), `.github/workflows/board-plots.yml`;
 the images live on the `renders` branch).
@@ -100,7 +102,8 @@ reports/     generated reports
 | 1 | Schematic: part map, symbols, netlist comparison, skeleton; 11 sheets redrawn | done |
 | 2 | Footprints, fitted to the IPC pads | done |
 | 3 | PCB: board, tracks/vias from gerbers, nets, zones, DRC | done |
-| 4 | Independent verification: gerber round trip, IPC-D-356 diff | – |
+| 4 | Independent verification: gerber round trip, IPC-D-356 diff | done |
+| 5 | Clean-up: user decisions in the generators, all checks pass | done |
 
 ## Checks
 

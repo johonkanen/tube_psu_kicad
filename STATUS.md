@@ -2,6 +2,9 @@
 
 Updated: 2026-10-29 (Phase 5 clean-up done: all user decisions implemented in the generators, ALL CHECKS PASSED; migration complete)
 
+This file covers the 5.1 migration and the start of the 5.2 work (to 2026-11-19). Later 5.2 work is logged in
+`kicad_next/README.md` (stages, newest first), `kicad_next/review/RESOLUTIONS.md` and `next_prompt.md`.
+
 ## Shared tools – proteus2kicad (2026-10-21)
 
 - The tools now live in https://github.com/johonkanen/proteus2kicad, a submodule at
@@ -1423,8 +1426,8 @@ part of `tools/check_all.sh`, and nothing in kicad/ was changed.
 
 ## Next
 
-Phase 5 is complete; the migration is done (all user decisions implemented, ALL CHECKS PASSED). Nothing
-is planned; see "Left open" above and `next_prompt.md`.
+Phase 5 is complete; the migration is done (all user decisions implemented, ALL CHECKS PASSED). The 5.1 migration
+needs nothing more; the current work (5.2) is in `kicad_next/` and `next_prompt.md`.
 
 ## Net rename to the real voltages (2026-11-16)
 

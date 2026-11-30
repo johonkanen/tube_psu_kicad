@@ -200,7 +200,7 @@ The CPL position is the footprint anchor (what `kicad-cli pcb export pos` writes
 
 ## Open items before ordering
 
-1. **Parts with status `missing`** (6): decide per part - consign, global sourcing, substitute or hand-fit.
+1. **Parts with status `missing`** (6): fitted by the owner (SMD-only assembly, stage 18f): Q5 / Q6 / SICD1 / SICD2 chosen on the bench (5.1 spares or checked substitutes), DB1 / R27 bought by the owner.
    * DB1 (TBS22K): TBS22K not stocked at JLC (TBS22K-TP 0); no same-footprint TBS bridge >=100 stock; consign or global sourcing
    * Q5 Q6 (C2M0160120D): THT. C2M0160120D (Wolfspeed) 0 stock; only clone-branded parts < 100; consign
    * R27 (47R): THT. Ohmite TWW10 47 Ω 10 W radial (TWW10J47RE) not stocked; consign
@@ -211,7 +211,7 @@ The CPL position is the footprint anchor (what `kicad-cli pcb export pos` writes
 3. **All other stock figures are from 2026-11-17 ... 2026-11-28**, not from today: JLC's BOM page shows the current stock; parts flagged low in the review column below are the likely shortfalls.
 4. **Review notes of the CSV** for parts that are in the BOM (30 parts):
    * AD1 AD2 (C74860 ADC121S101CIMF/NOPB): stock 276
-   * C19 C30 (C913388 KCXE5002W680MF): stock 103
+   * C19 C30 (C913388 KCXE5002W680MF): stock 43 (2026-11-29 P5; 103 on 2026-11-18) - re-check on the order day
    * C22 C41 C42 C49 (C105987 C1206N332J631T): stock / price not read
    * C73 (C445674 C5750X6S2W225KT000N): 450 V MLCC on DC+ as designed (stock 758)
    * CM1 CM4 (C1534140 SCF20-05-550): LOW STOCK 20 (< 100): 10 boards max
