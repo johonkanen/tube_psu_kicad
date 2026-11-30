@@ -99,8 +99,8 @@ PLATE_BRACKETS = (
     "3.4 - 3.6 mm from the hole edges, closer than an earthed 6 mm head allows), and **each foot on a nylon / "
     "polyimide spacer at least the size of the foot** - the foot must not touch the solder mask, which is not "
     "insulation and lies over DC+, PFC_DRAIN_1, GND and HV divider copper there. The plate and brackets stay "
-    "floating, insulated from the live tabs by the 0.25 mm pads (the plate potential is still an open item; earthing "
-    "it through H4 / H7 would need copper pulled back first). The plate then stands foot + spacer above the board, "
+    "floating, insulated from the live tabs by the 0.25 mm pads (**floating as on 5.1**, owner 2026-11-30: the 5.1 "
+    "heatsink floats; earthing it through H4 / H7 would need copper pulled back first). The plate then stands foot + spacer above the board, "
     "which also lifts it off the exposed pads under the strip; drill the tab holes of the plate for that height.")
 
 # JLC limits (kicad_next/README.md "JLC manufacturing limits", multilayer 1 oz; slot widths from
@@ -1069,9 +1069,11 @@ def generate(out):
     A(f"{n}. **All other stock figures are from {dates[0]} ... {dates[-1]}**, not from today: JLC's BOM page shows the "
       "current stock; parts flagged low in the review column below are the likely shortfalls.")
     n += 1
-    A(f"{n}. **Review notes of the CSV** for parts that are in the BOM ({sum(len(v) for v in reviews.values())} parts):")
+    A(f"{n}. **Review notes of the CSV** for parts with an LCSC number ({sum(len(v) for v in reviews.values())} parts; "
+      "*hand-fitted* = not in the BOM, bought by the owner):")
     for (rev, lcsc, mpn), refs in sorted(reviews.items(), key=lambda kv: refkey(kv[1][0])):
-        A(f"   * {' '.join(refs)} ({lcsc} {mpn}): {rev}")
+        tag = " *hand-fitted*" if all(r in hand_tht for r in refs) else ""
+        A(f"   * {' '.join(refs)} ({lcsc} {mpn}){tag}: {rev}")
     n += 1
     A(f"{n}. **Rotations and bottom-side convention not verified** (section above): tick off `ROTATION_CHECK.md` in JLC's "
       "placement preview before paying.")
@@ -1232,9 +1234,9 @@ def generate(out):
                "(fab README open item: exposed DC+ / GND pads under the plate).",
         "GND HT_6V3 HT_GND IN1 IN2 N15V_OUT N80V_OUT P15V_OUT P400V P5V_OUT PE SEC_GND":
             "faston blade terminals (2 x 1 pins, 5.0 mm, drill 1.4 mm). Fit them before the tall parts. **The board has "
-            "no fuse (neither had 5.1): feed IN1 / IN2 only through the external slow-blow mains fuse in the inlet / "
-            "chassis** - input current up to 4.9 Arms at 115 V / 540 W, 2.5 Arms at 230 V; record the fuse fitted to "
-            "the 5.1 amplifier in README stage 18f (pre-order P3 F1).",
+            "no fuse (neither had 5.1): feed IN1 / IN2 only through the external 4 A slow-blow mains fuse in the inlet / "
+            "chassis** (the 5.1 amplifier's fuse, owner 2026-11-30; pre-order P3 F1) - input current 2.5 Arms at "
+            "230 V / 540 W (62 % of 4 A); at 115 V full power (4.9 Arms) 4 A is too small.",
         "R27": "Ohmite TWW10 47 Ω 10 W radial (TWW10J47RE), not stocked at JLC: consign. No polarity. Stands upright.",
         "J4": "UART 1 x 6, 2.54 mm: 1 ISO_UART_GND, 2 TXD in, 3 ISO_UART_GND, 4 RXD out, 5 ISO_UART_GND, 6 UART_3V3 in. "
               "Pin 6 must be the far end's 3.3 V I/O supply (2.375 - 5.5 V, about 7 mA max at 12 Mbit/s with the cable) and must always be connected (findings 04 F6). Plain 1x6 header kept (owner 2026-11-30); the pin order is the reference for the amplifier's W18 serial link: do not change it.",

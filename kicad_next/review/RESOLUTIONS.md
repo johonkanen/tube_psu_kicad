@@ -10,8 +10,7 @@ Owner decisions (2026-11-24): mounting hardware at H2 / H4 / H7 / H8 is **nylon*
 DAB primary loop** (loop measured equal or better than 5.1, findings 11 F2); **isolators accepted** (CA-IS3761LW,
 CA-IS3721HW); **DAB FETs → IPA60R280CFD7** (stage 15d); **TR3 gapped with tape, Lm tuned on the bench**; no switch-node
 capacitor footprints. Open owner measurements: TR1 bobbin base outline (pin diameters closed 2026-11-27), L1 / L2 inductance, TR2 turns /
-gap / temperature / leakage both ways, heatsinks (potential: floating or earthed); external mains fuse rating;
-C19 / C30 stock on the order day.
+gap / temperature / leakage both ways, heatsink outlines / insulation pads (potential: floating as on 5.1, owner 2026-11-30).
 
 | Review | Finding | One line | Status |
 |---|---|---|---|
@@ -49,7 +48,7 @@ C19 / C30 stock on the order day.
 | 10 | F1 | Mounting-hole keep-off measured from the ring, not the screw head | **fixed / accepted** – stage 13c (`3dd3160`, no copper ring, 6 mm head) + nylon hardware at H2 / H4 / H7 / H8 (owner) |
 | 10 | F2 | Three creepage slots exactly 1.0 mm (JLC ±0.2 mm) | **fixed** – stage 13b (`361b47f`): 1.5 mm |
 | 10 | F3 | Primary ↔ heater 410 Vrms → 8.2 mm | **fixed** – stage 13d (`07a9b1a`) |
-| 10 | F4 | Heatsink potentials and insulation not defined | **open** – owner (heatsinks: potential, insulation pads, mounting); checklist 12 |
+| 10 | F4 | Heatsink potentials and insulation not defined | **closed** – primary plate floating as on 5.1 (owner 2026-11-30), mounted on insulated L brackets at H4 / H7 (stage 18f), pads under the live tabs Q5 / Q6 / SICD1 / SICD2 only; secondary plate Q8 / Q21 4 mm air to DC+ (P3). Pad part still to choose with the plate |
 | 11 | F1 | DAB secondary switch node reaches Q8 drain through one via | **fixed** – stage 13a |
 | 14 | F1 | Rotations / polarity unverified, JLC polarity check needs silkscreen (blocker, PCBA) | **prepared, owner check open** – stage 18c: `ROTATION_FIX` from the common KiCad → JLC tools (SOT-23 / SOIC / TSSOP / VSSOP 270, CP_Elec 180; PG-DSO-12 / CP_Elec_5x5.4 by geometry), bottom rule 180 − rot + corr, `fab/ROTATION_CHECK.md` (67 parts at stage 18c, 53 since the SMD-only assembly of stage 18f, marker direction top view / seen from below). **Open:** tick it off in JLC's placement preview; none of the corrections is verified |
 | 14 | F2 | Transformer pin drills not confirmed (blocker, bare board) | **closed** – owner 2026-11-27: TR1 (EEL19) and TR3 (EC42) pins are square, diagonal just below the limits (≈ 0.7 / 0.8 mm for the 0.9 / 1.0 mm TR1 drills, ≈ 1.0 mm for the 1.2 mm TR3 drill); drills unchanged |
@@ -113,7 +112,8 @@ Checklists `kicad_next/review/preorder/P1 … P5`, findings in `preorder/finding
 P5 F1 / P4 F1), J2_PINOUT channel map / zeros / AD1-AD2 scales / heater P7S guard (P2 F1–F3, P1 F1), fuse and
 mounting-hardware notes (P3 F1, F3), TR2 statement (P3 F2 = 06 F6 above), stale lines (P2 F5, P4 F3 / F5, P1 F2,
 P5 F5). Owner additions: primary plate L brackets at H4 / H7 (not H2). PWM2 private stock: 10 pcs, confirmed by
-the owner (P5 F2 closed). Open: external mains fuse rating; C19 / C30 stock on the order day (43 on 2026-11-29); plate earthing (10 F4).
+the owner (P5 F2 closed). Closed 2026-11-30: external fuse = 4 A slow-blow (the 5.1 amplifier's); plate floating as on 5.1 (10 F4); C19 / C30
+are hand-fitted, not JLC-assembled: 43 in stock covers 10 for five boards (buy with the other THT parts).
 
 **2026-11-30:** J4 stays a plain 1×6 pin header (owner); its pin order is the reference for the amplifier's W18 serial
 link. U11 side-2 supply re-read from CA-IS372x Version 1.08: ≈ 6 mA max at 12 Mbit/s (rev C 3.2 mA); findings 04 B1 /

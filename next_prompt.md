@@ -74,9 +74,10 @@ and the pre-order verification), `kicad_next/review/preorder/SIGNOFF.md`, `kicad
 - U11 cable-side supply from J4-6, CA-IS372x datasheet Version 1.08 (2024-12-17) table 7.9.2: ≈ 4.3 mA typ / 6.0 mA max
   at 12 Mbit/s, ≈ 7 mA with the cable; VDDB 2.375–5.5 V; pin 6 always connected. Review 04 B1 / D4 and P2 A2 corrected
   (rev C had 3.2 mA). Sent to the amplifier session.
-- Plate earthing discussed: floating (as documented) needs no change; earthing through the H4 / H7 brackets would need
-  copper pulled back ≥ 3.2 mm (board change); a separate PE wire needs rated pads and shoulder washers. Waiting on how
-  the 5.1 heatsink is connected.
+- Plate earthing discussed: earthing through the H4 / H7 brackets would need copper pulled back ≥ 3.2 mm (board change);
+  a separate PE wire needs rated pads and shoulder washers. **Owner: the 5.1 heatsink floats → 5.2 plate floating, no
+  change.** **External fuse = 4 A slow-blow** (5.1 amplifier). C19 / C30 (68 µF 450 V DAB output bulk) are hand-fitted,
+  43 in LCSC stock covers 10.
 - Documentation audit by two agents; stale lines fixed across the documents.
 - Commits 8c86a96 … are local, not pushed.
 
@@ -133,8 +134,7 @@ and the pre-order verification), `kicad_next/review/preorder/SIGNOFF.md`, `kicad
   C6D04065A (diode pin-out to check).
 - TR1 bobbin base outline (pin diameters closed 2026-11-27, 14 F2).
 - L1 / L2 inductance; TR2 real turns (64 / 66), gap, winding temperature at 10 / 15 A, leakage both ways.
-- Heatsinks: outlines, insulation, **potential: is the 5.1 heatsink floating or earthed?** (findings 10 F4).
-- External mains fuse rating of the 5.1 amplifier (record it); C19 / C30 stock on the day (43 on 2026-11-29).
+- Heatsinks: outlines, insulation pad part (potential settled: floating as on 5.1).
 - J2: only the socket body height (4.3 mm) may shift the card by about 1 mm (position / pin 1 checked 2026-11-28).
 - The CA-IS3761LW VDE certificate scope for the WB part.
 - The card's `power_board_header.csv`: J2-18 = J1-17 = ball R3 = DAB_DIS, 5.2 ADC map.

@@ -10,10 +10,10 @@ questions and the generated netlist diff 5.1 → 5.2: [CHANGES_5_2.md](CHANGES_5
 
 **Current state (2026-11-30): routed and checked; pre-order sign-off GO** ([review/preorder/SIGNOFF.md](review/preorder/SIGNOFF.md)).
 Last stage 18f: SMD-only JLC assembly with every THT part hand-fitted (BOM 92 lines / 316 parts, top 94 / bottom 222,
-30 parts not assembled), fuse external, primary plate on insulated L brackets at H4 / H7 (floating as built). J4 stays
+30 parts not assembled), external 4 A slow-blow fuse (as 5.1), primary plate on insulated L brackets at H4 / H7,
+floating as on 5.1. J4 stays
 a plain 1×6 header; its pin order is the reference for the amplifier's W18 serial link (2026-11-30). Open owner items:
-external fuse rating, C19 / C30 stock on the order day, plate earthing (floating or earthed: how is the 5.1 heatsink
-connected?), caliper check, L1 / L2 inductance, TR2 data. The stage sections below are a dated log, newest first.
+caliper check, L1 / L2 inductance, TR2 data. The stage sections below are a dated log, newest first.
 
 ## What is where
 
@@ -228,15 +228,15 @@ sign-off are in `kicad_next/review/preorder/`. No blocker in copper, schematic o
 * **Primary plate brackets (owner).** L brackets at **H4** and **H7**, screwed to the plate's east face, foot under
   the plate onto the hole; H4 needs a nylon countersunk M3 and a plate cut-out above it, H7 needs the plate extended
   south to y ≈ 18.5. **Not H2** (inside the isolated UART island). Nylon screws and an insulating spacer under each
-  foot: the plate floats as built and the isolation analysis is unchanged. **Open (owner): floating or earthed plate,
-  waiting on how the 5.1 heatsink is connected**; earthing through H4 / H7 would first need the copper pulled back
+  foot: the plate floats as built and the isolation analysis is unchanged. **Floating, as on 5.1** (owner 2026-11-30: the 5.1
+  heatsink floats); earthing through H4 / H7 would first need the copper pulled back
   ≥ 3.2 mm from those holes (board change), a separate PE wire needs rated pads and insulating shoulder washers. Full text: `PLATE_BRACKETS` in
   `jlc_fab.py` → fab README open items and `HAND_ASSEMBLY.md` group 5.
 * **Mounting hardware (P3 F3):** metal M3 at H1 / H3 / H6 only with a round head and round standoff ≤ 6.0 mm, no
   washer, no hex standoff (H6 → IN2 3.212 mm against 3.2, H3 → secondary 4.265 against 4.2).
 * **Fuse (P3 F1):** the board has no fuse (5.1 neither): IN1 / IN2 must be fed through the external slow-blow mains
-  fuse in the inlet / chassis (input up to 4.9 Arms at 115 V / 540 W). **Open: record the rating fitted to the 5.1
-  amplifier.**
+  fuse in the inlet / chassis (input up to 4.9 Arms at 115 V / 540 W). **The 5.1 amplifier has a 4 A slow-blow fuse** (owner 2026-11-30):
+  2.5 Arms at 230 V / 540 W is 62 % of it; at 115 V full power 4 A is too small.
 * **TR2 insulation (P3 F2, review 06 F6):** TR2 is the reused 5.1 EF25, not reinforced as wound
   (`simulation/llc/TR2_OPENMAGNETICS.md`). The board keeps the 8.2 mm reinforced primary ↔ heater spacing, but the
   safety of that barrier rests, as on 5.1, on the heater circuit being earth-referenced through the earthed secondary
@@ -2732,7 +2732,7 @@ ISO_GND, both outputs secondary) are each in one domain (`check_footprints.py` a
 | TR1 | `Transformer_EEL19_V_4+6_FlyLeads` | slot 1.2 × **28 mm** (y −10 … +18); **fly-lead holes moved 1.5 mm down to y 15.5** and the barrier pads without unused inner-layer rings (`remove_unused_layers`): the inner layers get no slot credit (11.1 mm straight-line rule) and FL_DC's barrel was 10.1 mm from pin 5's (now 11.2 mm). Surface path **12.86 mm** (supersedes the 13.18 mm of EEL19_DESIGN.md 12.6, which used exact circles and the old hole position) |
 | TR3 | `Transformer_EC42x15_2Slot_2x8_P5mm` | PCB creepage pin row ↔ row 37.6 mm – no slot. Added a **12 mm barrier keep-out** (rule area: no tracks / vias / pours on all six layers) under the divider (x −7 … +5). The core counts as primary and sits over the pin rows: secondary pin wraps ↔ core is a transformer item (3 tape layers on the secondary core plate or a core cap, DAB_TRANSFORMER.md 8) – Fab note in the footprint |
 | TR2 | (5.1 EF25, copied) | heater barrier 10.37 mm ≥ 8.0 – no slot |
-| heatsink | `tube_psu_next:Heatsink_Plate_Keepout_L120mm` | outline helper only: the 5.1 board has no bracket holes or pads (only H1–H8; H4 sits beside the TO row), so the plate footprint (120 × 3 mm, parameters in `HEATSINK`) with 4.0 mm / 11.1 mm keep-off lines to secondary copper (plate assumed at primary potential or earth for the keep-off; as built it floats on insulated L brackets at the existing holes H4 / H7, stage 18f; earthing open); board-only, no BOM / CPL |
+| heatsink | `tube_psu_next:Heatsink_Plate_Keepout_L120mm` | outline helper only: the 5.1 board has no bracket holes or pads (only H1–H8; H4 sits beside the TO row), so the plate footprint (120 × 3 mm, parameters in `HEATSINK`) with 4.0 mm / 11.1 mm keep-off lines to secondary copper (plate assumed at primary potential or earth for the keep-off; as built it floats on insulated L brackets at the existing holes H4 / H7, stage 18f, as the 5.1 heatsink does); board-only, no BOM / CPL |
 | C19/C30, C102, C29, C28/C37/C56, C31/C32 | `tube_psu_next_parts:CP_Radial_…_H50mm / _H18mm / _H45mm / _Proteus_H45mm / D8 _H20mm` | library pads, 3D model with the real height |
 | DB1, CM1/CM4, R21/R30/R83/R93, RL1, terminals, TR2 | `tube_psu_next_parts:<5.1 name>` | 5.1 pads unchanged, 3D model added |
 | PWM2 | `tube_psu_next_parts:PG-DSO-12_3.9x9.9mm_P1.27mm` | ICE5AR0680AG (2026-11-19): KiCad SOIC-16 narrow with SO-16 pads 5, 6, 11, 12 removed, renumbered 1–12 (datasheet figure 39: e 1.27, b1 3.81 mm = pin 4 → 5); DRAIN 5–8 ↔ CS 4 / NC 9 copper gap 3.21 mm; stock SOIC-16 3D model (16 leads drawn) |
