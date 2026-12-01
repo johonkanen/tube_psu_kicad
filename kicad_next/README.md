@@ -8,8 +8,9 @@ State: **phase 3 done (2026-11-18)** – footprints and 3D models for every part
 questions and the generated netlist diff 5.1 → 5.2: [CHANGES_5_2.md](CHANGES_5_2.md)); phase 1 (2026-11-17):
 6-layer board skeleton, stackup, JLC rules, net classes per isolation domain, creepage / clearance rules.
 
-**Current state (2026-11-30): routed and checked; pre-order sign-off GO** ([review/preorder/SIGNOFF.md](review/preorder/SIGNOFF.md)).
-Last stage 18f: SMD-only JLC assembly with every THT part hand-fitted (BOM 92 lines / 316 parts, top 94 / bottom 222,
+**Current state (2026-12-01): routed and checked; pre-order sign-off GO** ([review/preorder/SIGNOFF.md](review/preorder/SIGNOFF.md)).
+Stage 19a (2026-12-01): copper at three current necks (Q8 source tongue on In1 / In4, HT_GND vias at the heater
+SR sources, one more R83 GND via). Stage 18f: SMD-only JLC assembly with every THT part hand-fitted (BOM 92 lines / 316 parts, top 94 / bottom 222,
 30 parts not assembled), external 4 A slow-blow fuse (as 5.1), primary plate on insulated L brackets at H4 / H7,
 floating as on 5.1. J4 stays
 a plain 1×6 header; its pin order is the reference for the amplifier's W18 serial link (2026-11-30). Open owner items:
@@ -210,6 +211,35 @@ starved_thermal 2, 0 unconnected, 0 clearance, 0 dangling, 0 shorts; `check_next
   GND via of pin 9 12.9 mm (was 12.7). The 15V via stands 0.95 mm south of the switch-node zone outline (the fill
   retreats locally to 1.2 mm), the GND via in the F.Cu DHB_CURRENT pour (2 mm of pour left south of it). A place
   closer to pin 11 was not found (stage 7 list).
+
+## Stage 19a: current necks (2026-12-01)
+
+`tools/next/route_s19a_current_necks.py` (one-shot, `routing/moves_s19a.json`; owner approval 2026-12-01). A sweep of
+every high-current path against the current rule ("Current and width" below: 1 oz outer 3.25·w^0.725 A, 0.5 oz inner
+0.98·w^0.725 A, via 0.6 / 0.3 ≈ 0.7 A) found one real bottleneck and two tight spots; everything else is ≥ 1.4× at
+230 V (PFC ≥ 1.25× at 115 V, accepted in P4 F2).
+
+* **Q8.3 (DAB secondary low-side source, ISO_GND, ≈ 1.6 A rms): 0.25× → ≈ 2.5×.** The In1 / In4 ISO_GND planes end at
+  y −45.4 (the 5.6 mm PRI–SEC plane pull-back arc round the barrier corner (66.75, −39.8)), 2.45 mm short of the pad;
+  the pad's only link was a 0.3 mm In2 track (9.1 mm) and one 0.6 / 0.3 via (5.1: plane solid at the pad). New zones
+  `S19A_In1_Q8S_tongue` / `S19A_In4_Q8S_tongue` (ISO_GND, x 64.5 … 67.2, y −46.0 … −42.6, solid pad connection):
+  2.7 mm on each layer = ≈ 4.0 A. Their north edge stops at y −42.6 (overlap with the pad ring 0.35 mm) for the
+  inner-layer PRI–SEC spacing of 11.1 mm in plan view; a first try to y −41.6 came to 10.54 mm (B.Cu GND pour) /
+  10.70 mm (+3V3 track) in `check_domains.py` and was reverted. The In2 track stays. Shorter commutation path
+  Q8 → C55 as a side effect.
+* **HT_GND at the heater SR sources (11.8 A rms per drain at 15 A out):** the F.Cu column at the Q1 sources is 3.64 mm
+  (neck) / 4.89 mm (cross-section) over ≈ 2.5 mm, narrower than 5.1 (7.26 mm) because R63 and the gate via cut into
+  it: 0.70–0.87× at 15 A. Seven vias 0.6 / 0.3 into the In1 / In4 HT_GND planes (which reach C31.2 / C32.2 and the
+  HT_GND terminal): Q1 (−47.4, −73.0), (−50.2, −73.7), (−51.2, −74.8), (−47.5, −75.2); Q2 (−55.07, −80.0),
+  (−54.4, −79.3), (−52.2, −79.4). With ≈ 2.8 / 2.1 A through the vias the source copper is ≈ 1.0× at 15 A and
+  ≥ 1.4× at 10 A (Q2 was 0.79×, the same as 5.1). Cost: the 6V3 B.Cu pour under the vias narrows from 8.72 to
+  6.74 mm at x −47.4 (12.9 A on B.Cu + In3 24.7 mm ≈ 9.7 A = ≈ 1.35× at 15 A dc / 16.7 A rms, was ≈ 1.5×).
+* **R83.2 (DAB primary shunt return, GND):** one more via 0.6 / 0.3 at (16.5, −64.9), 4 instead of 3 = ≈ 2.8 A for
+  1.2–1.5 A (1.9–2.3×). The GND strip cannot take more: the In1 plane ends at y −65.2 and the In2 DHB_CURRENT return
+  runs under x 15.75.
+
+Checks after the stage: `check_board.py` 138 DRC items (courtyards_overlap 136, pth_inside_courtyard 2, unchanged),
+0 unconnected, 0 parity, no isolation-rule violation; `check_domains.py` 0 below the limit; `check_creepage.py` 0 creepage violations in the four passes.
 
 ## Stage 18f: pre-order verification fixes, SMD-only assembly, plate brackets (2026-11-29)
 

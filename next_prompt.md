@@ -81,13 +81,20 @@ and the pre-order verification), `kicad_next/review/preorder/SIGNOFF.md`, `kicad
 - Documentation audit by two agents; stale lines fixed across the documents.
 - Commits 8c86a96 … are local, not pushed.
 
+## Session 2026-12-01: stage 19a (copper only)
+
+- Current-capacity sweep of all high-current paths. Fixed in `tools/next/route_s19a_current_necks.py` (README stage 19a):
+  Q8.3 source → In1 / In4 ISO_GND tongue (was a 0.3 mm In2 track, 0.25×), 7 HT_GND vias at the heater SR sources,
+  1 GND via at R83.2. DRC 138 unchanged, check_domains 0 below the limit, creepage re-run. Fab regenerated (Gerbers
+  changed), `/mnt/c/dev/tube_psu_5v2_jlc` refreshed.
+
 ## Where the design stands
 
 - Fully routed: 0 unconnected, 0 shorts, 0 clearance, 0 dangling, 0 parity, 0 isolation violations; DRC 138 items
   (courtyards_overlap 136, pth_inside_courtyard 2); gate `tools/next/check_next.sh` passes;
-  `python3 tools/next/check_creepage.py` (four layer-split passes, ≈ 8 min) 0 violations after stage 17b. Acceptance bar: match the bench-verified 5.1 board and add creepage.
+  `python3 tools/next/check_creepage.py` (four layer-split passes, ≈ 8 min) 0 violations after stage 19a (2026-12-01). Acceptance bar: match the bench-verified 5.1 board and add creepage.
 - All fourteen design reviews done (`kicad_next/review/findings/` 01–14). Fixes on the board: stages 13a–13d,
-  14a–14h, 15a–15g, 16a–16b, 17a–17b, 18a–18f; pre-order verification P1–P5 GO (`review/preorder/SIGNOFF.md`). **Stage 16a fixed a blocker found by review 13: SICD1 / SICD2 were reversed for a diode
+  14a–14h, 15a–15g, 16a–16b, 17a–17b, 18a–18f, 19a; pre-order verification P1–P5 GO (`review/preorder/SIGNOFF.md`). **Stage 16a fixed a blocker found by review 13: SICD1 / SICD2 were reversed for a diode
   clamped tab-to-plate (cathode on the PFC drain); new footprint `TO-220-2_Vertical_KA`, copper swapped. Boards must
   not be made from any revision before d3be2f7.** Stage 16b moved C102 clear of the H8 screw head. Stages 17a / 17b put the primary heatsink line on one flat plate (SICD2 pins x 3.40, Q19 / Q7 pins x 11.60, DRV5 group 0.85 mm west). Owner decisions of 2026-11-24, all in the design:
   - 15a C141 100 nF at DRV6 VDDB; 15b R68 → six 73.2k 1206 (97 mW each); R4–R6 200k (15c) → 180k (18a) → 120k (18d) → **110k (C17904, 18e, X-cap discharge 1.94 s worst case)**; C69 1 µF at REF3325 (18a); C38 680 nF hand-fitted (18e);

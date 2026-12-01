@@ -119,3 +119,7 @@ are hand-fitted, not JLC-assembled: 43 in stock covers 10 for five boards (buy w
 link. U11 side-2 supply re-read from CA-IS372x Version 1.08: ≈ 6 mA max at 12 Mbit/s (rev C 3.2 mA); findings 04 B1 /
 D4 and P2 A2 corrected in place.
 
+**Current-capacity sweep 2026-12-01 → stage 19a** (README): Q8.3 source tongue on In1 / In4 (was 0.25× through a
+0.3 mm In2 track), 7 HT_GND vias at the Q1 / Q2 sources (0.70–0.87× → ≈ 1.0× at 15 A), 1 more GND via at R83.2.
+Everything else ≥ 1.4× at 230 V. Board changed after the pre-order sign-off: copper only, DRC / domains / creepage re-run.
+
