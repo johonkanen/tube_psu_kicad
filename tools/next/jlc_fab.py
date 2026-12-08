@@ -1122,14 +1122,16 @@ def generate(out):
       "`TO-220-2_Vertical_KA`: pad K = pin 1, rectangular, DC+; KiCad board coordinates SICD1 K (11.8, -21.4), SICD2 K "
       "(3.40, -3.82) since stage 17a).")
     n += 1
-    A(f"{n}. **Primary heatsink plate** (stages 17a / 17b, finding 12 F1; nominal datasheet lead-to-back distances, "
-      "caliper check still open): nominal back faces west row Q5 6.15, SICD2 5.99; east row Q6 8.99, SICD1 9.22, "
-      "Q19 / Q7 8.96 (KiCad x, mm). **Insulating pads only under Q5, Q6, SICD1, SICD2** (live tabs); Q19 / Q7 are "
-      "FullPAKs and go on the plate without pad. With 0.25 mm pads the flat plate between the rows can be **2.34 mm "
-      "(touching Q5 and Q6) to 2.56 mm (touching Q5, SICD1, Q19, Q7; Q6 leads pushed 0.22 mm)**, 2.5 mm suggested; "
-      "SICD2 stays 0.17 mm off the plate (lead flex). " + PLATE_BRACKETS + " **Notch at "
-      "C87** (0603 on F.Cu, body x 4.9 ... 6.5, y -60.2 ... -58.6, 0.9 mm high) is still needed: the west face of "
-      "the plate is at x 6.15 ... 6.4 there. Exposed F.Cu under the plate strip (x 6.15 ... 9.3): pad 1 of C87 "
+    A(f"{n}. **Primary heatsink plate** (stages 17a / 17b, finding 12 F1; datasheet nominal values, corrected "
+      "2026-12-08: the datasheet dimensions run from the back face to the lead's near edge, so lead centre to back = "
+      "A1 / V / A2 + half the lead thickness - TO-247 2.72, TO-220-2 2.83, FullPAK 2.90 mm): nominal back faces west "
+      "row Q5 6.47, SICD2 6.23; east row Q6 8.67, SICD1 8.97, Q19 / Q7 8.70 (KiCad x, mm). **Insulating pads only "
+      "under Q5, Q6, SICD1, SICD2** (live tabs); Q19 / Q7 are FullPAKs and go on the plate without pad. With 0.25 mm "
+      "pads the flat plate between the rows is **1.69 mm (touching Q5 and Q6) to 1.98 mm (touching Q5, SICD1, Q19, "
+      "Q7; Q6 leads pushed 0.30 mm)**: **2.0 mm plate**; SICD2 stays 0.24 mm off the plate (lead flex). "
+      "Caliper check of one part of each package still recommended. " + PLATE_BRACKETS + " **C87** (0603 on F.Cu, "
+      "body x 4.9 ... 6.5, y -60.2 ... -58.6, 0.9 mm high) is now nominally 0.2 mm west of the plate's west face "
+      "(x 6.72): keep a notch there for tolerance. Exposed F.Cu under the plate strip (x 6.5 ... 9.0): pad 1 of C87 "
       "(+3V3), pads 2 / 4 of DB1 (DC+ / GND), pad 1 of C73 (DC+) - as on 5.1 for DB1 / C73; the rest of the strip is "
       "DC+ / GND / PFC_DRAIN_1 pour under solder mask (mask is not insulation).")
     n += 1
@@ -1354,8 +1356,8 @@ def generate(out):
         HA.append(md_table(["Refdes", "Qty", "Value", "Footprint", "Status", "Orientation", "Notes"], rows_h))
         HA.append("")
         if "Heatsink-mounted" in title:
-            HA += ["Primary plate (stages 17a / 17b; nominal data-sheet lead-to-back distances, caliper check open): flat "
-                   "plate 2.34 ... 2.56 mm thick between the rows (2.5 mm suggested), insulating pads only under Q5, Q6, "
+            HA += ["Primary plate (stages 17a / 17b; data-sheet lead-centre-to-back distances, caliper check recommended): flat "
+                   "plate 2.0 mm thick between the rows (1.69 ... 1.98 mm nominal, corrected 2026-12-08), insulating pads only under Q5, Q6, "
                    "SICD1, SICD2; notch at C87 (fab README open items). Clamp every part to its plate, then solder the "
                    "leads, so no lead is stressed.", "", PLATE_BRACKETS + " Fit the brackets and the plate before "
                    "soldering the heatsink parts.", ""]

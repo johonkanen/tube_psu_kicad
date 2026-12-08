@@ -114,8 +114,9 @@ and the pre-order verification), `kicad_next/review/preorder/SIGNOFF.md`, `kicad
 ## Next steps, in order
 
 1. Heatsink line (findings 12 F1, F3): **board side done** (stages 17a / 17b): SICD2 pins x 3.40, Q19 / Q7 pins
-   x 11.60 (DRV5 group 0.85 mm west). Nominal back faces west Q5 6.15 / SICD2 5.99, east Q6 8.99 / SICD1 9.22 /
-   Q19 / Q7 8.96; flat plate 2.34 - 2.56 mm with 0.25 mm pads under Q5 / Q6 / SICD1 / SICD2 only (README stage 17b).
+   x 11.60 (DRV5 group 0.85 mm west). Nominal back faces (corrected 2026-12-08: datasheet dimensions end at the lead's near edge)
+   west Q5 6.47 / SICD2 6.23, east Q6 8.67 / SICD1 8.97 / Q19 / Q7 8.70; flat plate 2.0 mm (1.69 - 1.98) with 0.25 mm
+   pads under Q5 / Q6 / SICD1 / SICD2 only (README stage 17b correction).
    Plate fastening specified in stage 18f (insulated L brackets at H4 / H7, H4 cut-out, plate extended south).
    Still open: the owner's caliper check of the packages chosen, the plate drawing (fab README open items), notch at
    C87, plate potential (floating as documented, or earthed by a separate PE wire) and tab insulation.
@@ -134,7 +135,7 @@ and the pre-order verification), `kicad_next/review/preorder/SIGNOFF.md`, `kicad
 ## Waiting for the owner
 
 - Caliper measurements of one C2M0160120D, one C3D02060A and one IPA60R280CFD7 (lead centreline to back face, body
-  thickness) to confirm the plate thickness of stage 17b (datasheet nominal values used); C102 can diameter; screw-head / washer sizes at H2 and H8.
+  thickness) to confirm the 2.0 mm plate (datasheet drawings re-read 2026-12-08; no board change depends on it); C102 can diameter; screw-head / washer sizes at H2 and H8.
 - Physical check before soldering: a C3D02060A held over SICD1 / SICD2 with the tab to the plate has its cathode
   (pin 1, tab) on the DC+ pad.
 - Q5 / Q6 (C2M0160120D) and SICD1 / SICD2 (C3D02060A) are obsolete at Wolfspeed: 5.1 spares, or C3M0160120D /

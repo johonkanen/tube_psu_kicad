@@ -460,6 +460,24 @@ Slots back face to back face: Q5 ↔ SICD1 3.06, SICD2 ↔ Q6 3.00, west plane (
 SICD1 / Q19 / Q7 0.22 mm off) **to 2.56 mm** (touching Q5, SICD1, Q19, Q7; Q6 leads pushed 0.22 mm); 2.5 mm suggested.
 Datasheet tolerances are ±0.2 – 0.25 mm: caliper check of the three packages still open.
 
+> **Correction (2026-12-08, datasheet drawings re-read):** the dimensions used above (TO-247 A1, TO-220-2 V, FullPAK A2)
+> run from the back face to the **near edge** of the lead, not to its centre (C2M0160120D Rev. 5 p 9, C3D02060A Rev. 10
+> p 6, IPA60R280CFD7 Rev. 2.2 p 12). Lead centre to back = dimension + half the lead thickness (c / W):
+>
+> | package | dimension | lead thickness | centre → back nominal (min – max) |
+> |---|---|---|---|
+> | TO-247 C2M0160120D | A1 2.29 – 2.54 | c 0.55 – 0.68 | **2.72** (2.57 – 2.88), was 2.40 |
+> | TO-220-2 C3D02060A | V 2.38 – 2.79 | W 0.35 – 0.64 | **2.83** (2.56 – 3.11), was 2.585 |
+> | TO-220 FullPAK IPA60R280CFD7 | A2 2.42 – 2.86 | c 0.40 – 0.63 | **2.90** (2.62 – 3.18), was 2.64 |
+>
+> Nominal back faces (KiCad x): west Q5 6.47, SICD2 6.23; east Q6 8.67, SICD1 8.97, Q19 / Q7 8.70. Contact faces with
+> the 0.25 mm pads: Q5 6.72, SICD2 6.48; Q6 8.42, SICD1 8.72, Q19 / Q7 8.70. All five shift by 0.25 – 0.32 mm towards
+> the plate, so the alignment of stages 17a / 17b holds (SICD1 / Q19 / Q7 within 0.02 mm; SICD2 0.24 mm behind Q5,
+> Q6 0.30 mm proud of the east row) and **no part moves on the board**. Only the plate changes: **1.69 mm** (touching
+> Q5 and Q6) **to 1.98 mm** (touching Q5, SICD1, Q19, Q7; Q6 leads pushed 0.30 mm) → **2.0 mm plate** (standard sheet),
+> not 2.5 mm. C87 (body to x 6.5) is now nominally 0.2 mm clear of the plate's west face (6.72); keep the notch for
+> tolerance. Lead play in the holes (1.1 / 1.5 mm drills) is about ±0.13 – 0.15 mm on top of lead flex.
+
 F.Cu in the plate strip x 6.15 … 9.3, y −66 … +5 (information, nothing moved for it): parts C87 (0603, body x 4.9 … 6.5,
 pad 1 +3V3 exposed in the strip – plate notch still needed), DB1 (pads 2 DC+ / 4 GND exposed), C73 (pad 1 DC+, x 8.88 …
 9.3), the H4 hole / screw head; the device courtyards of Q5 / Q6 / SICD1 / SICD2 / Q19 / Q7. Tented vias: GND (9.05,
