@@ -549,6 +549,10 @@ The pin count is exactly enough (the 5+5 pin 4 spacer is dropped, the 6-pin row 
 
 ## 9. What to measure on the first sample
 
+> **Superseded (2026-12-08):** measure from `kicad_next/WINDING_GUIDE.md` section 1. This list is the early EF20 /
+> IW1818 version (12.0 mm rows, 8.9 µH leakage, old ratios, "pin 5 counts as primary" is wrong: pin 5 is SHV,
+> isolated).
+
 1. Core and bobbin: dimensions with calipers. Specifically the window (21.2 × 3.98 mm assumed),
    the pin pitch and row distance (4.0 / 12.0 mm assumed), the pin cross-section, and the bobbin
    height and standoffs. Also check the fly-lead exit slot.

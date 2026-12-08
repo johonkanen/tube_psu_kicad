@@ -44,6 +44,7 @@ caliper check, L1 / L2 inductance, TR2 data. The stage sections below are a date
 | `tools/next/check_footprints.py` | footprint / pad / 3D / barrier-creepage check (kipy), `--dump` for `render_footprints.py` (PNGs) | phase 3 |
 | `tools/next/netlist_diff.py` | netlist diff 5.1 → 5.2 (section of CHANGES_5_2.md) + check that the three CSVs cover every part | phase 2 |
 | `kicad_next/CHANGES_5_2.md` | phase-2 change list per NR item, open questions, netlist diff | phase 2 |
+| `kicad_next/WINDING_GUIDE.md` | magnetics guide: TR1 / TR3 winding, targets, measuring and tuning; TR2 bench check; L1 / L2 (bought) measurement on arrival | by hand (2026-12-08), values from the design documents |
 
 How the fork avoids touching shared code: `p2k.sheetkit.sheet()` hard-codes `kicad/`, and
 `p2k.sch_builder` reads `lib/<PROJECT>.kicad_sym` / `lib/footprint_map.csv` of `p2k_config.py`.
