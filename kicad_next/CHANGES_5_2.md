@@ -41,7 +41,7 @@ ICE5AR change (1.5) R64, R81, R84, R85, R86, C50.
 
 | NR | Done | Refdes / value / nets |
 |---|---|---|
-| 2.1 | yes | TR3 → symbol `EC42_2CH`, value `EC42/15 2CH 20:21` (option B, D1): **4 + 5** primary start = **DHB_CAP**, 7 + 8 primary finish = DHB_HI_SOURCE, 9 + 10 secondary start = TRANS_SEC, **11 + 12** secondary finish = DHB_HI_SOURCE_SEC (DAB_TRANSFORMER.md 5; pins re-assigned 2026-11-21, was 1 + 2 / 7 + 8 / 9 + 10 / 15 + 16 – section "Transformer pins and winding tables" below) |
+| 2.1 | yes | TR3 → symbol `EC42_2CH`, value `EC42/15 2CH 20:21` (option B, D1): **4** primary start = **DHB_CAP**, **6** primary finish = DHB_HI_SOURCE, **11** secondary start = TRANS_SEC, **13** secondary finish = DHB_HI_SOURCE_SEC, pins 1 / 16 mechanical without a net (DAB_TRANSFORMER.md 5; pins re-assigned 2026-12-12, stage 20a / 6.15; was 4 + 5 / 7 + 8 / 9 + 10 / 11 + 12 from 2026-11-21 and 1 + 2 / 7 + 8 / 9 + 10 / 15 + 16 before – section "Transformer pins and winding tables" below) |
 | 2.2 | yes | footprint `tube_psu_next:Transformer_EC42x15_2Slot_2x8_P5mm` |
 | 2.4 | yes | **L3 removed** (no jumper position: the leakage is the series L; the net TRANS_PRI disappears) |
 | 2.3 / 2.5 / 2.6 | layout | C47 / C54 at the TR3 primary pins (note on the sheet), phase 5 |
@@ -62,14 +62,17 @@ footprint `Transformer_EC42x15_2Slot_2x8_P5mm` (pads only on the used pins; the 
 
 **TR3 (DAB, EC42/15 two-chamber, option B 20 : 21; details and wire in `simulation/dab/DAB_TRANSFORMER.md` 5).**
 Pin 1 = top of the primary row (board: y −86.8), 8 = bottom (y −51.8, at the TO-220 row); 9 = bottom of the
-secondary row, 16 = top. Two adjacent pins per winding end, the other pins cut.
+secondary row, 16 = top. One pin per winding end on the middle pins (stage 20a, owner 2026-12-12); pins 1 and 16
+are soldered for mechanical support only (pads without a net); the other pins are cut.
 
 | Winding | Start (inner layer, **dot**) | Finish (outer layer) | Was |
 |---|---|---|---|
-| Primary, chamber 1, 20 T | **4 + 5** = DHB_CAP (C47.2 / C54.1) | **7 + 8** = DHB_HI_SOURCE (Q19.3 / Q7.2) | start 1 + 2, finish 7 + 8 |
-| Secondary, chamber 2, 21 T | **9 + 10** = TRANS_SEC (C16.2 / C55.1) | **11 + 12** = DHB_HI_SOURCE_SEC (Q21.3 / Q8.2) | start 9 + 10, finish 15 + 16 (13 + 14 for one commit, 6c3a9bf) |
+| Primary, chamber 1, 20 T | **4** = DHB_CAP (C47.2 / C54.1) | **6** = DHB_HI_SOURCE (Q19.3 / Q7.2) | start 4 + 5, finish 7 + 8 (2026-11-21); start 1 + 2, finish 7 + 8 before |
+| Secondary, chamber 2, 21 T | **11** = TRANS_SEC (C16.2 / C55.1) | **13** = DHB_HI_SOURCE_SEC (Q21.3 / Q8.2) | start 9 + 10, finish 11 + 12 (2026-11-21); finish 15 + 16 before (13 + 14 for one commit, 6c3a9bf) |
 
-Same winding direction for both, dots on the two starts (as before). Why: pins 4 / 5 are 3.9 mm from the
+Same winding direction for both, dots on the two starts (as before). **Stage 20a (2026-12-12):** the ends moved to
+the middle pins for more distance between the core ends and the winding ends, one pin per end (6.15, README stage
+20a). The rest of this paragraph is the 2026-11-21 reasoning for the two-pin assignment, kept as history: pins 4 / 5 are 3.9 mm from the
 DHB_CAP pads of C47 / C54 (the midpoint copper is one 10 × 8 mm area); 7 + 8 and 9 + 10 are the row ends at the
 bridges / at C16 / C55. **Secondary finish 11 + 12** (user decision 2026-11-21) is the pair nearest to the bridge
 Q21 / Q8: the four secondary pins are the bottom four of the row (9 – 12), 13 – 16 are cut. R75 / R76 / C72 (DRV6)
@@ -170,6 +173,7 @@ slot unchanged.
 | 6.12 | yes | **C38 470nF → 680 nF X2 (hand-fitted, owner's part as on 5.1); R4, R5, R6 120k → 110k 1 % 1206 (UNI-ROYAL 1206W4F1103T5E, C17904)** – owner 2026-11-28, stage 18e. The owner's 5.1 board has **680 nF** fitted at C38 (Mouser part, number not recorded); the 470 nF of the parts list was never fitted, and the fitted model in `simulation/hVHDL_ode/misc` (680 nF × 3) is the 5.1 board as built. Against 5.1 as built (680 / 680 / 680 nF, −67.6 dB at 140 kHz): stage 18d 1 µF / 470 nF / 1 µF −3.1 dB, now 1 µF / 680 nF / 1 µF **−7.5 dB** (`x_cap_study.py`). C38 has no LCSC part: the footprint stays the 6 mm `C_Rect_L26.5mm_W6.0mm`, the owner fits the 5.1 part by hand (the CM1 / CM4 outlines are about 5.8 mm apart at C38, same position as on 5.1). Discharge (method 6.5): 2.68 µF (worst case all +20 %: 3.22 µF) through 330 kΩ (313 kΩ with the VAC divider): 60 V after **1.49 s** from 230 Vrms, **1.62 s** from 264 Vrms, **1.94 s** at 264 Vrms with worst-case capacitance (1.42 / 1.53 / 1.84 s with the divider). Per resistor at 264 Vrms: 88 Vrms (62 % of 200 V), **70 mW** (28 % of 250 mW), 211 mW for the three. Supersedes the R4–R6 value of 6.11. Board: value / LCSC fields only |
 | 6.13 | doc | **Assembly SMD-only; documents after the pre-order verification** – stage 18f (2026-11-29): every through-hole part is hand-fitted (out of the JLC BOM / CPL, `THT_BY_HAND` in `jlc_fab.py`); J2_PINOUT.md firmware section (ADC channel moves against 5.1, channel zeros, AD1 / AD2 scales, heater P7S guard and dead time); fuse, mounting-hardware, TR2-insulation and plate-bracket notes (README stage 18f, `fab/HAND_ASSEMBLY.md`). No netlist or copper change |
 | 6.14 | yes, copper only | **Current necks (stage 19a, 2026-12-01, owner approval)** – sweep of every high-current path against the current rule: Q8.3 (DAB secondary low-side source) reached the ISO_GND planes only by a 0.3 mm In2 track (0.25×) → In1 / In4 ISO_GND tongue to the pad (≈ 2.5×, inner PRI–SEC 11.1 mm kept); 7 HT_GND vias 0.6 / 0.3 at the heater SR sources Q1 / Q2 (0.70–0.87× → ≈ 1.0× at 15 A); 1 more GND via at R83.2 (1.9–2.3×). No netlist change; README stage 19a |
+| 6.15 | yes | **TR3 winding ends on the middle bobbin pins, one pin per end (stage 20a, owner 2026-12-12)** – more distance between the core ends and the winding ends: primary start **4** (DHB_CAP, unchanged pad), finish **6** (DHB_HI_SOURCE, was 7 + 8); secondary start **11** (TRANS_SEC, was 9 + 10), finish **13** (DHB_HI_SOURCE_SEC, was 11 + 12). Pins **1 and 16** get pads and are soldered for mechanical support only: symbol pins `MECH` with no-connect flags, nets `unconnected-(TR3-MECH-Pad1)` (class SIGNAL, primary) and `unconnected-(TR3-MECH-Pad16)` (class SECONDARY_LV), `MECH_PINS` in `setup_project.py`. Pins 2, 3, 5, 7–10, 12, 14, 15 are cut. Bobbin pins 1.0 mm in diameter: drill 1.2 → **1.3 mm**, pad 2.4 mm. Dots unchanged (starts on the split-capacitor midpoints). Symbol `EC42_2CH`, footprint, STEP model, sheet 7 and the board changed; copper in README stage 20a |
 | 6.b | doc | Stale statements corrected 2026-11-24: J4 1×4 text (README, NEXT_REVISION_PLAN, NEXT_REVISION 3b.5 now "5.1 only", sheet04.py docstring); NEXT_REVISION 4.5 / 4b: C61 = 100 nF behind U10A, 5V_MEAS τ 0.6 ms (findings 09 F4); README ERC 15 warnings / 3 ground_pin_not_ground (DRV5, DRV6, **DRV3** VSSA); DAB_SIMULATION.md heater resonant capacitor 13.2 nF C0G; NEXT_REVISION DRV3 row: Q11 high side / Q10 low side; PWM2 JLC package-string warning in the parts-table review column (appears in fab/README "Review notes", findings 01 F4); `.kicad_dru` H7 comment 5.18 → 5.08 mm (comment only). C10 / C26 DNP: **done in stage 18b** (schematic and board DNP / exclude attributes, README stage 18b; the fab files leave them out, NOT_ASSEMBLED.md) |
 
 ## Isolation domains after phase 2
@@ -328,11 +332,11 @@ Parts: 5.1 315, 5.2 369; removed 12, added 66.
 | U1 | LMH6658 -> LMH6643 | LMH6658 -> LMH6643 |  |
 | U4 | LMH6658 -> LMH6643 | LMH6658 -> LMH6643 |  |
 
-Nets: 5.1 208, 5.2 232 (with at least one part pin).
+Nets: 5.1 208, 5.2 234 (with at least one part pin).
 
 **5.1 nets gone** (no pin left in any 5.2 net): /04 MCU connector/ADA0, /04 MCU connector/ADA1, /04 MCU connector/ADA2, /04 MCU connector/ADA4, /04 MCU connector/CUK_CAP_MEAS_RAW, /04 MCU connector/HEATER_CAP_AD_MEAS, /07 DHB/TRANS_PRI, Net-(C50-Pad2), Net-(DRV3-OUT-), Net-(DRV5-NC6), Net-(DRV6-NC6), Net-(PWM2-Vsense), unconnected-(DRV5-NC12-Pad12), unconnected-(DRV5-NC13-Pad13), unconnected-(DRV5-NC7-Pad7), unconnected-(DRV6-NC12-Pad12), unconnected-(DRV6-NC13-Pad13), unconnected-(DRV6-NC7-Pad7), unconnected-(L1-NC-Pad1), unconnected-(L1-NC-Pad2), unconnected-(L2-NC-Pad1), unconnected-(L2-NC-Pad2), unconnected-(L3-NC-Pad1), unconnected-(L3-NC-Pad2)
 
-**New 5.2 nets** (only new part pins): ISO_UART_GND, Net-(C138-Pad1), Net-(D10-PadA), Net-(D35-K), Net-(DRV3-DT), Net-(DRV5-DT), Net-(DRV6-DT), Net-(PWM2-FB), Net-(PWM2-GATE), Net-(PWM2-VERR), Net-(PWM2-VIN), Net-(R143-Pad2), Net-(R145-Pad2), Net-(R147-Pad2), Net-(R149-Pad2), Net-(R151-Pad2), Net-(R152-Pad2), Net-(R155-Pad2), Net-(R157-Pad2), Net-(U10A-+), Net-(U10A--), Net-(U10B-+), Net-(U10B--), Net-(U11-B1), Net-(U11-B2), Net-(U9-+), Net-(U9--), UART_3V3, /04 MCU connector/UART_RXD, /04 MCU connector/UART_TXD, unconnected-(DRV3-NC-Pad12), unconnected-(DRV3-NC-Pad13), unconnected-(DRV3-NC-Pad7), unconnected-(DRV5-NC-Pad12), unconnected-(DRV5-NC-Pad13), unconnected-(DRV5-NC-Pad7), unconnected-(DRV6-NC-Pad12), unconnected-(DRV6-NC-Pad13), unconnected-(DRV6-NC-Pad7), unconnected-(PWM2-NC-Pad9), unconnected-(U11-NC-Pad10), unconnected-(U11-NC-Pad11), unconnected-(U11-NC-Pad15), unconnected-(U11-NC-Pad2), unconnected-(U11-NC-Pad6), unconnected-(U11-NC-Pad8)
+**New 5.2 nets** (only new part pins): ISO_UART_GND, Net-(C138-Pad1), Net-(D10-PadA), Net-(D35-K), Net-(DRV3-DT), Net-(DRV5-DT), Net-(DRV6-DT), Net-(PWM2-FB), Net-(PWM2-GATE), Net-(PWM2-VERR), Net-(PWM2-VIN), Net-(R143-Pad2), Net-(R145-Pad2), Net-(R147-Pad2), Net-(R149-Pad2), Net-(R151-Pad2), Net-(R152-Pad2), Net-(R155-Pad2), Net-(R157-Pad2), Net-(U10A-+), Net-(U10A--), Net-(U10B-+), Net-(U10B--), Net-(U11-B1), Net-(U11-B2), Net-(U9-+), Net-(U9--), UART_3V3, /04 MCU connector/UART_RXD, /04 MCU connector/UART_TXD, unconnected-(DRV3-NC-Pad12), unconnected-(DRV3-NC-Pad13), unconnected-(DRV3-NC-Pad7), unconnected-(DRV5-NC-Pad12), unconnected-(DRV5-NC-Pad13), unconnected-(DRV5-NC-Pad7), unconnected-(DRV6-NC-Pad12), unconnected-(DRV6-NC-Pad13), unconnected-(DRV6-NC-Pad7), unconnected-(PWM2-NC-Pad9), unconnected-(TR3-MECH-Pad1), unconnected-(TR3-MECH-Pad16), unconnected-(U11-NC-Pad10), unconnected-(U11-NC-Pad11), unconnected-(U11-NC-Pad15), unconnected-(U11-NC-Pad2), unconnected-(U11-NC-Pad6), unconnected-(U11-NC-Pad8)
 
 **5.1 nets split in 5.2:** Net-(DRV1-OUTA), Net-(DRV2-OUTA)
 
@@ -361,11 +365,11 @@ Nets: 5.1 208, 5.2 232 (with at least one part pin).
 | unconnected-(ISO2-VO_C-Pad13) -> DAB_DIS_SEC | +DRV6.5 |
 | DC+ | +TR1.11; -TR1.4; new parts R143 R151 R155 |
 | /04 MCU connector/DC_LINK_MEAS | removed parts C4 |
-| /07 DHB/DHB_CAP | +TR3.4 TR3.5; new parts R144 R145; removed parts L3 |
+| /07 DHB/DHB_CAP | +TR3.4; new parts R144 R145; removed parts L3 |
 | DHB_CURRENT | new parts R146 |
 | DHB_HI_GATE | +DRV5.15; -DRV5.10 |
-| DHB_HI_SOURCE | +DRV5.14 TR3.7 TR3.8; -DRV5.9 TR3.2 |
-| DHB_HI_SOURCE_SEC | +TR3.11 TR3.12; -TR3.4 |
+| DHB_HI_SOURCE | +DRV5.14 TR3.6; -DRV5.9 TR3.2 |
+| DHB_HI_SOURCE_SEC | +TR3.13; -TR3.4 |
 | DHB_I_MEAS | +J2.38; -J2.37 |
 | DHB_LOW_GATE | +DRV5.10; -DRV5.15 |
 | EPWM5A_ISO | +DRV4.4; -DRV4.3 |
@@ -407,7 +411,7 @@ Nets: 5.1 208, 5.2 232 (with at least one part pin).
 | PFC_PWM2 | +DRV2.6; -DRV2.2 |
 | PRI_DHB_HI | +DRV5.1; -DRV5.2 |
 | /04 MCU connector/RX | -J4.1; new parts U11 |
-| /07 DHB/TRANS_SEC | +TR3.10 TR3.9; -TR3.3; new parts R148 R149 |
+| /07 DHB/TRANS_SEC | +TR3.11; -TR3.3; new parts R148 R149 |
 | /04 MCU connector/TX | -J4.2; new parts U11 |
 
 <!-- netlist_diff.py end -->

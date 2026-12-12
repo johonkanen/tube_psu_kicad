@@ -8,8 +8,9 @@ State: **phase 3 done (2026-11-18)** – footprints and 3D models for every part
 questions and the generated netlist diff 5.1 → 5.2: [CHANGES_5_2.md](CHANGES_5_2.md)); phase 1 (2026-11-17):
 6-layer board skeleton, stackup, JLC rules, net classes per isolation domain, creepage / clearance rules.
 
-**Current state (2026-12-01): routed and checked; pre-order sign-off GO** ([review/preorder/SIGNOFF.md](review/preorder/SIGNOFF.md)).
-Stage 19a (2026-12-01): copper at three current necks (Q8 source tongue on In1 / In4, HT_GND vias at the heater
+**Current state (2026-12-12): routed and checked; pre-order sign-off GO** ([review/preorder/SIGNOFF.md](review/preorder/SIGNOFF.md)).
+Stage 20a (2026-12-12): TR3 winding ends on the middle bobbin pins 4 / 6 and 11 / 13, pins 1 / 16 soldered for
+support, drill 1.3 mm. Stage 19a (2026-12-01): copper at three current necks (Q8 source tongue on In1 / In4, HT_GND vias at the heater
 SR sources, one more R83 GND via). Stage 18f: SMD-only JLC assembly with every THT part hand-fitted (BOM 92 lines / 316 parts, top 94 / bottom 222,
 30 parts not assembled), external 4 A slow-blow fuse (as 5.1), primary plate on insulated L brackets at H4 / H7,
 floating as on 5.1. J4 stays
@@ -212,6 +213,52 @@ starved_thermal 2, 0 unconnected, 0 clearance, 0 dangling, 0 shorts; `check_next
   GND via of pin 9 12.9 mm (was 12.7). The 15V via stands 0.95 mm south of the switch-node zone outline (the fill
   retreats locally to 1.2 mm), the GND via in the F.Cu DHB_CURRENT pour (2 mm of pour left south of it). A place
   closer to pin 11 was not found (stage 7 list).
+
+## Stage 20a: TR3 winding ends on the middle pins (2026-12-12)
+
+`tools/next/route_s20a_tr3_pins.py` (one-shot, `routing/moves_s20a.json`; owner 2026-12-12). More distance between
+the core ends and the winding ends of the DAB transformer: one pin per winding end on the middle pins of each row,
+instead of two pins per end at the row ends. Pins 1 and 16 keep pads and are soldered for mechanical support only.
+The bobbin pins are 1.0 mm in diameter: drill 1.2 → 1.3 mm, pad 2.4 mm (ring 0.55 mm).
+
+| Pin | Place | Net | Was |
+|---|---|---|---|
+| 4 | (29.5, −71.8) | DHB_CAP, primary start (dot) | 4 + 5 |
+| 6 | (29.5, −61.8) | DHB_HI_SOURCE, primary finish | 7 + 8 |
+| 11 | (69.5, −61.8) | TRANS_SEC, secondary start (dot) | 9 + 10 |
+| 13 | (69.5, −71.8) | DHB_HI_SOURCE_SEC, secondary finish | 11 + 12 |
+| 1 | (29.5, −86.8) | none (`unconnected-(TR3-MECH-Pad1)`, class SIGNAL) | cut |
+| 16 | (69.5, −86.8) | none (`unconnected-(TR3-MECH-Pad16)`, class SECONDARY_LV) | cut |
+
+Pins 2, 3, 5, 7, 8, 9, 10, 12, 14, 15 are cut (no pads). The dots stay on the split-capacitor midpoints, so the
+phase sign is as before.
+
+* **Sources:** symbol `EC42_2CH` (`gen_symbols.py`: pins 4, 6, 11, 13 and `MECH` 1 / 16), sheet 7 (`sheet07.py`,
+  no-connect flags on 1 / 16), footprint `Transformer_EC42x15_2Slot_2x8_P5mm` (`gen_next_footprints.py`), STEP model
+  (`gen_next_3d.py`), `setup_project.py` `MECH_PINS` (a pin without a net that is soldered gets the isolation domain
+  of its side: 1 primary, 16 secondary).
+* **Primary finish:** zone `S3A_DHB_HI_SOURCE_F` has a tab x 27.9 … 31.0 north to y −63.2 over pad 6 (solid pad
+  connection, 3.1 mm wide = ≈ 7.4 A by the current rule). The copper at the former pads 7 / 8 stays as part of the
+  plane. 2.1 mm to the DHB_CAP zone, which is unchanged.
+* **Secondary start:** zone `S3A_TRANS_SEC_F` has a tab x 68.3 … 70.8 north to y −63.2 over pad 11 (thermal spokes
+  as at the former pads 9 / 10).
+* **Secondary finish:** the 1.6 mm F.Cu switch-node track ended on pad 11; its last leg and the 11 – 12 link are
+  removed, new leg (61.15, −61.8) – (61.15, −63.7) – (69.25, −71.8) – (69.5, −71.8) to pad 13, about 36 mm from
+  Q21 pin 3 (was 30.9 mm). The straight continuation of the old diagonal would have run over the ISO_GND via
+  (65.6, −64.75); the leg keeps 1.30 mm from it (rule "HV functional, outer layers" 1.2 mm).
+* **DHB_CURRENT via** (26.85, −62.3) → (26.70, −62.3) with its F.Cu track end and a 0.15 mm B.Cu link: it was
+  1.197 mm from the ring of the new pad 6 (same 1.2 mm rule), now 1.34 mm.
+* **Inner layers:** the In1 / In4 GND and ISO_GND planes and the In3 rails close over the former pin places and open
+  round the new pads (refill only).
+* **Pin 16** is a bare pin in the secondary copper area (0.2 mm from the ISO_GND planes on In1 / In4): for the
+  distance to the core it counts as secondary, like the wraps on 11 / 13 (`WINDING_GUIDE.md` 2.2: measure, ≥ 11.1 mm
+  creepage / ≥ 4.0 mm clearance to the core, otherwise tape the end plate).
+
+Checks after the stage: `check_next.sh` ALL PASSED (`check_board.py` 138 DRC items: courtyards_overlap 136,
+pth_inside_courtyard 2, unchanged; 0 unconnected, 0 parity; `check_domains.py` 0 below the limit); `check_creepage.py`
+0 creepage violations in the four passes. The STEP model of TR3 was written with CadQuery 2.8.0 from a temporary
+venv; `gen_next_3d.py --check` was not run for the other models on that machine (its text output differs from the
+venv the models were made with: run `gen_next_3d.py` once in `~/.venvs/cq` if the check reports TR3).
 
 ## Stage 19a: current necks (2026-12-01)
 

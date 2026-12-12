@@ -303,9 +303,11 @@ shift (section 1).
   secondary must be TIW-jacket litz; the divider and tape alone do not meet 11.1 mm.** Keep the secondary's outer layer at least 0.5 mm below
   the flange rim, and run its leads out without crossing chamber 1.
 
-**Pins (5.2 board, re-assigned 2026-11-21).** Use 2 pins per winding end, splitting the litz
-strands over 2 adjacent pins. That is 4 pins per row; cut the other pins (primary row 1, 2, 3, 6;
-secondary row 13, 14, 15, 16): the 5.2 footprint has no pads for them.
+**Pins (5.2 board, re-assigned 2026-12-12, stage 20a).** One pin per winding end, on the middle
+pins of each row, away from the core ends: primary 4 / 6, secondary 11 / 13. Pins 1 and 16 stay
+and are soldered for mechanical support only (pads without a net, no wire). Cut the other pins
+(primary row 2, 3, 5, 7, 8; secondary row 9, 10, 12, 14, 15): the 5.2 footprint has no pads for
+them. Bobbin pins 1.0 mm in diameter, holes 1.3 mm.
 
 Pin numbering as on the footprint, seen from above with the primary row on the left: pin 1 is at
 the top of the primary row (chamber 1), 8 at the bottom; 9 is at the bottom of the secondary row
@@ -313,28 +315,29 @@ the top of the primary row (chamber 1), 8 at the bottom; 9 is at the bottom of t
 
 | winding | chamber | start (inner layer, **dot**) | finish (outer layer) | turns (option B) |
 |---|---|---|---|---|
-| primary | 1 (10.4 mm, pins 1–8) | **pins 4 + 5** → split-cap midpoint DHB_CAP (C47 / C54), the quiet end, next to the core | **pins 7 + 8** → primary bridge midpoint DHB_HI_SOURCE (Q19 source / Q7 drain) | 20 |
-| secondary | 2 (12.4 mm, pins 9–16) | **pins 9 + 10** → split-cap midpoint TRANS_SEC (C16 / C55) | **pins 11 + 12** → secondary bridge midpoint DHB_HI_SOURCE_SEC (Q21 source / Q8 drain) | 21 |
+| primary | 1 (10.4 mm, pins 1–8) | **pin 4** → split-cap midpoint DHB_CAP (C47 / C54), the quiet end, next to the core | **pin 6** → primary bridge midpoint DHB_HI_SOURCE (Q19 source / Q7 drain) | 20 |
+| secondary | 2 (12.4 mm, pins 9–16) | **pin 11** → split-cap midpoint TRANS_SEC (C16 / C55) | **pin 13** → secondary bridge midpoint DHB_HI_SOURCE_SEC (Q21 source / Q8 drain) | 21 |
 
 Both windings are wound in the same direction, so the two starts are the dotted ends (primary
 start ↔ secondary start, as before).
 
-Why these pins: each winding end sits on the pin pair nearest to the copper it connects to on the
-5.2 board, with the parts as the user placed them on 2026-11-21.
-- Primary start 4 + 5: C47 / C54 stand 3.9 mm left of these two pins, with their DHB_CAP pads at
-  the height of pin 4 … 5 (was 1 + 2 at the top of the row, with the capacitors next to them).
-- Primary finish 7 + 8: the bottom of the row, nearest to Q7 / Q19 (unchanged).
-- Secondary start 9 + 10: the bottom of the row; the TRANS_SEC pads of C16 / C55 face each other
-  3.9 mm right of them (unchanged).
-- Secondary finish 11 + 12 (was 15 + 16 at the top of the row, 13 + 14 for one commit): the pair
-  nearest to the secondary bridge, 15 mm less switch-node track than 15 + 16. The DRV6 parts
-  R75 / R76 / C72 stood on those two pin places on the bottom side and were moved 2.3–2.6 mm.
-  The secondary now uses the four bottom pins 9–12 next to each other: start pair 9 + 10,
-  finish pair 11 + 12, 5 mm between pin 10 and pin 11 (TRANS_SEC ↔ switch node, 210 V + ripple;
-  pad to pad 2.6 mm on the board).
+Why these pins (owner 2026-12-12): the winding ends are kept away from the ends of the core, so
+the wire ends and their pin wraps have more distance to the ferrite; one pin per end is enough for
+the current (1.0 mm pin).
+- Primary start 4: unchanged, C47 / C54 stand 3.9 mm left of it with their DHB_CAP pads.
+- Primary finish 6 (was 7 + 8 at the bottom of the row): the DHB_HI_SOURCE plane to Q7 / Q19 has a
+  3.1 mm tab north to the pad.
+- Secondary start 11 (was 9 + 10): the TRANS_SEC area at C16 / C55 has a 2.5 mm tab north to the pad.
+- Secondary finish 13 (was 11 + 12): the 1.6 mm switch-node track from the bridge runs 10 mm
+  further (about 36 mm from Q21 pin 3, was 30.9 mm). 10 mm between pin 11 and pin 13
+  (TRANS_SEC ↔ switch node, 210 V + ripple; pad to pad 7.6 mm on the board).
+- Pins 1 and 16 (top of each row) hold the bobbin; with 4 / 6 / 11 / 13 the part is soldered at six
+  points over 25 mm of its 40 mm length. Pin 16 is a bare pin on the secondary side: it counts as
+  secondary for the distance to the core (section 8).
 
 Earlier assignments: until 2026-11-21 1 + 2 primary start, 7 + 8 primary finish, 9 + 10 secondary
-start, 15 + 16 secondary finish; commit 6c3a9bf 4 + 5 / 7 + 8 / 9 + 10 / 13 + 14.
+start, 15 + 16 secondary finish; commit 6c3a9bf 4 + 5 / 7 + 8 / 9 + 10 / 13 + 14; from 2026-11-21 to
+2026-12-12 two pins per end, 4 + 5 / 7 + 8 / 9 + 10 / 11 + 12.
 
 If power flows the wrong way at a positive phase command, swap one winding's ends, or
 change the phase sign in the FPGA.

@@ -202,15 +202,18 @@ Simulated values (EEL19_DESIGN.md 14.6–14.8, ICE5AR0680AG):
 
 | Winding | Start (inner layer, **dot**) | Finish (outer layer) |
 |---|---|---|
-| primary, chamber 1 | **pins 4 + 5** → DHB_CAP (split-cap midpoint C47 / C54) | **pins 7 + 8** → primary bridge midpoint (Q19 source / Q7 drain) |
-| secondary, chamber 2 | **pins 9 + 10** → TRANS_SEC (split-cap midpoint C16 / C55) | **pins 11 + 12** → secondary bridge midpoint (Q21 source / Q8 drain) |
+| primary, chamber 1 | **pin 4** → DHB_CAP (split-cap midpoint C47 / C54) | **pin 6** → primary bridge midpoint (Q19 source / Q7 drain) |
+| secondary, chamber 2 | **pin 11** → TRANS_SEC (split-cap midpoint C16 / C55) | **pin 13** → secondary bridge midpoint (Q21 source / Q8 drain) |
 
-Split the litz strands of each end over the two pins. **Cut pins 1, 2, 3, 6, 13, 14, 15, 16** (no pads on the
-board). Pin numbering seen from above with the primary row on the left: pin 1 at the top of the primary row,
+One pin per winding end, on the middle pins of each row, away from the core ends (stage 20a, owner 2026-12-12;
+was two pins per end, 4 + 5 / 7 + 8 / 9 + 10 / 11 + 12). **Keep pins 1 and 16**: they have pads and are soldered
+for mechanical support only – no wire on them. **Cut pins 2, 3, 5, 7, 8, 9, 10, 12, 14, 15** (no pads on the
+board). The bobbin pins are 1.0 mm in diameter; the holes are 1.3 mm. Pin numbering seen from above with the primary row on the left: pin 1 at the top of the primary row,
 8 at the bottom; 9 at the bottom of the secondary row, 16 at the top ("bottom" = the TO-220 row side).
 
-**Core end plate on the secondary side**: the secondary pin wraps are a few mm from the core (primary). Measure
-the path; it needs ≥ 11.1 mm creepage and ≥ 4.0 mm clearance, otherwise wrap that end plate in **3 layers of
+**Core end plate on the secondary side**: the secondary pin wraps (11, 13) are a few mm from the core (primary),
+and so is the bare mechanical pin 16, which stands in the secondary copper area of the board (0.2 mm from the
+ISO_GND planes) and counts as secondary. Measure the path from the core to each of the three; it needs ≥ 11.1 mm creepage and ≥ 4.0 mm clearance, otherwise wrap that end plate in **3 layers of
 polyester tape** or fit an insulating core cap.
 
 ### 2.3 Measure and tune before gapping

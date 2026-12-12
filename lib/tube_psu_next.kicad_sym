@@ -9615,7 +9615,7 @@
 				)
 			)
 		)
-		(property "Description" "DAB transformer EC42/15 two-chamber, option B 20:21 (NR 2.1); dots on 4+5 / 9+10"
+		(property "Description" "DAB transformer EC42/15 two-chamber, option B 20:21 (NR 2.1); dots on 4 / 11; pins 1 / 16 mechanical"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -9657,34 +9657,16 @@
 				)
 			)
 			(pin passive line
-				(at -15.24 2.54 0)
+				(at -15.24 0 0)
 				(length 2.54)
-				(name "P_START"
+				(name "MECH"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "5"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at -15.24 -2.54 0)
-				(length 2.54)
-				(name "P_FIN"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "7"
+				(number "1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -9702,7 +9684,7 @@
 						)
 					)
 				)
-				(number "8"
+				(number "6"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -9720,43 +9702,25 @@
 						)
 					)
 				)
-				(number "9"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 15.24 2.54 180)
-				(length 2.54)
-				(name "S_START"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "10"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 15.24 -2.54 180)
-				(length 2.54)
-				(name "S_FIN"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
 				(number "11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 15.24 0 180)
+				(length 2.54)
+				(name "MECH"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "16"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -9774,7 +9738,7 @@
 						)
 					)
 				)
-				(number "12"
+				(number "13"
 					(effects
 						(font
 							(size 1.27 1.27)

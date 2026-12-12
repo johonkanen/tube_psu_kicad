@@ -32,6 +32,8 @@ GROUNDS = {"PRIMARY": "GND", "SECONDARY": "ISO_GND", "HEATER": "HT_GND", "UART":
 BARRIERS = {"TR1", "TR2", "TR3", "ISO1", "ISO2", "U11"}   # parts whose pins sit in two domains
 # isolators: pins 1-8 primary, 9-16 side 2 (CA-IS3761LW / Si8661 ISO1 / ISO2, CA-IS3721HW / Si8621 U11)
 ISO_SIDE2 = {"ISO1": "HEATER", "ISO2": "SECONDARY", "U11": "UART"}
+# pins without a net that are soldered for mechanical support: the domain of their side of the part (TR3 stage 20a)
+MECH_PINS = {("TR3", "1"): "PRIMARY", ("TR3", "16"): "SECONDARY"}
 EARTH = {"/05 PFC/PE"}                                     # protective earth (Y caps to primary)
 
 # --- HV nets (> ~60 V to the domain ground or floating with a switch node) ---------------------------
@@ -141,6 +143,8 @@ def domains(pins):
             for r, p in ps:
                 if r in ISO_SIDE2 and p.isdigit():
                     dom[n].add(ISO_SIDE2[r] if int(p) >= 9 else "PRIMARY")
+                elif (r, p) in MECH_PINS:
+                    dom[n].add(MECH_PINS[(r, p)])
     for n in EARTH:
         dom[n] = {"EARTH"}
     return dom
