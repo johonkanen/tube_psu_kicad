@@ -146,7 +146,7 @@ No slot is narrower than JLC's minimum non-plated slot width. The slot outlines 
 * Not in the BOM / CPL: **30 parts** (missing 6, consigned 22, dnp 2) - `NOT_ASSEMBLED.md`. Also not in the BOM / CPL: **23 through-hole parts with an LCSC number** (SMD-only assembly, fitted by the owner; section below).
 * 17 BOM lines cover parts with different value texts or footprint names that use the same JLC part (Comment / Footprint then list each text, separated by " / "): C106211, C12891, C14663, C15849, C1674, C17514, C1848, C21190, C22356719, C22775, C23140, C23630, C368302, C38523, C528659, C575578, C6119856.
 * BOM: **one line per LCSC number** (the 5.1 tool `tools/jlc_bom.py` wrote one line per value / footprint / LCSC group; here a JLC part number never appears twice). Comment = schematic value, or the MPN where the CSV status is `changed` (as `tools/jlc_bom.py`).
-* CPL frame: Mid X = KiCad x, Mid Y = -KiCad y in mm = the Gerber / drill frame (absolute origin, Y up; bottom-side X not mirrored), position = footprint anchor - the same as `kicad-cli pcb export pos`. Rotation 0 ... 360: top (KiCad orientation + correction), bottom (180 - KiCad orientation + correction), see "Rotations" below.
+* CPL frame: Mid X = KiCad x, Mid Y = -KiCad y in mm = the Gerber / drill frame (absolute origin, Y up; bottom-side X not mirrored), position = footprint anchor - the same as `kicad-cli pcb export pos` - except the 4 parts of "Anchor not at the pad centre" below, which are at their pad-box centre. Rotation 0 ... 360: top (KiCad orientation + correction), bottom (180 - KiCad orientation + correction), see "Rotations" below.
 * Frame check (made on every run): 263 two-pad chip parts (R / C / L) have their CPL position on the centre of their pad flashes in the copper Gerbers (same side as the CPL layer) within 0.002 mm; 187 of 187 plated pad holes of the board are at the same coordinates in the PTH drill file. **Origin and Y direction of CPL, Gerbers and drill files agree.**
 
 ### Through-hole parts with an LCSC number: NOT in the BOM, fitted by the owner (SMD-only assembly)
@@ -189,7 +189,7 @@ Polarised / multi-pin footprints **without** a correction (0, no entry in the ta
 
 ### Anchor not at the pad centre (4 placed parts)
 
-The CPL position is the footprint anchor (what `kicad-cli pcb export pos` writes; JLC's KiCad guide uses that file). JLC calls the column "centroid". These parts have their anchor more than 0.05 mm from the centre of the bounding box of their pads (copper on their own outer layer; for THT parts the anchor is pin 1). In the preview their JLC model may sit off the pads by this amount: drag it onto the pads, or replace Mid X / Mid Y by the pad-box centre given here. (The package body centre of TO-252 / LFPAK lies between the leads and the tab; the pad box is a close proxy, not the body.)
+These parts have their anchor more than 0.05 mm from the centre of the bounding box of their pads (copper on their own outer layer). **The CPL gives them the pad-box centre** (owner 2026-12-13; JLC calls the column "centroid", and kicad-jlcpcb-tools also writes the pad-box centre); every other part is at its anchor, which is its pad centre within 0.05 mm. The package body centre of TO-252 / LFPAK lies between the leads and the tab; the pad box is a close proxy, not the body: if the preview shows the model off the pads, drag it on.
 
 | Refdes | Footprint | Offset mm | Pad-box centre minus anchor (x / y) mm | Pad-box centre (Mid X / Mid Y) |
 |---|---|---|---|---|

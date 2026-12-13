@@ -18,7 +18,8 @@ format, oval holes in "alternate" mode, PDF drill maps. **No silkscreen layers**
 silkscreen (the guide's F.Silkscreen / B.Silkscreen and "subtract soldermask from silkscreen" do not apply).
 
 Assembly files follow the 5.1 tool tools/jlc_bom.py (same BOM / CPL columns, same coordinate frame: X = KiCad x,
-Y = -KiCad y = the Gerber frame, footprint anchors = what `kicad-cli pcb export pos` writes). Rotation (stage 18c,
+Y = -KiCad y = the Gerber frame, footprint anchors = what `kicad-cli pcb export pos` writes, except the parts whose
+anchor is more than 0.05 mm from the centre of their pads: those at the pad-box centre, 2026-12-13). Rotation (stage 18c,
 findings 14 F1): top side (KiCad orientation + correction) mod 360, bottom side (180 - KiCad orientation +
 correction) mod 360 - the bottom-side rule and the corrections are those of the two common KiCad -> JLC tools
 (kicad-jlcpcb-tools fabrication.py and JLCKicadTools cpl_fix_rotations.py, "Around 2022 July" note; both read
@@ -651,10 +652,6 @@ def generate(out):
         for lcsc, refs in sorted(groups.items(), key=lambda kv: refkey(kv[1][0])):
             w.writerow([" / ".join(dict.fromkeys(t[0] for t in texts[lcsc])), ",".join(refs),
                         " / ".join(dict.fromkeys(t[1] for t in texts[lcsc])), lcsc])
-    with open(os.path.join(out, CPL), "w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh)
-        w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
-        w.writerows(cpl)
     multi = {l: r for l, r in groups.items() if len(set(texts[l])) > 1}
 
     # ---- 7. frame check: CPL against the copper Gerbers and the drill file
@@ -716,6 +713,14 @@ def generate(out):
         if math.hypot(dx, dy) > 0.05:
             anchor_off.append((ref, fps[ref]["fpid"].split(":", 1)[-1], math.hypot(dx, dy), dx, dy, cx, cy))
     anchor_off.sort(key=lambda r: (-round(r[2], 2), refkey(r[0])))
+    # CPL position: the footprint anchor, or the pad-box centre where the two differ by more than 0.05 mm (owner
+    # 2026-12-13, as kicad-jlcpcb-tools get_position: TO-252 Q10 / Q11, LFPAK56 Q1 / Q2), so JLC's model sits on the pads
+    at_box = {r[0]: (r[5], r[6]) for r in anchor_off}
+    cpl = [(c[0], fmt(at_box[c[0]][0]), fmt(at_box[c[0]][1])) + c[3:] if c[0] in at_box else c for c in cpl]
+    with open(os.path.join(out, CPL), "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
+        w.writerows(cpl)
 
     def orient(ref):
         """(what, pad, net, dx, dy) of the orientation pad relative to the pad-box centre, Gerber frame (y north)."""
@@ -986,7 +991,8 @@ def generate(out):
       "group; here a JLC part number never appears twice). Comment = schematic value, or the MPN where the CSV status "
       "is `changed` (as `tools/jlc_bom.py`).")
     A("* CPL frame: Mid X = KiCad x, Mid Y = -KiCad y in mm = the Gerber / drill frame (absolute origin, Y up; bottom-side "
-      "X not mirrored), position = footprint anchor - the same as `kicad-cli pcb export pos`. Rotation 0 ... 360: top "
+      "X not mirrored), position = footprint anchor - the same as `kicad-cli pcb export pos` - except the "
+      f"{len(anchor_off)} parts of \"Anchor not at the pad centre\" below, which are at their pad-box centre. Rotation 0 ... 360: top "
       "(KiCad orientation + correction), bottom (180 - KiCad orientation + correction), see \"Rotations\" below.")
     A(f"* Frame check (made on every run): {chip_ok} two-pad chip parts (R / C / L) have their CPL position on the centre of "
       f"their pad flashes in the copper Gerbers (same side as the CPL layer) within 0.002 mm; {tht_ok} of {tht_checked} plated pad "
@@ -1037,12 +1043,11 @@ def generate(out):
     A("")
     A(f"### Anchor not at the pad centre ({len(anchor_off)} placed parts)")
     A("")
-    A("The CPL position is the footprint anchor (what `kicad-cli pcb export pos` writes; JLC's KiCad guide uses that "
-      "file). JLC calls the column \"centroid\". These parts have their anchor more than 0.05 mm from the centre of "
-      "the bounding box of their pads (copper on their own outer layer; for THT parts the anchor is pin 1). In the "
-      "preview their JLC model may sit off the pads by this amount: drag it onto the pads, or replace Mid X / Mid Y by "
-      "the pad-box centre given here. (The package body centre of TO-252 / LFPAK lies between the leads and the tab; the "
-      "pad box is a close proxy, not the body.)")
+    A("These parts have their anchor more than 0.05 mm from the centre of the bounding box of their pads (copper on "
+      "their own outer layer). **The CPL gives them the pad-box centre** (owner 2026-12-13; JLC calls the column "
+      "\"centroid\", and kicad-jlcpcb-tools also writes the pad-box centre); every other part is at its anchor, "
+      "which is its pad centre within 0.05 mm. The package body centre of TO-252 / LFPAK lies between the leads and "
+      "the tab; the pad box is a close proxy, not the body: if the preview shows the model off the pads, drag it on.")
     A("")
     A(md_table(["Refdes", "Footprint", "Offset mm", "Pad-box centre minus anchor (x / y) mm", "Pad-box centre (Mid X / Mid Y)"],
                [(r, n, fmt(d, 2), f"{fmt(dx, 2)} / {fmt(dy, 2)}", f"{fmt(cx, 3)} / {fmt(cy, 3)}")
