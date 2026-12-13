@@ -3,14 +3,14 @@
 Ready-to-paste prompt for the next agent session. Replaced at the end of every phase or session, see
 PLAN.md section 9.
 
-State written 2026-11-30, after the pre-order verification and the documentation audit (tube_power 5.2, `kicad_next/`).
+State written 2026-12-12, after stage 20a (TR3 pins); pre-order verification and documentation audit 2026-11-30 (tube_power 5.2, `kicad_next/`).
 
 ---
 
 Continue the tube_power 5.2 board in `/home/jari/dev/tube_psu_kicad` (`kicad_next/tube_psu_5_2.kicad_pcb`, 6 layers).
 Read first: this file, `kicad_next/review/RESOLUTIONS.md` (status of every should-fix finding of the fourteen reviews
 and the pre-order verification), `kicad_next/review/preorder/SIGNOFF.md`, `kicad_next/CHANGES_5_2.md` section 6,
-`kicad_next/fab/README.md`, and the newest "Stage" sections at the top of `kicad_next/README.md` (18f … 15a).
+`kicad_next/fab/README.md`, and the newest "Stage" sections at the top of `kicad_next/README.md` (20a … 15a).
 
 ## Session 2026-11-25 (status check only, no design change)
 
@@ -88,13 +88,29 @@ and the pre-order verification), `kicad_next/review/preorder/SIGNOFF.md`, `kicad
   1 GND via at R83.2. DRC 138 unchanged, check_domains 0 below the limit, creepage re-run. Fab regenerated (Gerbers
   changed), `/mnt/c/dev/tube_psu_5v2_jlc` refreshed.
 
+## Session 2026-12-12: stage 20a, TR3 pins (symbol, footprint, copper)
+
+- Fresh clone state: `tools/p2k` submodule initialised; this machine has no `shapely` and no `~/.venvs/cq`
+  (checks run from temporary venvs). `/mnt/c/dev/tube_psu_5v2_jlc` does not exist here; **the fab copy is
+  `/mnt/c/dev/tube_psu_jlc`** (owner 2026-12-12).
+- Status check at `def7b85` before the change: `check_next.sh` passed, `jlc_fab.py --check` up to date, creepage 0.
+- **Stage 20a (owner 2026-12-12):** TR3 winding ends on the middle pins for more distance between the core ends and
+  the winding ends: primary 4 (start, DHB_CAP) / 6 (finish), secondary 11 (start, TRANS_SEC) / 13 (finish); one pin
+  per end. Pins 1 and 16 have pads without a net, soldered for support (`MECH_PINS` in `setup_project.py`). Drill
+  1.3 mm for the 1.0 mm pins. `tools/next/route_s20a_tr3_pins.py`, README stage 20a, CHANGES 6.15, WINDING_GUIDE 2.2,
+  DAB_TRANSFORMER 5. Checks: `check_next.sh` ALL PASSED (DRC 138 unchanged), creepage re-run 0 violations. Fab
+  regenerated (Gerbers, drills, HAND_ASSEMBLY changed; BOM / CPL not affected: TR3 is hand-fitted).
+- The TR3 STEP model was written with CadQuery 2.8.0 from a temporary venv; if `gen_next_3d.py --check` reports it in
+  the usual venv, run `gen_next_3d.py` once.
+- Not committed, not pushed.
+
 ## Where the design stands
 
 - Fully routed: 0 unconnected, 0 shorts, 0 clearance, 0 dangling, 0 parity, 0 isolation violations; DRC 138 items
   (courtyards_overlap 136, pth_inside_courtyard 2); gate `tools/next/check_next.sh` passes;
-  `python3 tools/next/check_creepage.py` (four layer-split passes, ≈ 8 min) 0 violations after stage 19a (2026-12-01). Acceptance bar: match the bench-verified 5.1 board and add creepage.
+  `python3 tools/next/check_creepage.py` (four layer-split passes, ≈ 8 min) 0 violations after stage 20a (2026-12-12). Acceptance bar: match the bench-verified 5.1 board and add creepage.
 - All fourteen design reviews done (`kicad_next/review/findings/` 01–14). Fixes on the board: stages 13a–13d,
-  14a–14h, 15a–15g, 16a–16b, 17a–17b, 18a–18f, 19a; pre-order verification P1–P5 GO (`review/preorder/SIGNOFF.md`). **Stage 16a fixed a blocker found by review 13: SICD1 / SICD2 were reversed for a diode
+  14a–14h, 15a–15g, 16a–16b, 17a–17b, 18a–18f, 19a, 20a; pre-order verification P1–P5 GO (`review/preorder/SIGNOFF.md`). **Stage 16a fixed a blocker found by review 13: SICD1 / SICD2 were reversed for a diode
   clamped tab-to-plate (cathode on the PFC drain); new footprint `TO-220-2_Vertical_KA`, copper swapped. Boards must
   not be made from any revision before d3be2f7.** Stage 16b moved C102 clear of the H8 screw head. Stages 17a / 17b put the primary heatsink line on one flat plate (SICD2 pins x 3.40, Q19 / Q7 pins x 11.60, DRV5 group 0.85 mm west). Owner decisions of 2026-11-24, all in the design:
   - 15a C141 100 nF at DRV6 VDDB; 15b R68 → six 73.2k 1206 (97 mW each); R4–R6 200k (15c) → 180k (18a) → 120k (18d) → **110k (C17904, 18e, X-cap discharge 1.94 s worst case)**; C69 1 µF at REF3325 (18a); C38 680 nF hand-fitted (18e);
@@ -107,7 +123,7 @@ and the pre-order verification), `kicad_next/review/preorder/SIGNOFF.md`, `kicad
     footprints.
 - Documents: TR1 winding specification consolidated at the top of `simulation/flyback/EEL19_DESIGN.md`; firmware
   constants and bring-up cautions in `kicad_next/J2_PINOUT.md`.
-- Fabrication set: `kicad_next/fab/` from `tools/next/jlc_fab.py` (regenerated after stage 18f: SMD-only assembly, rotation check list, hand-assembly sheet, order remarks and assembly drawings; `--check` up to date; copy in `/mnt/c/dev/tube_psu_5v2_jlc`).
+- Fabrication set: `kicad_next/fab/` from `tools/next/jlc_fab.py` (regenerated after stage 20a; SMD-only assembly, rotation check list, hand-assembly sheet, order remarks and assembly drawings; `--check` up to date; copy in `/mnt/c/dev/tube_psu_jlc`).
 - New one-shot board-edit helpers: `tools/next/s15_common.py` (add / replace footprints from the netlist) on top of
   `s14_common.py`; `tools/next/update_board_parts.py` now also empties an LCSC field the schematic leaves empty.
 

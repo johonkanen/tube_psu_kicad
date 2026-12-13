@@ -167,7 +167,7 @@ def polarity_pad(name, pads):
         return "gate = pin 4 (pad 2)", "2"
     if name.startswith("TO-252"):
         return "gate = pin 1", "1"
-    if "1" not in nums:                              # e.g. TR3: bobbin pins 1 2 3 6 13-16 cut, no pad
+    if "1" not in nums:                              # a part whose pin 1 is cut / has no pad (TR3 until stage 20a)
         low = min((n for n in nums if n.isdigit()), key=int)
         return f"pin {low} (lowest pad present)", low
     return "pin 1", "1"
@@ -1282,10 +1282,12 @@ def generate(out):
                "(Q14_DRAIN) to the centre tap WP3 (6V3), half 2 from the centre tap WP2 (6V3) to pins 6 + 7 / WP1 "
                "(Q13_DRAIN); primary start 1 + 2, finish 4 + 5 (dots: kicad_next/CHANGES_5_2.md, TR2 table - check against "
                "the 5.1 transformer).",
-        "TR3": "EC42/15 DAB transformer, 20 : 21 T. **Cut bobbin pins 1, 2, 3, 6, 13 - 16.** Gap by a tape spacer under "
+        "TR3": "EC42/15 DAB transformer, 20 : 21 T. Winding ends on **pins 4 / 6 (primary) and 11 / 13 (secondary)**; "
+               "**pins 1 and 16 stay and are soldered for mechanical support only** (no wire). **Cut bobbin pins "
+               "2, 3, 5, 7 - 10, 12, 14, 15** (stage 20a, owner 2026-12-12). Gap by a tape spacer under "
                "all legs: start at about **0.83 mm (Lm ≈ 120 µH)**, tune on the bench for soft switching at light load "
-               "(`simulation/dab/DAB_TRANSFORMER.md` 5 / 6 / 8). Pin diameter checked by the owner against the "
-               "1.2 mm drill (2026-11-27, findings 14 F2). Check the core-plate clearance at the secondary pins "
+               "(`simulation/dab/DAB_TRANSFORMER.md` 5 / 6 / 8). Bobbin pins 1.0 mm in diameter, holes 1.3 mm. "
+               "Check the core-plate clearance at the secondary pins 11 / 13 and at the bare pin 16 "
                "(>= 4 mm, or tape) when fitting.",
         "L1 L2": "PFC chokes, sendust toroid OD 31.5 x 16.7 mm, **upright** as on the 5.1 board, ring plane along the "
                  "board's long axis, the two leads in the RM8 holes. Measure L at 0 A and at the PFC peak current "
