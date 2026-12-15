@@ -28,8 +28,9 @@ phantom +9.7 A, and the DHB_I input (ADB6) reads GND = −7.2 A. Also update the
 | DHB_I (J2-38, ADA6) | **ADB6 (J2-37) → ADA6 (J2-38)** | bias | **4.40 A/V** (227.1 mV/A) | 5.50 A/V (4 mΩ) | −7.1 / +7.1 A | 5 mΩ shunt R83, CHANGES 6.2 |
 | HEATER_I (J2-45, ADB2) | ADB2 (unchanged) | bias | **2.00 A/V** (499.2 mV/A) | 2.50 A/V (4 mΩ) | −3.2 / +3.2 A | 5 mΩ shunt R30, CHANGES 6.2 |
 | AD1 heater 6.3 V (SPI via ISO1, HT_SDATA) | unchanged | GND | 0.4533 V/V (6.3 V → 2.856 V), 12 bit, ref = VA 3.3 V (MIC5205) | same as 5.1 | 0 … 7.28 V | R54 / R55 / R121 / R122 (pre-order P2 F3) |
-| AD2 420 V (SPI via ISO2, CUK_SDATA) | unchanged | GND | 0.0050 V/V (420 V → 2.100 V), 12 bit, ref = VA 3.3 V | same as 5.1 | 0 … 660 V | R23 / R34 / R39 / R38, R118–R120 / R113 (pre-order P2 F3) |
+| AD2 420 V (SPI via ISO2, CUK_SDATA) | unchanged | GND | 0.0050 V/V (420 V → 2.100 V), 12 bit, ref = VA 3.3 V | same as 5.1 | 0 … 660 V | R23 / R34 / R39 / R38, R118–R120 / R113 (pre-order P2 F3); R13 100 Ω since stage 20b |
 
+- **AD1 / AD2 at 1 MSPS (stage 20b, owner 2026-12-15):** both isolated ADCs are driven by a TLV316 through 100 Ω / 1 nF (τ 100 ns: R18 / C7, R13 / C5 – R13 was 1 kΩ), so they settle at 1 MSPS for oversampling. Signal bandwidth: AD1 wide (no filter on the R54 / R55 divider), AD2 **8.9 kHz** (C27, the anti-alias filter; the R13 / C5 pole moved 159 kHz → 1.59 MHz). At 20 MHz SCLK the SDATA bit returns through the isolator (ISO1 / ISO2 CA-IS3761, there and back) plus the ADC data delay, longer than half an SCLK period: capture SDATA late in the FPGA (measure the delay), or run SCLK at ≈ 10 MHz (then ≈ 600 kSPS).
 - **Current channels:** LMH6643 offset up to 7 mV over temperature = 1.4 A input-referred on every current channel
   (5 mΩ): zero-current calibration at start-up is required (ranges after an uncalibrated worst-case offset ±14.1 /
   ±5.6 / ±1.8 A). The ESL compensation caps were sized for 4 mΩ and over-compensate by about 25 % with 5 mΩ: tune on

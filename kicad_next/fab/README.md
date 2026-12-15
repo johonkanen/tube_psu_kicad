@@ -141,7 +141,7 @@ No slot is narrower than JLC's minimum non-plated slot width. The slot outlines 
 ## Assembly
 
 * Board footprints 380 = 369 parts in `lib/jlc_parts_next.csv` + 11 board-only footprints (H1 H2 H3 H4 H6 H7 H8 WP1 WP2 WP3 WP4).
-* Parts by status: equivalent 199, exact 78, changed 62, consigned 22, missing 6, dnp 2.
+* Parts by status: equivalent 198, exact 78, changed 63, consigned 22, missing 6, dnp 2.
 * In the BOM / CPL: **316 parts in 92 BOM lines (= LCSC numbers)** - top 94 (94 SMD + 0 THT), bottom 222 (222 SMD + 0 THT). JLC library type of the placed parts (CSV, checked 2026-11-17 ... 2026-11-28): basic 165 parts / 38 LCSC numbers, extended 151 parts / 54 LCSC numbers.
 * Not in the BOM / CPL: **30 parts** (missing 6, consigned 22, dnp 2) - `NOT_ASSEMBLED.md`. Also not in the BOM / CPL: **23 through-hole parts with an LCSC number** (SMD-only assembly, fitted by the owner; section below).
 * 17 BOM lines cover parts with different value texts or footprint names that use the same JLC part (Comment / Footprint then list each text, separated by " / "): C106211, C12891, C14663, C15849, C1674, C17514, C1848, C21190, C22356719, C22775, C23140, C23630, C368302, C38523, C528659, C575578, C6119856.

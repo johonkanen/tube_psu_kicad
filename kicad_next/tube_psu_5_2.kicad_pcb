@@ -28137,7 +28137,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "100R"
 			(at 0 1.43 90)
 			(layer "F.Fab")
 			(uuid "0f76cd7f-8e3a-4604-8e12-3f4a83e3ee52")
@@ -28182,7 +28182,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C21190"
+		(property "LCSC" "C22775"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

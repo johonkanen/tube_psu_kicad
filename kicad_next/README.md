@@ -8,8 +8,8 @@ State: **phase 3 done (2026-11-18)** – footprints and 3D models for every part
 questions and the generated netlist diff 5.1 → 5.2: [CHANGES_5_2.md](CHANGES_5_2.md)); phase 1 (2026-11-17):
 6-layer board skeleton, stackup, JLC rules, net classes per isolation domain, creepage / clearance rules.
 
-**Current state (2026-12-12): routed and checked; pre-order sign-off GO** ([review/preorder/SIGNOFF.md](review/preorder/SIGNOFF.md)).
-Stage 20a (2026-12-12): TR3 winding ends on the middle bobbin pins 4 / 6 and 11 / 13, pins 1 / 16 soldered for
+**Current state (2026-12-15): routed and checked; pre-order sign-off GO** ([review/preorder/SIGNOFF.md](review/preorder/SIGNOFF.md)).
+Stage 20b (2026-12-15): R13 1k → 100R, AD2 settles at 1 MSPS. Stage 20a (2026-12-12): TR3 winding ends on the middle bobbin pins 4 / 6 and 11 / 13, pins 1 / 16 soldered for
 support, drill 1.3 mm. Stage 19a (2026-12-01): copper at three current necks (Q8 source tongue on In1 / In4, HT_GND vias at the heater
 SR sources, one more R83 GND via). Stage 18f: SMD-only JLC assembly with every THT part hand-fitted (BOM 92 lines / 316 parts, top 94 / bottom 222,
 30 parts not assembled), external 4 A slow-blow fuse (as 5.1), primary plate on insulated L brackets at H4 / H7,
@@ -213,6 +213,10 @@ starved_thermal 2, 0 unconnected, 0 clearance, 0 dangling, 0 shorts; `check_next
   GND via of pin 9 12.9 mm (was 12.7). The 15V via stands 0.95 mm south of the switch-node zone outline (the fill
   retreats locally to 1.2 mm), the GND via in the F.Cu DHB_CURRENT pour (2 mm of pour left south of it). A place
   closer to pin 11 was not found (stage 7 list).
+
+## Stage 20b: AD2 drive resistor R13 1k → 100R (2026-12-15)
+
+Owner 2026-12-15: both isolated ADCs (AD1 heater 6.3 V, AD2 420 V) sampled at 1 MSPS for oversampling. R13 (TLV316 U3 → AD2 Vin, with C5 1 nF) 1 kΩ → 100 Ω (C22775, the part of R18), so AD2 has the AD1 drive (τ 100 ns instead of 1 µs). C27 1.2 nF stays: 8.9 kHz anti-alias filter of the 420 V divider. Value-only change: CSVs, schematic, board value / LCSC fields by `tools/next/update_board_parts.py R13`, no copper touched (CHANGES_5_2.md 6.16, J2_PINOUT.md). `check_next.sh` passes.
 
 ## Stage 20a: TR3 winding ends on the middle pins (2026-12-12)
 

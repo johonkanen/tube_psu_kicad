@@ -3753,7 +3753,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "100R"
 			(at 132.08 71.63 90)
 			(effects
 				(font
@@ -3788,7 +3788,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C21190"
+		(property "LCSC" "C22775"
 			(at 132.08 73.66 0)
 			(effects
 				(font
