@@ -131,6 +131,29 @@ ROTATION_FIX = [
 ]
 
 
+# Per-part corrections from JLC's placement preview (owner's screenshots 2026-12-15, top and bottom view): JLC's
+# 3D model of these LCSC parts has its own zero orientation, so the footprint correction above left the model 90 /
+# 180 deg off its pads (legs across the copper, pin-1 dot on the wrong pin). Added to the footprint correction.
+# In JLC's bottom view (seen from below) +90 in the CPL turns the model counter-clockwise (U2 / U3 / U6 / U8 / U9,
+# the same model at four rotations). Re-check these in the preview after the upload.
+PREVIEW_FIX = {
+    "C575578": (-90, "TLV316 U2 U3 U6 U8 U9: model 90 deg counter-clockwise of the pads (seen from below)"),
+    "C74860": (-90, "ADC121S101 AD1 AD2: model 90 deg counter-clockwise of the pads"),
+    "C57424": (-90, "TPS73033 V4: model 90 deg counter-clockwise of the pads"),
+    "C82045": (-90, "BSS138 Q9: model 90 deg counter-clockwise of the pads"),
+    "C69039": (-90, "REF3325 REF1: model 90 deg counter-clockwise of the pads"),
+    "C37970": (90, "MIC5205 V2 V3: model 90 deg clockwise of the pads"),
+    "C458196": (180, "BUK9Y15-60E Q1 Q2 (top): model leads on the drain-tab pad, 180 deg"),
+}
+# Parts seen correct in that preview (ROTATION_CHECK.md ticks them).
+PREVIEW_OK = {"Q10", "Q11", "U1", "U4", "DRV1", "DRV2"}
+
+
+def preview_fix(lcsc):
+    """Extra CPL rotation for an LCSC part from JLC's placement preview (0 if none)."""
+    return PREVIEW_FIX.get(lcsc, (0, ""))[0]
+
+
 def rotation_fix(footprint):
     """(degrees, ROTATION_FIX entry or None) for a footprint id."""
     name = footprint.split(":", 1)[-1]
@@ -644,7 +667,7 @@ def generate(out):
         comment = p["mpn"] if p["status"] == "changed" else p["value"]     # as tools/jlc_bom.py
         groups[p["lcsc"]].append(ref)
         texts[p["lcsc"]].append((comment, f["fpid"].split(":", 1)[-1]))
-        rot = cpl_rotation(f["rot"], f["bottom"], rotation_fix(f["fpid"])[0]) % 360
+        rot = cpl_rotation(f["rot"], f["bottom"], rotation_fix(f["fpid"])[0] + preview_fix(p["lcsc"])) % 360
         cpl.append((ref, fmt(f["x"]), fmt(-f["y"]), "Bottom" if f["bottom"] else "Top", fmt(rot)))
     with open(os.path.join(out, BOM), "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
@@ -1038,6 +1061,14 @@ def generate(out):
             no_fix[fps[c[0]]["fpid"].split(":", 1)[-1]].append(c[0])
     A(md_table(["Footprint pattern", "Correction deg", "Parts", "Refdes", "Source", "Confidence"], fix_rows))
     A("")
+    A("**Corrections from JLC's placement preview (2026-12-15, `PREVIEW_FIX`)**, added to the footprint correction "
+      "for these LCSC parts. In the owner's preview screenshots their JLC model sat 90 / 180 deg off the pads, so "
+      "the convention corrections above are not enough for them. Seen correct in the same preview: "
+      + " ".join(sorted(PREVIEW_OK, key=refkey)) + ". Re-check the corrected parts in the preview of the new upload.")
+    A("")
+    A(md_table(["LCSC", "Extra deg", "Parts / what the preview showed"],
+               [(k, f"{v[0]:+d}", v[1]) for k, v in PREVIEW_FIX.items()]))
+    A("")
     A("Polarised / multi-pin footprints **without** a correction (0, no entry in the table; check these with the most "
       "care): " + "; ".join(f"`{n}` {' '.join(sorted(r, key=refkey))}" for n, r in sorted(no_fix.items())) + ".")
     A("")
@@ -1180,8 +1211,9 @@ def generate(out):
         f = fps[ref]
         num, net, top_view, below = where(ref)
         deg, _e = rotation_fix(f["fpid"])
+        deg = (deg + preview_fix(parts[ref]["lcsc"])) % 360
         crot = next(c[4] for c in cpl if c[0] == ref)
-        rows_rc.append(("[ ]", ref, f["fpid"].split(":", 1)[-1], parts[ref]["lcsc"], "Bottom" if f["bottom"] else "Top",
+        rows_rc.append(("[x]" if ref in PREVIEW_OK else "[ ]", ref, f["fpid"].split(":", 1)[-1], parts[ref]["lcsc"], "Bottom" if f["bottom"] else "Top",
                         fmt(f["rot"] % 360), crot, deg, f"{num} ({net})", top_view, below))
     plain = collections.defaultdict(list)
     for c in cpl:
@@ -1206,7 +1238,10 @@ def generate(out):
           "(band), electrolytic + (on SMD cans the cut corners of the plastic base are on the + side, the dark mark on "
           "the top is -), LFPAK / DPAK gate pin and tab. The offset is from the centre of the part's pad pattern, "
           "in mm (x / y).",
-          "* `CPL rot` is what JLC receives; `KiCad rot` the board orientation; `Corr.` the `ROTATION_FIX` value.",
+          "* `CPL rot` is what JLC receives; `KiCad rot` the board orientation; `Corr.` the `ROTATION_FIX` value plus "
+          "the `PREVIEW_FIX` value of the LCSC part (JLC preview 2026-12-15, README \"Rotations\"). `[x]` = seen "
+          "correct in that preview; every other row, and the parts corrected after it, to be checked in the preview "
+          "of the new upload.",
           "* Proteus-numbered footprints (`*_Proteus`): the pad names differ from the data-sheet pin numbers on "
           "SOT-23_Proteus (JEDEC pin 1 = pad 2, the single pad = pad 1); the position given is the physical pin 1.", "",
           md_table(["OK", "Refdes", "Footprint", "LCSC", "Side", "KiCad rot", "CPL rot", "Corr.", "Marker pad (net)",

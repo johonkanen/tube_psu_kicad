@@ -8,7 +8,7 @@ How to read the table:
 
 * Directions are board directions in the **top view** (as the Gerbers are drawn: north = up = +Y of the CPL, east = right = +X). For bottom-side parts the top view looks *through* the board; the last column gives the same direction **seen from below** (east and west swapped), which is how a bottom view normally shows it - check which of the two JLC's bottom preview uses with one part first (e.g. the first bottom SOIC).
 * The marker is the pad that fixes the orientation: IC pin 1 (dot / bevel on the package), diode cathode (band), electrolytic + (on SMD cans the cut corners of the plastic base are on the + side, the dark mark on the top is -), LFPAK / DPAK gate pin and tab. The offset is from the centre of the part's pad pattern, in mm (x / y).
-* `CPL rot` is what JLC receives; `KiCad rot` the board orientation; `Corr.` the `ROTATION_FIX` value.
+* `CPL rot` is what JLC receives; `KiCad rot` the board orientation; `Corr.` the `ROTATION_FIX` value plus the `PREVIEW_FIX` value of the LCSC part (JLC preview 2026-12-15, README "Rotations"). `[x]` = seen correct in that preview; every other row, and the parts corrected after it, to be checked in the preview of the new upload.
 * Proteus-numbered footprints (`*_Proteus`): the pad names differ from the data-sheet pin numbers on SOT-23_Proteus (JEDEC pin 1 = pad 2, the single pad = pad 1); the position given is the physical pin 1.
 
 | OK | Refdes | Footprint | LCSC | Side | KiCad rot | CPL rot | Corr. | Marker pad (net) | Marker in the top view | Seen from below (bottom parts) |
@@ -17,31 +17,31 @@ How to read the table:
 | [ ] | DRV5 | SOIC-16W_7.5x10.3mm_P1.27mm | C601651 | Bottom | 0 | 90 | 270 | 1 (PRI_DHB_HI) | pin 1 **south-west** (-4.65 / -4.45 mm) | south-east |
 | [ ] | DRV6 | SOIC-16W_7.5x10.3mm_P1.27mm | C601651 | Bottom | 180 | 270 | 270 | 1 (ISO_SEC_DHB_HI) | pin 1 **north-east** (4.65 / 4.44 mm) | north-west |
 | [ ] | DRV4 | SOIC-8_3.9x4.9mm_P1.27mm | C185857 | Top | 90 | 0 | 270 | 1 (6V3) | pin 1 **south-west** (-1.91 / -2.47 mm) | - |
-| [ ] | U1 | TSSOP-8_3x3mm_P0.65mm | C478382 | Bottom | 90 | 0 | 270 | 1 (Net-(C11-Pad1)) | pin 1 **south-east** (0.98 / -2.15 mm) | south-west |
-| [ ] | U4 | TSSOP-8_3x3mm_P0.65mm | C478382 | Bottom | 0 | 90 | 270 | 1 (Net-(C113-Pad1)) | pin 1 **south-west** (-2.15 / -0.97 mm) | south-east |
+| [x] | U1 | TSSOP-8_3x3mm_P0.65mm | C478382 | Bottom | 90 | 0 | 270 | 1 (Net-(C11-Pad1)) | pin 1 **south-east** (0.98 / -2.15 mm) | south-west |
+| [x] | U4 | TSSOP-8_3x3mm_P0.65mm | C478382 | Bottom | 0 | 90 | 270 | 1 (Net-(C113-Pad1)) | pin 1 **south-west** (-2.15 / -0.97 mm) | south-east |
 | [ ] | U10 | VSSOP-8_3x3mm_P0.65mm | C398356 | Bottom | 90 | 0 | 270 | 1 (Net-(U10A--)) | pin 1 **south-east** (0.98 / -2.11 mm) | south-west |
-| [ ] | U9 | SOT-23-5 | C575578 | Bottom | 270 | 180 | 270 | 1 (Net-(U9--)) | pin 1 **north-west** (-0.95 / 1.14 mm) | north-east |
-| [ ] | DRV1 | SOT-23-6 | C2676982 | Bottom | 270 | 180 | 270 | 1 (15V) | pin 1 **north-west** (-0.95 / 1.14 mm) | north-east |
-| [ ] | DRV2 | SOT-23-6 | C2676982 | Bottom | 180 | 270 | 270 | 1 (15V) | pin 1 **north-east** (1.14 / 0.95 mm) | north-west |
-| [ ] | U2 | SOT-23-5_Proteus | C575578 | Bottom | 0 | 90 | 270 | 1 (Net-(R122-Pad2)) | pin 1 **south-west** (-1.19 / -0.95 mm) | south-east |
-| [ ] | U3 | SOT-23-5_Proteus | C575578 | Bottom | 90 | 0 | 270 | 1 (Net-(R113-Pad2)) | pin 1 **south-east** (0.95 / -1.19 mm) | south-west |
-| [ ] | U6 | SOT-23-5_Proteus | C575578 | Bottom | 180 | 270 | 270 | 1 (Net-(C131-Pad2)) | pin 1 **north-east** (1.19 / 0.95 mm) | north-west |
-| [ ] | U8 | SOT-23-5_Proteus | C575578 | Bottom | 0 | 90 | 270 | 1 (Net-(C127-Pad1)) | pin 1 **south-west** (-1.19 / -0.95 mm) | south-east |
-| [ ] | V2 | SOT-23-5_Proteus | C37970 | Bottom | 90 | 0 | 270 | 1 (5V_ISOL) | pin 1 **south-east** (0.95 / -1.19 mm) | south-west |
-| [ ] | V3 | SOT-23-5_Proteus | C37970 | Bottom | 0 | 90 | 270 | 1 (Net-(D3-K)) | pin 1 **south-west** (-1.19 / -0.95 mm) | south-east |
-| [ ] | V4 | SOT-23-5_Proteus | C57424 | Bottom | 180 | 270 | 270 | 1 (5V) | pin 1 **north-east** (1.19 / 0.95 mm) | north-west |
-| [ ] | AD1 | SOT-23-6_Proteus | C74860 | Bottom | 270 | 180 | 270 | 1 (Net-(AD1-VA)) | pin 1 **north-west** (-0.95 / 1.19 mm) | north-east |
-| [ ] | AD2 | SOT-23-6_Proteus | C74860 | Bottom | 0 | 90 | 270 | 1 (AD2_3V3) | pin 1 **south-west** (-1.19 / -0.95 mm) | south-east |
-| [ ] | Q9 | SOT-23_Proteus | C82045 | Bottom | 0 | 90 | 270 | 2 (Net-(Q9-G)) | pin 1 (JEDEC; Proteus pad 2) **south-west** (-0.95 / -0.94 mm) | south-east |
-| [ ] | REF1 | SOT-23_Proteus | C69039 | Bottom | 0 | 90 | 270 | 2 (+3V3) | pin 1 (JEDEC; Proteus pad 2) **south-west** (-0.95 / -0.94 mm) | south-east |
+| [ ] | U9 | SOT-23-5 | C575578 | Bottom | 270 | 90 | 180 | 1 (Net-(U9--)) | pin 1 **north-west** (-0.95 / 1.14 mm) | north-east |
+| [x] | DRV1 | SOT-23-6 | C2676982 | Bottom | 270 | 180 | 270 | 1 (15V) | pin 1 **north-west** (-0.95 / 1.14 mm) | north-east |
+| [x] | DRV2 | SOT-23-6 | C2676982 | Bottom | 180 | 270 | 270 | 1 (15V) | pin 1 **north-east** (1.14 / 0.95 mm) | north-west |
+| [ ] | U2 | SOT-23-5_Proteus | C575578 | Bottom | 0 | 0 | 180 | 1 (Net-(R122-Pad2)) | pin 1 **south-west** (-1.19 / -0.95 mm) | south-east |
+| [ ] | U3 | SOT-23-5_Proteus | C575578 | Bottom | 90 | 270 | 180 | 1 (Net-(R113-Pad2)) | pin 1 **south-east** (0.95 / -1.19 mm) | south-west |
+| [ ] | U6 | SOT-23-5_Proteus | C575578 | Bottom | 180 | 180 | 180 | 1 (Net-(C131-Pad2)) | pin 1 **north-east** (1.19 / 0.95 mm) | north-west |
+| [ ] | U8 | SOT-23-5_Proteus | C575578 | Bottom | 0 | 0 | 180 | 1 (Net-(C127-Pad1)) | pin 1 **south-west** (-1.19 / -0.95 mm) | south-east |
+| [ ] | V2 | SOT-23-5_Proteus | C37970 | Bottom | 90 | 90 | 0 | 1 (5V_ISOL) | pin 1 **south-east** (0.95 / -1.19 mm) | south-west |
+| [ ] | V3 | SOT-23-5_Proteus | C37970 | Bottom | 0 | 180 | 0 | 1 (Net-(D3-K)) | pin 1 **south-west** (-1.19 / -0.95 mm) | south-east |
+| [ ] | V4 | SOT-23-5_Proteus | C57424 | Bottom | 180 | 180 | 180 | 1 (5V) | pin 1 **north-east** (1.19 / 0.95 mm) | north-west |
+| [ ] | AD1 | SOT-23-6_Proteus | C74860 | Bottom | 270 | 90 | 180 | 1 (Net-(AD1-VA)) | pin 1 **north-west** (-0.95 / 1.19 mm) | north-east |
+| [ ] | AD2 | SOT-23-6_Proteus | C74860 | Bottom | 0 | 0 | 180 | 1 (AD2_3V3) | pin 1 **south-west** (-1.19 / -0.95 mm) | south-east |
+| [ ] | Q9 | SOT-23_Proteus | C82045 | Bottom | 0 | 0 | 180 | 2 (Net-(Q9-G)) | pin 1 (JEDEC; Proteus pad 2) **south-west** (-0.95 / -0.94 mm) | south-east |
+| [ ] | REF1 | SOT-23_Proteus | C69039 | Bottom | 0 | 0 | 180 | 2 (+3V3) | pin 1 (JEDEC; Proteus pad 2) **south-west** (-0.95 / -0.94 mm) | south-east |
 | [ ] | PWM2 | PG-DSO-12_3.9x9.9mm_P1.27mm | C17699638 | Top | 270 | 180 | 270 | 1 (Net-(PWM2-VIN)) | pin 1 **north-east** (4.45 / 2.48 mm) | - |
 | [ ] | ISO2 | SOIC-16W_7.5x10.3mm_P1.27mm_Slot11.1 | C528659 | Top | 0 | 270 | 270 | 1 (+3V3) | pin 1 **north-west** (-4.65 / 4.45 mm) | - |
 | [ ] | U11 | SOIC-16W_7.5x10.3mm_P1.27mm_Slot8.0 | C5337993 | Top | 0 | 270 | 270 | 1 (GND) | pin 1 **north-west** (-4.65 / 4.44 mm) | - |
 | [ ] | ISO1 | SOIC-16W_7.5x10.3mm_P1.27mm_Slot8.0_T_ISO1 | C528659 | Top | 180 | 90 | 270 | 1 (+3V3) | pin 1 **south-east** (4.65 / -4.45 mm) | - |
-| [ ] | Q10 | TO-252-2 | C536813 | Top | 270 | 270 | 0 | 1 (/06 Heaters/HEATER_LOW_GATE) | gate = pin 1 **north-east** (2.28 / 4.2 mm); tab (drain) **south** | - |
-| [ ] | Q11 | TO-252-2 | C536813 | Top | 270 | 270 | 0 | 1 (/06 Heaters/HEATER_HI_GATE) | gate = pin 1 **north-east** (2.28 / 4.2 mm); tab (drain) **south** | - |
-| [ ] | Q1 | LFPAK56_Proteus | C458196 | Top | 270 | 270 | 0 | 2 (/06 Heaters/HEATER_SYNC_GATE_1) | gate = pin 4 (pad 2) **north-west** (-1.9 / 3.16 mm); tab (drain) **south** | - |
-| [ ] | Q2 | LFPAK56_Proteus | C458196 | Top | 90 | 90 | 0 | 2 (/06 Heaters/HEATER_SYNC_GATE_2) | gate = pin 4 (pad 2) **south-east** (1.91 / -3.16 mm); tab (drain) **north** | - |
+| [x] | Q10 | TO-252-2 | C536813 | Top | 270 | 270 | 0 | 1 (/06 Heaters/HEATER_LOW_GATE) | gate = pin 1 **north-east** (2.28 / 4.2 mm); tab (drain) **south** | - |
+| [x] | Q11 | TO-252-2 | C536813 | Top | 270 | 270 | 0 | 1 (/06 Heaters/HEATER_HI_GATE) | gate = pin 1 **north-east** (2.28 / 4.2 mm); tab (drain) **south** | - |
+| [ ] | Q1 | LFPAK56_Proteus | C458196 | Top | 270 | 90 | 180 | 2 (/06 Heaters/HEATER_SYNC_GATE_1) | gate = pin 4 (pad 2) **north-west** (-1.9 / 3.16 mm); tab (drain) **south** | - |
+| [ ] | Q2 | LFPAK56_Proteus | C458196 | Top | 90 | 270 | 180 | 2 (/06 Heaters/HEATER_SYNC_GATE_2) | gate = pin 4 (pad 2) **south-east** (1.91 / -3.16 mm); tab (drain) **north** | - |
 | [ ] | D4 | D_SMA_AC | C116492 | Top | 180 | 180 | 0 | C (15V_ISO_SEC) | cathode (band) **east** (2.05 / 0 mm) | - |
 | [ ] | D5 | D_SMA_AC | C116492 | Top | 270 | 270 | 0 | C (15V) | cathode (band) **north** (0 / 2.05 mm) | - |
 | [ ] | D6 | D_SMA_AC | C116492 | Bottom | 0 | 180 | 0 | C (5V) | cathode (band) **west** (-2.05 / 0 mm) | east |
