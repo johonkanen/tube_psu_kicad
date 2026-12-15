@@ -135,7 +135,7 @@ ROTATION_FIX = [
 # 3D model of these LCSC parts has its own zero orientation, so the footprint correction above left the model 90 /
 # 180 deg off its pads (legs across the copper, pin-1 dot on the wrong pin). Added to the footprint correction.
 # In JLC's bottom view (seen from below) +90 in the CPL turns the model counter-clockwise (U2 / U3 / U6 / U8 / U9,
-# the same model at four rotations). Re-check these in the preview after the upload.
+# the same model at four rotations). Confirmed in the preview of the re-uploaded CPL (2026-12-15, second screenshots).
 PREVIEW_FIX = {
     "C575578": (-90, "TLV316 U2 U3 U6 U8 U9: model 90 deg counter-clockwise of the pads (seen from below)"),
     "C74860": (-90, "ADC121S101 AD1 AD2: model 90 deg counter-clockwise of the pads"),
@@ -145,8 +145,10 @@ PREVIEW_FIX = {
     "C37970": (90, "MIC5205 V2 V3: model 90 deg clockwise of the pads"),
     "C458196": (180, "BUK9Y15-60E Q1 Q2 (top): model leads on the drain-tab pad, 180 deg"),
 }
-# Parts seen correct in that preview (ROTATION_CHECK.md ticks them).
-PREVIEW_OK = {"Q10", "Q11", "U1", "U4", "DRV1", "DRV2"}
+# Parts seen correct in the preview (ROTATION_CHECK.md ticks them): as uploaded first, and the PREVIEW_FIX parts
+# after the re-upload.
+PREVIEW_OK = {"Q10", "Q11", "U1", "U4", "DRV1", "DRV2",
+              "U2", "U3", "U6", "U8", "U9", "AD1", "AD2", "V2", "V3", "V4", "Q9", "REF1", "Q1", "Q2"}
 
 
 def preview_fix(lcsc):
@@ -1064,7 +1066,8 @@ def generate(out):
     A("**Corrections from JLC's placement preview (2026-12-15, `PREVIEW_FIX`)**, added to the footprint correction "
       "for these LCSC parts. In the owner's preview screenshots their JLC model sat 90 / 180 deg off the pads, so "
       "the convention corrections above are not enough for them. Seen correct in the same preview: "
-      + " ".join(sorted(PREVIEW_OK, key=refkey)) + ". Re-check the corrected parts in the preview of the new upload.")
+      + " ".join(sorted(PREVIEW_OK, key=refkey)) + " (the corrected parts confirmed after the re-upload). U10 (C398356) "
+      "showed no model in the preview: check its BOM match / stock in JLC's BOM step.")
     A("")
     A(md_table(["LCSC", "Extra deg", "Parts / what the preview showed"],
                [(k, f"{v[0]:+d}", v[1]) for k, v in PREVIEW_FIX.items()]))
@@ -1240,8 +1243,7 @@ def generate(out):
           "in mm (x / y).",
           "* `CPL rot` is what JLC receives; `KiCad rot` the board orientation; `Corr.` the `ROTATION_FIX` value plus "
           "the `PREVIEW_FIX` value of the LCSC part (JLC preview 2026-12-15, README \"Rotations\"). `[x]` = seen "
-          "correct in that preview; every other row, and the parts corrected after it, to be checked in the preview "
-          "of the new upload.",
+          "correct in JLC's preview (2026-12-15); the other rows are still to be checked there.",
           "* Proteus-numbered footprints (`*_Proteus`): the pad names differ from the data-sheet pin numbers on "
           "SOT-23_Proteus (JEDEC pin 1 = pad 2, the single pad = pad 1); the position given is the physical pin 1.", "",
           md_table(["OK", "Refdes", "Footprint", "LCSC", "Side", "KiCad rot", "CPL rot", "Corr.", "Marker pad (net)",

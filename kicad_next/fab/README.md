@@ -185,7 +185,7 @@ CPL rotation = (KiCad orientation + correction) mod 360 on the top side, (180 - 
 | `CP_Elec_6.3x7.7*` | 180 | 2 | C1 C2 | table ^CP_Elec_6.3x7.7 (180) | medium |
 | `CP_Elec_5x5.4` | 180 | 1 | C58 | geometry: not in the table; every CP_Elec size in the table (6.3x7.7, 8x5.4, 8x6.7, 8x10, 8x10.5, 10x10) has 180 | low |
 
-**Corrections from JLC's placement preview (2026-12-15, `PREVIEW_FIX`)**, added to the footprint correction for these LCSC parts. In the owner's preview screenshots their JLC model sat 90 / 180 deg off the pads, so the convention corrections above are not enough for them. Seen correct in the same preview: DRV1 DRV2 Q10 Q11 U1 U4. Re-check the corrected parts in the preview of the new upload.
+**Corrections from JLC's placement preview (2026-12-15, `PREVIEW_FIX`)**, added to the footprint correction for these LCSC parts. In the owner's preview screenshots their JLC model sat 90 / 180 deg off the pads, so the convention corrections above are not enough for them. Seen correct in the same preview: AD1 AD2 DRV1 DRV2 Q1 Q2 Q9 Q10 Q11 REF1 U1 U2 U3 U4 U6 U8 U9 V2 V3 V4 (the corrected parts confirmed after the re-upload). U10 (C398356) showed no model in the preview: check its BOM match / stock in JLC's BOM step.
 
 | LCSC | Extra deg | Parts / what the preview showed |
 |---|---|---|
