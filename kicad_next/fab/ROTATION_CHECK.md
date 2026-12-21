@@ -8,18 +8,18 @@ How to read the table:
 
 * Directions are board directions in the **top view** (as the Gerbers are drawn: north = up = +Y of the CPL, east = right = +X). For bottom-side parts the top view looks *through* the board; the last column gives the same direction **seen from below** (east and west swapped), which is how a bottom view normally shows it - check which of the two JLC's bottom preview uses with one part first (e.g. the first bottom SOIC).
 * The marker is the pad that fixes the orientation: IC pin 1 (dot / bevel on the package), diode cathode (band), electrolytic + (on SMD cans the cut corners of the plastic base are on the + side, the dark mark on the top is -), LFPAK / DPAK gate pin and tab. The offset is from the centre of the part's pad pattern, in mm (x / y).
-* `CPL rot` is what JLC receives; `KiCad rot` the board orientation; `Corr.` the `ROTATION_FIX` value plus the `PREVIEW_FIX` value of the LCSC part (JLC preview 2026-12-15, README "Rotations"). `[x]` = seen correct in JLC's preview (2026-12-15); the other rows are still to be checked there.
+* `CPL rot` is what JLC receives; `KiCad rot` the board orientation; `Corr.` the `ROTATION_FIX` value plus the `PREVIEW_FIX` value of the LCSC part (JLC preview 2026-12-15, README "Rotations"). `[x]` = seen correct in JLC's preview (2026-12-15, the last 33 rows 2026-12-18); every row is ticked.
 * Proteus-numbered footprints (`*_Proteus`): the pad names differ from the data-sheet pin numbers on SOT-23_Proteus (JEDEC pin 1 = pad 2, the single pad = pad 1); the position given is the physical pin 1.
 
 | OK | Refdes | Footprint | LCSC | Side | KiCad rot | CPL rot | Corr. | Marker pad (net) | Marker in the top view | Seen from below (bottom parts) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [ ] | DRV3 | SOIC-16W_7.5x10.3mm_P1.27mm | C601651 | Bottom | 90 | 0 | 270 | 1 (EPWM5A) | pin 1 **south-east** (4.44 / -4.65 mm) | south-west |
-| [ ] | DRV5 | SOIC-16W_7.5x10.3mm_P1.27mm | C601651 | Bottom | 0 | 90 | 270 | 1 (PRI_DHB_HI) | pin 1 **south-west** (-4.65 / -4.45 mm) | south-east |
-| [ ] | DRV6 | SOIC-16W_7.5x10.3mm_P1.27mm | C601651 | Bottom | 180 | 270 | 270 | 1 (ISO_SEC_DHB_HI) | pin 1 **north-east** (4.65 / 4.44 mm) | north-west |
-| [ ] | DRV4 | SOIC-8_3.9x4.9mm_P1.27mm | C185857 | Top | 90 | 0 | 270 | 1 (6V3) | pin 1 **south-west** (-1.91 / -2.47 mm) | - |
+| [x] | DRV3 | SOIC-16W_7.5x10.3mm_P1.27mm | C601651 | Bottom | 90 | 0 | 270 | 1 (EPWM5A) | pin 1 **south-east** (4.44 / -4.65 mm) | south-west |
+| [x] | DRV5 | SOIC-16W_7.5x10.3mm_P1.27mm | C601651 | Bottom | 0 | 90 | 270 | 1 (PRI_DHB_HI) | pin 1 **south-west** (-4.65 / -4.45 mm) | south-east |
+| [x] | DRV6 | SOIC-16W_7.5x10.3mm_P1.27mm | C601651 | Bottom | 180 | 270 | 270 | 1 (ISO_SEC_DHB_HI) | pin 1 **north-east** (4.65 / 4.44 mm) | north-west |
+| [x] | DRV4 | SOIC-8_3.9x4.9mm_P1.27mm | C185857 | Top | 90 | 0 | 270 | 1 (6V3) | pin 1 **south-west** (-1.91 / -2.47 mm) | - |
 | [x] | U1 | TSSOP-8_3x3mm_P0.65mm | C478382 | Bottom | 90 | 0 | 270 | 1 (Net-(C11-Pad1)) | pin 1 **south-east** (0.98 / -2.15 mm) | south-west |
 | [x] | U4 | TSSOP-8_3x3mm_P0.65mm | C478382 | Bottom | 0 | 90 | 270 | 1 (Net-(C113-Pad1)) | pin 1 **south-west** (-2.15 / -0.97 mm) | south-east |
-| [ ] | U10 | VSSOP-8_3x3mm_P0.65mm | C398356 | Bottom | 90 | 0 | 270 | 1 (Net-(U10A--)) | pin 1 **south-east** (0.98 / -2.11 mm) | south-west |
+| [x] | U10 | VSSOP-8_3x3mm_P0.65mm | C398356 | Bottom | 90 | 0 | 270 | 1 (Net-(U10A--)) | pin 1 **south-east** (0.98 / -2.11 mm) | south-west |
 | [x] | U9 | SOT-23-5 | C575578 | Bottom | 270 | 90 | 180 | 1 (Net-(U9--)) | pin 1 **north-west** (-0.95 / 1.14 mm) | north-east |
 | [x] | DRV1 | SOT-23-6 | C2676982 | Bottom | 270 | 180 | 270 | 1 (15V) | pin 1 **north-west** (-0.95 / 1.14 mm) | north-east |
 | [x] | DRV2 | SOT-23-6 | C2676982 | Bottom | 180 | 270 | 270 | 1 (15V) | pin 1 **north-east** (1.14 / 0.95 mm) | north-west |
@@ -34,38 +34,38 @@ How to read the table:
 | [x] | AD2 | SOT-23-6_Proteus | C74860 | Bottom | 0 | 0 | 180 | 1 (AD2_3V3) | pin 1 **south-west** (-1.19 / -0.95 mm) | south-east |
 | [x] | Q9 | SOT-23_Proteus | C82045 | Bottom | 0 | 0 | 180 | 2 (Net-(Q9-G)) | pin 1 (JEDEC; Proteus pad 2) **south-west** (-0.95 / -0.94 mm) | south-east |
 | [x] | REF1 | SOT-23_Proteus | C69039 | Bottom | 0 | 0 | 180 | 2 (+3V3) | pin 1 (JEDEC; Proteus pad 2) **south-west** (-0.95 / -0.94 mm) | south-east |
-| [ ] | PWM2 | PG-DSO-12_3.9x9.9mm_P1.27mm | C17699638 | Top | 270 | 180 | 270 | 1 (Net-(PWM2-VIN)) | pin 1 **north-east** (4.45 / 2.48 mm) | - |
-| [ ] | ISO2 | SOIC-16W_7.5x10.3mm_P1.27mm_Slot11.1 | C528659 | Top | 0 | 270 | 270 | 1 (+3V3) | pin 1 **north-west** (-4.65 / 4.45 mm) | - |
-| [ ] | U11 | SOIC-16W_7.5x10.3mm_P1.27mm_Slot8.0 | C5337993 | Top | 0 | 270 | 270 | 1 (GND) | pin 1 **north-west** (-4.65 / 4.44 mm) | - |
-| [ ] | ISO1 | SOIC-16W_7.5x10.3mm_P1.27mm_Slot8.0_T_ISO1 | C528659 | Top | 180 | 90 | 270 | 1 (+3V3) | pin 1 **south-east** (4.65 / -4.45 mm) | - |
+| [x] | PWM2 | PG-DSO-12_3.9x9.9mm_P1.27mm | C17699638 | Top | 270 | 180 | 270 | 1 (Net-(PWM2-VIN)) | pin 1 **north-east** (4.45 / 2.48 mm) | - |
+| [x] | ISO2 | SOIC-16W_7.5x10.3mm_P1.27mm_Slot11.1 | C528659 | Top | 0 | 270 | 270 | 1 (+3V3) | pin 1 **north-west** (-4.65 / 4.45 mm) | - |
+| [x] | U11 | SOIC-16W_7.5x10.3mm_P1.27mm_Slot8.0 | C5337993 | Top | 0 | 270 | 270 | 1 (GND) | pin 1 **north-west** (-4.65 / 4.44 mm) | - |
+| [x] | ISO1 | SOIC-16W_7.5x10.3mm_P1.27mm_Slot8.0_T_ISO1 | C528659 | Top | 180 | 90 | 270 | 1 (+3V3) | pin 1 **south-east** (4.65 / -4.45 mm) | - |
 | [x] | Q10 | TO-252-2 | C536813 | Top | 270 | 270 | 0 | 1 (/06 Heaters/HEATER_LOW_GATE) | gate = pin 1 **north-east** (2.28 / 4.2 mm); tab (drain) **south** | - |
 | [x] | Q11 | TO-252-2 | C536813 | Top | 270 | 270 | 0 | 1 (/06 Heaters/HEATER_HI_GATE) | gate = pin 1 **north-east** (2.28 / 4.2 mm); tab (drain) **south** | - |
 | [x] | Q1 | LFPAK56_Proteus | C458196 | Top | 270 | 90 | 180 | 2 (/06 Heaters/HEATER_SYNC_GATE_1) | gate = pin 4 (pad 2) **north-west** (-1.9 / 3.16 mm); tab (drain) **south** | - |
 | [x] | Q2 | LFPAK56_Proteus | C458196 | Top | 90 | 270 | 180 | 2 (/06 Heaters/HEATER_SYNC_GATE_2) | gate = pin 4 (pad 2) **south-east** (1.91 / -3.16 mm); tab (drain) **north** | - |
-| [ ] | D4 | D_SMA_AC | C116492 | Top | 180 | 180 | 0 | C (15V_ISO_SEC) | cathode (band) **east** (2.05 / 0 mm) | - |
-| [ ] | D5 | D_SMA_AC | C116492 | Top | 270 | 270 | 0 | C (15V) | cathode (band) **north** (0 / 2.05 mm) | - |
-| [ ] | D6 | D_SMA_AC | C116492 | Bottom | 0 | 180 | 0 | C (5V) | cathode (band) **west** (-2.05 / 0 mm) | east |
-| [ ] | D7 | D_SMA_AC | C64915 | Top | 0 | 0 | 0 | C (Net-(D7-K)) | cathode (band) **west** (-2.05 / 0 mm) | - |
-| [ ] | D8 | D_SMA_AC | C412437 | Top | 0 | 0 | 0 | C (Net-(D8-K)) | cathode (band) **west** (-2.05 / 0 mm) | - |
-| [ ] | D11 | D_SMA_AC | C64915 | Bottom | 180 | 0 | 0 | C (Net-(D11-K)) | cathode (band) **east** (2.05 / 0 mm) | west |
-| [ ] | D14 | D_SMA_AC | C116492 | Top | 0 | 0 | 0 | C (Net-(D14-K)) | cathode (band) **west** (-2.05 / 0 mm) | - |
-| [ ] | D18 | D_SMA_AC | C64915 | Bottom | 0 | 180 | 0 | C (Net-(D18-K)) | cathode (band) **west** (-2.05 / 0 mm) | east |
-| [ ] | D19 | D_SMA_AC | C64915 | Bottom | 0 | 180 | 0 | C (Net-(D19-K)) | cathode (band) **west** (-2.05 / 0 mm) | east |
-| [ ] | D29 | D_SMA_AC | C116492 | Bottom | 180 | 0 | 0 | C (5V_ISOL) | cathode (band) **east** (2.05 / 0 mm) | west |
-| [ ] | D2 | D_SOD-323_AC | C460267 | Bottom | 90 | 90 | 0 | C (Net-(D2-K)) | cathode (band) **south** (0 / -1.3 mm) | south |
-| [ ] | D3 | D_SOD-323_AC | C460267 | Bottom | 180 | 0 | 0 | C (Net-(D3-K)) | cathode (band) **east** (1.3 / 0 mm) | west |
-| [ ] | D9 | D_SOD-323_AC | C460267 | Bottom | 90 | 90 | 0 | C (Net-(D9-K)) | cathode (band) **south** (0 / -1.3 mm) | south |
-| [ ] | D10 | D_SOD-323_AC | C460267 | Top | 180 | 180 | 0 | C (Net-(D10-K)) | cathode (band) **east** (1.3 / 0 mm) | - |
-| [ ] | D28 | D_SOD-323_AC | C460267 | Bottom | 90 | 90 | 0 | C (5V) | cathode (band) **south** (0 / -1.3 mm) | south |
-| [ ] | D30 | D_SOD-323_AC | C460267 | Bottom | 270 | 270 | 0 | C (DHB_HI_GATE) | cathode (band) **north** (0 / 1.3 mm) | north |
-| [ ] | D31 | D_SOD-323_AC | C460267 | Bottom | 180 | 0 | 0 | C (DHB_HI_GATE_SEC) | cathode (band) **east** (1.3 / 0 mm) | west |
-| [ ] | D32 | D_SOD-323_AC | C460267 | Bottom | 180 | 0 | 0 | C (DHB_LOW_GATE_SEC) | cathode (band) **east** (1.3 / 0 mm) | west |
-| [ ] | D33 | D_SOD-323_AC | C460267 | Bottom | 180 | 0 | 0 | C (Net-(D33-K)) | cathode (band) **east** (1.3 / 0 mm) | west |
-| [ ] | D34 | D_SOD-323_AC | C460267 | Bottom | 0 | 180 | 0 | C (DHB_LOW_GATE) | cathode (band) **west** (-1.3 / 0 mm) | east |
-| [ ] | D35 | D_SOD-323_AC | C460267 | Bottom | 90 | 90 | 0 | C (Net-(D35-K)) | cathode (band) **south** (0 / -1.3 mm) | south |
-| [ ] | C58 | CP_Elec_5x5.4 | C2887274 | Bottom | 90 | 270 | 180 | 1 (Net-(D10-K)) | + (pad 1) **south** (0 / -2.2 mm) | south |
-| [ ] | C1 | CP_Elec_6.3x7.7_EEEFTE221XAP | C190724 | Top | 0 | 180 | 180 | 1 (15V) | + (pad 1) **west** (-2.25 / 0 mm) | - |
-| [ ] | C2 | CP_Elec_6.3x7.7_EEEFTE221XAP | C190724 | Top | 270 | 90 | 180 | 1 (15V_ISO_SEC) | + (pad 1) **north** (0 / 2.25 mm) | - |
+| [x] | D4 | D_SMA_AC | C116492 | Top | 180 | 180 | 0 | C (15V_ISO_SEC) | cathode (band) **east** (2.05 / 0 mm) | - |
+| [x] | D5 | D_SMA_AC | C116492 | Top | 270 | 270 | 0 | C (15V) | cathode (band) **north** (0 / 2.05 mm) | - |
+| [x] | D6 | D_SMA_AC | C116492 | Bottom | 0 | 180 | 0 | C (5V) | cathode (band) **west** (-2.05 / 0 mm) | east |
+| [x] | D7 | D_SMA_AC | C64915 | Top | 0 | 0 | 0 | C (Net-(D7-K)) | cathode (band) **west** (-2.05 / 0 mm) | - |
+| [x] | D8 | D_SMA_AC | C412437 | Top | 0 | 0 | 0 | C (Net-(D8-K)) | cathode (band) **west** (-2.05 / 0 mm) | - |
+| [x] | D11 | D_SMA_AC | C64915 | Bottom | 180 | 0 | 0 | C (Net-(D11-K)) | cathode (band) **east** (2.05 / 0 mm) | west |
+| [x] | D14 | D_SMA_AC | C116492 | Top | 0 | 0 | 0 | C (Net-(D14-K)) | cathode (band) **west** (-2.05 / 0 mm) | - |
+| [x] | D18 | D_SMA_AC | C64915 | Bottom | 0 | 180 | 0 | C (Net-(D18-K)) | cathode (band) **west** (-2.05 / 0 mm) | east |
+| [x] | D19 | D_SMA_AC | C64915 | Bottom | 0 | 180 | 0 | C (Net-(D19-K)) | cathode (band) **west** (-2.05 / 0 mm) | east |
+| [x] | D29 | D_SMA_AC | C116492 | Bottom | 180 | 0 | 0 | C (5V_ISOL) | cathode (band) **east** (2.05 / 0 mm) | west |
+| [x] | D2 | D_SOD-323_AC | C460267 | Bottom | 90 | 90 | 0 | C (Net-(D2-K)) | cathode (band) **south** (0 / -1.3 mm) | south |
+| [x] | D3 | D_SOD-323_AC | C460267 | Bottom | 180 | 0 | 0 | C (Net-(D3-K)) | cathode (band) **east** (1.3 / 0 mm) | west |
+| [x] | D9 | D_SOD-323_AC | C460267 | Bottom | 90 | 90 | 0 | C (Net-(D9-K)) | cathode (band) **south** (0 / -1.3 mm) | south |
+| [x] | D10 | D_SOD-323_AC | C460267 | Top | 180 | 180 | 0 | C (Net-(D10-K)) | cathode (band) **east** (1.3 / 0 mm) | - |
+| [x] | D28 | D_SOD-323_AC | C460267 | Bottom | 90 | 90 | 0 | C (5V) | cathode (band) **south** (0 / -1.3 mm) | south |
+| [x] | D30 | D_SOD-323_AC | C460267 | Bottom | 270 | 270 | 0 | C (DHB_HI_GATE) | cathode (band) **north** (0 / 1.3 mm) | north |
+| [x] | D31 | D_SOD-323_AC | C460267 | Bottom | 180 | 0 | 0 | C (DHB_HI_GATE_SEC) | cathode (band) **east** (1.3 / 0 mm) | west |
+| [x] | D32 | D_SOD-323_AC | C460267 | Bottom | 180 | 0 | 0 | C (DHB_LOW_GATE_SEC) | cathode (band) **east** (1.3 / 0 mm) | west |
+| [x] | D33 | D_SOD-323_AC | C460267 | Bottom | 180 | 0 | 0 | C (Net-(D33-K)) | cathode (band) **east** (1.3 / 0 mm) | west |
+| [x] | D34 | D_SOD-323_AC | C460267 | Bottom | 0 | 180 | 0 | C (DHB_LOW_GATE) | cathode (band) **west** (-1.3 / 0 mm) | east |
+| [x] | D35 | D_SOD-323_AC | C460267 | Bottom | 90 | 90 | 0 | C (Net-(D35-K)) | cathode (band) **south** (0 / -1.3 mm) | south |
+| [x] | C58 | CP_Elec_5x5.4 | C2887274 | Bottom | 90 | 270 | 180 | 1 (Net-(D10-K)) | + (pad 1) **south** (0 / -2.2 mm) | south |
+| [x] | C1 | CP_Elec_6.3x7.7_EEEFTE221XAP | C190724 | Top | 0 | 180 | 180 | 1 (15V) | + (pad 1) **west** (-2.25 / 0 mm) | - |
+| [x] | C2 | CP_Elec_6.3x7.7_EEEFTE221XAP | C190724 | Top | 270 | 90 | 180 | 1 (15V_ISO_SEC) | + (pad 1) **north** (0 / 2.25 mm) | - |
 
 ## Two-pin parts without polarity
 

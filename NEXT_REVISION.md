@@ -8,6 +8,10 @@ the changes below is in it yet. Each item points to the study that backs it.
 authoritative list of what was done is `kicad_next/CHANGES_5_2.md`. Rows below keep their original wording where
 later stages changed them; the main later changes are marked.
 
+**2026-12-15: the 5.2 board was ordered from JLCPCB** (fab package of commit `a9b0754`, `kicad_next/README.md`).
+From here on this file collects the changes for the revision *after* 5.2: add new items as new rows or sections,
+marked with their date, and do not change the ordered board files for them.
+
 Priority: **H** = fix / required for the new parts, **M** = should do, **L** = documentation or
 optional. Deferred optional improvements (after layout / bench): [OPTIONAL_IMPROVEMENTS.md](OPTIONAL_IMPROVEMENTS.md). "Decided" = the user has agreed; "to confirm" = needs an answer or a measurement first.
 

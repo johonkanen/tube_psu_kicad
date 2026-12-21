@@ -3,14 +3,15 @@
 Ready-to-paste prompt for the next agent session. Replaced at the end of every phase or session, see
 PLAN.md section 9.
 
-State written 2026-12-12, after stage 20a (TR3 pins); pre-order verification and documentation audit 2026-11-30 (tube_power 5.2, `kicad_next/`).
+State written 2026-12-21. **The tube_power 5.2 board was ordered from JLCPCB on 2026-12-15** (fab package of commit `a9b0754`, `kicad_next/`). Last board stages: 20a (TR3 pins), 20b (R13 100R).
 
 ---
 
-Continue the tube_power 5.2 board in `/home/jari/dev/tube_psu_kicad` (`kicad_next/tube_psu_5_2.kicad_pcb`, 6 layers).
+The tube_power 5.2 board is ordered: **do not change the board, schematic or fab files** unless the owner asks;
+board changes are items for the next revision (`NEXT_REVISION.md`). Work continues on bring-up preparation, in `/home/jari/dev/tube_psu_kicad` (`kicad_next/tube_psu_5_2.kicad_pcb`, 6 layers).
 Read first: this file, `kicad_next/review/RESOLUTIONS.md` (status of every should-fix finding of the fourteen reviews
 and the pre-order verification), `kicad_next/review/preorder/SIGNOFF.md`, `kicad_next/CHANGES_5_2.md` section 6,
-`kicad_next/fab/README.md`, and the newest "Stage" sections at the top of `kicad_next/README.md` (20a … 15a).
+`kicad_next/fab/README.md`, and the newest "Stage" sections at the top of `kicad_next/README.md` (20b … 15a).
 
 ## Session 2026-11-25 (status check only, no design change)
 
@@ -102,7 +103,21 @@ and the pre-order verification), `kicad_next/review/preorder/SIGNOFF.md`, `kicad
   regenerated (Gerbers, drills, HAND_ASSEMBLY changed; BOM / CPL not affected: TR3 is hand-fitted).
 - The TR3 STEP model was written with CadQuery 2.8.0 from a temporary venv; if `gen_next_3d.py --check` reports it in
   the usual venv, run `gen_next_3d.py` once.
-- Not committed, not pushed.
+- Committed, merged to main (`eac6f6b`, follow-up `88b82a1`) and pushed.
+
+## Sessions 2026-12-11 to 2026-12-21: order
+
+- Owner 2026-12-11: heater LLC switches Q10 / Q11 stay IPD60R280P7S (NEXT_REVISION 5.4). Stackup JLC06161H-7628D.
+- CPL: Q1 / Q2 / Q10 / Q11 placed at their pad-box centre (`4284288`). Per-LCSC rotation corrections from JLC's
+  placement preview (`PREVIEW_FIX` in `jlc_fab.py`, `992b97c`): TLV316, ADC121S101, TPS73033, BSS138, REF3325 -90,
+  MIC5205 +90, LFPAK Q1 / Q2 180.
+- **Stage 20b** (`5783683`, value only): R13 1k -> 100R (C22775) so AD2 settles at 1 MSPS as AD1; C27 8.9 kHz
+  anti-alias pole kept. CHANGES 6.16, J2_PINOUT (1 MSPS notes, SCLK isolator round trip).
+- **Ordered 2026-12-15** at `a9b0754`. On 2026-12-18 the owner's full top / bottom preview images were overlaid with
+  the board's pads: every position, every pin 1, all 21 diode cathodes and the three electrolytics correct; U10 now
+  shows a model. `ROTATION_CHECK.md`: all 53 rows ticked.
+- 2026-12-21: status documents updated; merged branch `transformer_rewire` deleted on origin.
+- This machine: fab copy in `/mnt/c/dev/tube_psu_5v2_jlc`; `~/.venvs/cq` exists.
 
 ## Where the design stands
 
@@ -110,7 +125,7 @@ and the pre-order verification), `kicad_next/review/preorder/SIGNOFF.md`, `kicad
   (courtyards_overlap 136, pth_inside_courtyard 2); gate `tools/next/check_next.sh` passes;
   `python3 tools/next/check_creepage.py` (four layer-split passes, ≈ 8 min) 0 violations after stage 20a (2026-12-12). Acceptance bar: match the bench-verified 5.1 board and add creepage.
 - All fourteen design reviews done (`kicad_next/review/findings/` 01–14). Fixes on the board: stages 13a–13d,
-  14a–14h, 15a–15g, 16a–16b, 17a–17b, 18a–18f, 19a, 20a; pre-order verification P1–P5 GO (`review/preorder/SIGNOFF.md`). **Stage 16a fixed a blocker found by review 13: SICD1 / SICD2 were reversed for a diode
+  14a–14h, 15a–15g, 16a–16b, 17a–17b, 18a–18f, 19a, 20a, 20b; pre-order verification P1–P5 GO (`review/preorder/SIGNOFF.md`). **Stage 16a fixed a blocker found by review 13: SICD1 / SICD2 were reversed for a diode
   clamped tab-to-plate (cathode on the PFC drain); new footprint `TO-220-2_Vertical_KA`, copper swapped. Boards must
   not be made from any revision before d3be2f7.** Stage 16b moved C102 clear of the H8 screw head. Stages 17a / 17b put the primary heatsink line on one flat plate (SICD2 pins x 3.40, Q19 / Q7 pins x 11.60, DRV5 group 0.85 mm west). Owner decisions of 2026-11-24, all in the design:
   - 15a C141 100 nF at DRV6 VDDB; 15b R68 → six 73.2k 1206 (97 mW each); R4–R6 200k (15c) → 180k (18a) → 120k (18d) → **110k (C17904, 18e, X-cap discharge 1.94 s worst case)**; C69 1 µF at REF3325 (18a); C38 680 nF hand-fitted (18e);
@@ -123,7 +138,7 @@ and the pre-order verification), `kicad_next/review/preorder/SIGNOFF.md`, `kicad
     footprints.
 - Documents: TR1 winding specification consolidated at the top of `simulation/flyback/EEL19_DESIGN.md`; firmware
   constants and bring-up cautions in `kicad_next/J2_PINOUT.md`.
-- Fabrication set: `kicad_next/fab/` from `tools/next/jlc_fab.py` (regenerated after stage 20a; SMD-only assembly, rotation check list, hand-assembly sheet, order remarks and assembly drawings; `--check` up to date; copy in `/mnt/c/dev/tube_psu_jlc`).
+- Fabrication set: `kicad_next/fab/` from `tools/next/jlc_fab.py` (the ordered package is commit `a9b0754`; SMD-only assembly, rotation check list, hand-assembly sheet, order remarks and assembly drawings; `--check` up to date; copy in `/mnt/c/dev/tube_psu_5v2_jlc` or `/mnt/c/dev/tube_psu_jlc`, by machine).
 - New one-shot board-edit helpers: `tools/next/s15_common.py` (add / replace footprints from the netlist) on top of
   `s14_common.py`; `tools/next/update_board_parts.py` now also empties an LCSC field the schematic leaves empty.
 
@@ -139,12 +154,9 @@ and the pre-order verification), `kicad_next/review/preorder/SIGNOFF.md`, `kicad
 2. **Update `simulation/dab/dab_spice.py` to the IPA60R280CFD7** (it still models the STF7N60M2; the CFD7 check in
    DAB_SIMULATION.md 2.9 is a scratch-run result) and re-run ZVS / losses, start-up and the ±2 % mismatch at
    Lm 120 µH / 200 ns.
-3. **Assembly-order preparation: done** (stages 18b / 18c): `kicad_next/fab/` now holds `ROTATION_CHECK.md`,
-   `HAND_ASSEMBLY.md`, `ORDER_REMARK.md` and the assembly drawings; rails / fiducials note and anchor list in the fab
-   README; C10 / C26 DNP. **Left for the owner at the order:** tick off `ROTATION_CHECK.md` in JLC's placement preview
-   (the rotation corrections and the bottom-side rule come from the common KiCad → JLC tools and are not verified),
-   buy the 23 THT parts listed in `NOT_ASSEMBLED.md` (SMD-only assembly since stage 18f), check stock on the day,
-   paste the remarks, "confirm production file".
+3. **Order: done 2026-12-15** (rotations checked in JLC's preview, all rows of `ROTATION_CHECK.md` ticked). Left for
+   the owner: buy the 23 THT parts and the consigned parts listed in `NOT_ASSEMBLED.md`; when the boards arrive,
+   check the placement against `ROTATION_CHECK.md` and the assembly drawings, then solder by `HAND_ASSEMBLY.md`.
 4. Bench items once a board exists: listed at the end of RESOLUTIONS.md (TR3 Lm tuning, DAB phase offset / loop gain,
    ESL caps, heater SR window / f_min, DRV6 VDDB ringing, isolator outputs during DAB switching).
 

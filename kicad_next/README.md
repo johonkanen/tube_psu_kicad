@@ -8,7 +8,7 @@ State: **phase 3 done (2026-11-18)** – footprints and 3D models for every part
 questions and the generated netlist diff 5.1 → 5.2: [CHANGES_5_2.md](CHANGES_5_2.md)); phase 1 (2026-11-17):
 6-layer board skeleton, stackup, JLC rules, net classes per isolation domain, creepage / clearance rules.
 
-**Current state (2026-12-15): ORDERED from JLCPCB on 2026-12-15** with the fab package of commit `a9b0754` (`kicad_next/fab/`; rotations of 20 parts confirmed in JLC's placement preview, `fab/ROTATION_CHECK.md`). Changes to the board from here on are next-revision items (`NEXT_REVISION.md`). Routed and checked; pre-order sign-off GO ([review/preorder/SIGNOFF.md](review/preorder/SIGNOFF.md)).
+**Current state (2026-12-15): ORDERED from JLCPCB on 2026-12-15** with the fab package of commit `a9b0754` (`kicad_next/fab/`; rotations of 20 parts confirmed in JLC's placement preview before the order, the other 33 polarised parts and all positions on 2026-12-18, `fab/ROTATION_CHECK.md`). Changes to the board from here on are next-revision items (`NEXT_REVISION.md`). Routed and checked; pre-order sign-off GO ([review/preorder/SIGNOFF.md](review/preorder/SIGNOFF.md)).
 Stage 20b (2026-12-15): R13 1k → 100R, AD2 settles at 1 MSPS. Stage 20a (2026-12-12): TR3 winding ends on the middle bobbin pins 4 / 6 and 11 / 13, pins 1 / 16 soldered for
 support, drill 1.3 mm. Stage 19a (2026-12-01): copper at three current necks (Q8 source tongue on In1 / In4, HT_GND vias at the heater
 SR sources, one more R83 GND via). Stage 18f: SMD-only JLC assembly with every THT part hand-fitted (BOM 92 lines / 316 parts, top 94 / bottom 222,

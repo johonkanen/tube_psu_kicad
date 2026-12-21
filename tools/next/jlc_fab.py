@@ -149,6 +149,11 @@ PREVIEW_FIX = {
 # after the re-upload.
 PREVIEW_OK = {"Q10", "Q11", "U1", "U4", "DRV1", "DRV2",
               "U2", "U3", "U6", "U8", "U9", "AD1", "AD2", "V2", "V3", "V4", "Q9", "REF1", "Q1", "Q2"}
+# Seen correct on 2026-12-18 (after the order): the owner's full top / bottom preview images overlaid with the board's
+# pads - pin-1 dot on pad 1, cathode band on pad C, + on pad 1 of the cans. U10 (C398356) now shows a model.
+PREVIEW_OK |= {"DRV3", "DRV4", "DRV5", "DRV6", "ISO1", "ISO2", "U11", "PWM2", "U10", "C1", "C2", "C58",
+               "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11", "D14", "D18", "D19",
+               "D28", "D29", "D30", "D31", "D32", "D33", "D34", "D35"}
 
 
 def preview_fix(lcsc):
@@ -1066,8 +1071,9 @@ def generate(out):
     A("**Corrections from JLC's placement preview (2026-12-15, `PREVIEW_FIX`)**, added to the footprint correction "
       "for these LCSC parts. In the owner's preview screenshots their JLC model sat 90 / 180 deg off the pads, so "
       "the convention corrections above are not enough for them. Seen correct in the same preview: "
-      + " ".join(sorted(PREVIEW_OK, key=refkey)) + " (the corrected parts confirmed after the re-upload). U10 (C398356) "
-      "showed no model in the preview: check its BOM match / stock in JLC's BOM step.")
+      + " ".join(sorted(PREVIEW_OK, key=refkey)) + " (the corrected parts confirmed after the re-upload; the rest on 2026-12-18, after the order, in full top / "
+      "bottom preview images overlaid with the board's pads). U10 (C398356) showed no model on 2026-12-15 and "
+      "shows one, pin 1 correct, on 2026-12-18.")
     A("")
     A(md_table(["LCSC", "Extra deg", "Parts / what the preview showed"],
                [(k, f"{v[0]:+d}", v[1]) for k, v in PREVIEW_FIX.items()]))
@@ -1243,7 +1249,7 @@ def generate(out):
           "in mm (x / y).",
           "* `CPL rot` is what JLC receives; `KiCad rot` the board orientation; `Corr.` the `ROTATION_FIX` value plus "
           "the `PREVIEW_FIX` value of the LCSC part (JLC preview 2026-12-15, README \"Rotations\"). `[x]` = seen "
-          "correct in JLC's preview (2026-12-15); the other rows are still to be checked there.",
+          "correct in JLC's preview (2026-12-15, the last 33 rows 2026-12-18); every row is ticked.",
           "* Proteus-numbered footprints (`*_Proteus`): the pad names differ from the data-sheet pin numbers on "
           "SOT-23_Proteus (JEDEC pin 1 = pad 2, the single pad = pad 1); the position given is the physical pin 1.", "",
           md_table(["OK", "Refdes", "Footprint", "LCSC", "Side", "KiCad rot", "CPL rot", "Corr.", "Marker pad (net)",

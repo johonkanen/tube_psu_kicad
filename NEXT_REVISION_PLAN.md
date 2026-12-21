@@ -1,8 +1,9 @@
 # Next revision (tube_power 5.2) – implementation plan
 
-**Status 2026-11-30: phases 1–6 done** (board fully routed and reviewed, stages in
+**Status 2026-12-21: all phases done, board ordered from JLCPCB on 2026-12-15** (fab package of commit `a9b0754`,
+[kicad_next/README.md](kicad_next/README.md)). Earlier status, 2026-11-30: **phases 1–6 done** (board fully routed and reviewed, stages in
 [kicad_next/README.md](kicad_next/README.md)); **phase 7:** fab package ready (`kicad_next/fab`, SMD-only JLC assembly),
-pre-order sign-off GO ([kicad_next/review/preorder/SIGNOFF.md](kicad_next/review/preorder/SIGNOFF.md)), not yet ordered.
+pre-order sign-off GO ([kicad_next/review/preorder/SIGNOFF.md](kicad_next/review/preorder/SIGNOFF.md)), not yet ordered (at that date).
 The plan below is kept as written; parts and tools it names were later superseded where marked (current parts:
 [kicad_next/CHANGES_5_2.md](kicad_next/CHANGES_5_2.md)).
 
