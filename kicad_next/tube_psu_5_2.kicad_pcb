@@ -52057,7 +52057,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "S1M"
+		(property "Value" "US1M"
 			(at 0 -2.6 0)
 			(layer "B.Fab")
 			(uuid "80bcc931-fb7b-4ce1-aacc-5dd86ed57db3")
@@ -52097,7 +52097,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C64915"
+		(property "LCSC" "C412437"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -56319,7 +56319,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "S1M"
+		(property "Value" "US1M"
 			(at 0 -2.6 180)
 			(layer "B.Fab")
 			(uuid "ea60f646-3a56-4e00-86d3-2a973036ee62")
@@ -56359,7 +56359,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C64915"
+		(property "LCSC" "C412437"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -57889,7 +57889,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "S1M"
+		(property "Value" "US1M"
 			(at 0 -2.6 180)
 			(layer "B.Fab")
 			(uuid "7ecbc90e-60d1-4cfe-85d8-32f40d4789c8")
@@ -57929,7 +57929,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C64915"
+		(property "LCSC" "C412437"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)

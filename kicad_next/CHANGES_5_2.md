@@ -269,7 +269,10 @@ Parts: 5.1 315, 5.2 369; removed 12, added 66.
 | D5 | ES1A -> ES1D |  |  |
 | D6 | ES1A -> ES1D |  |  |
 | D8 | ES1A -> US1M |  |  |
+| D11 | S1M -> US1M |  |  |
 | D14 | ES1A -> ES1D |  |  |
+| D18 | S1M -> US1M |  |  |
+| D19 | S1M -> US1M |  |  |
 | D29 | ES1A -> ES1D |  |  |
 | DB1 |  |  | tube_psu:D_Bridge_TBS -> tube_psu_next_parts:D_Bridge_TBS |
 | DRV1 | IXDD609D2TR -> UCC27511ADBVR | IXDD609 -> UCC27511A | tube_psu:DFN-8-1EP_P0.95mm_IXDD60xD2 -> Package_TO_SOT_SMD:SOT-23-6 |

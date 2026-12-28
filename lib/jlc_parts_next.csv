@@ -124,10 +124,10 @@ D7,S1M,tube_psu:D_SMA_AC,C64915,S1M,MDD(Microdiode Semiconductor),extended,14332
 D8,US1M,tube_psu:D_SMA_AC,C412437,US1M,MDD(Microdiode Semiconductor),basic,1969040,0.0134,2026-11-18,exact,,US1M 1000 V ultrafast (NR 1.9: >= 600 V)
 D9,ZLLS400TA,tube_psu:D_SOD-323_AC,C460267,ZLLS400TA,Diodes Incorporated,extended,5662,0.2931,2026-11-17,exact,,
 D10,ZLLS400TA,tube_psu:D_SOD-323_AC,C460267,ZLLS400TA,Diodes Incorporated,extended,5662,0.2931,2026-11-17,exact,,
-D11,S1M,tube_psu:D_SMA_AC,C64915,S1M,MDD(Microdiode Semiconductor),extended,143322,0.0163,2026-11-17,exact,,"S1M 1000 V standard recovery, as designed"
+D11,US1M,tube_psu:D_SMA_AC,C412437,US1M,MDD(Microdiode Semiconductor),basic,1969040,0.0134,2026-11-18,exact,,"US1M 1000 V ultrafast, 75 ns (bootstrap; S1M on the boards ordered 2026-12-15)"
 D14,ES1D,tube_psu:D_SMA_AC,C116492,ES1D,Shandong Jingdao Microelectronics,extended,236108,0.0112,2026-11-18,exact,,"ES1D 200 V (5.2: schematic value corrected from ES1A, as fitted / as the JLC choice of 5.1)"
-D18,S1M,tube_psu:D_SMA_AC,C64915,S1M,MDD(Microdiode Semiconductor),extended,143322,0.0163,2026-11-17,exact,,"S1M 1000 V standard recovery, as designed"
-D19,S1M,tube_psu:D_SMA_AC,C64915,S1M,MDD(Microdiode Semiconductor),extended,143322,0.0163,2026-11-17,exact,,"S1M 1000 V standard recovery, as designed"
+D18,US1M,tube_psu:D_SMA_AC,C412437,US1M,MDD(Microdiode Semiconductor),basic,1969040,0.0134,2026-11-18,exact,,"US1M 1000 V ultrafast, 75 ns (bootstrap; S1M on the boards ordered 2026-12-15)"
+D19,US1M,tube_psu:D_SMA_AC,C412437,US1M,MDD(Microdiode Semiconductor),basic,1969040,0.0134,2026-11-18,exact,,"US1M 1000 V ultrafast, 75 ns (bootstrap; S1M on the boards ordered 2026-12-15)"
 D28,ZLLS400TA,tube_psu:D_SOD-323_AC,C460267,ZLLS400TA,Diodes Incorporated,extended,5662,0.2931,2026-11-17,exact,,
 D29,ES1D,tube_psu:D_SMA_AC,C116492,ES1D,Shandong Jingdao Microelectronics,extended,236108,0.0112,2026-11-18,exact,,"ES1D 200 V (5.2: schematic value corrected from ES1A, as fitted / as the JLC choice of 5.1)"
 D30,ZLLS400TA,tube_psu:D_SOD-323_AC,C460267,ZLLS400TA,Diodes Incorporated,extended,5662,0.2931,2026-11-17,exact,,

@@ -8435,7 +8435,7 @@
 				)
 			)
 		)
-		(property "Value" "S1M"
+		(property "Value" "US1M"
 			(at 160.02 134.62 0)
 			(effects
 				(font
@@ -8470,7 +8470,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C64915"
+		(property "LCSC" "C412437"
 			(at 160.02 132.08 0)
 			(effects
 				(font

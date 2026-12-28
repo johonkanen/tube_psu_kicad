@@ -18,7 +18,7 @@ sh = sheet("02_dhb_gate_drive.kicad_sch")
 ucc21520_cell(sh, "DRV5", g(100), g(44), vdd="5V", gnd="GND",
               pwm=("PRI_DHB_HI", ("R73", "10k")), nc1=("B12", ("R74", "10k")), dt=("R127", "10k", "C118", "100p"),
               cdec=("C94", "100n", 1),
-              boot=(("D19", "S1M"), ("R41", "2R"), ("C92", "1u", 2)), rail="15V",
+              boot=(("D19", sh_value("D19")), ("R41", "2R"), ("C92", "1u", 2)), rail="15V",
               railcaps=[("C95", "4.7u", 2), ("C96", "1u", 1)], boot_side="A",
               vo_hi="DHB_HI_GATE", src_hi="DHB_HI_SOURCE", vo_lo="DHB_LOW_GATE",
               dis=("DAB_DIS", ("R129", "10k"), ("C120", "1n")))
@@ -30,7 +30,7 @@ sh.text("DAB_DIS (J2-18, FPGA): high = all four DAB gates off; R129 pull-down = 
 ucc21520_cell(sh, "DRV6", g(100), g(130), vdd="5V_ISOL", gnd="ISO_GND",
               pwm=("ISO_SEC_DHB_HI", ("R75", "10k")), nc1=("ISO_SEC_DHB_LO", ("R76", "10k")),
               dt=("R128", "10k", "C119", "100p"), cdec=("C93", "100n", 1),
-              boot=(("D18", "S1M"), ("R46", "2R"), ("C46", "1u", 2)), rail="15V_ISO_SEC",
+              boot=(("D18", sh_value("D18")), ("R46", "2R"), ("C46", "1u", 2)), rail="15V_ISO_SEC",
               railcaps=[("C72", "4.7u", 2), ("C43", "1u", 2)], boot_side="A",
               vo_hi="DHB_HI_GATE_SEC", src_hi="DHB_HI_SOURCE_SEC", vo_lo="DHB_LOW_GATE_SEC",
               dis=("DAB_DIS_SEC", None, None))

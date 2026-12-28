@@ -352,6 +352,15 @@ R5 R6`, 8 field changes, the board diff is those lines only).
 * Ripple into the mains at 140 kHz against 5.1 as built (−67.6 dB): 18d −3.1 dB, **18e −7.5 dB** (`x_cap_study.py`).
 * Fab: C38 leaves the BOM / CPL and goes into `HAND_ASSEMBLY.md` group 3 (fit before CM1 / CM4; note in `jlc_fab.py`).
 
+## Bootstrap diodes D11, D18, D19 S1M → US1M (2026-12-28, after the order)
+
+For the next revision; **the boards ordered 2026-12-15 (a9b0754) carry S1M** and `fab/` is left as ordered, so
+`jlc_fab.py --check` reports the BOM, rotation list, assembly drawings and fab README as out of date until the next
+fab run (Gerbers, drills and CPL are unchanged). Value-only change, procedure of stage 18a, plus sheet 2
+now takes the D18 / D19 value from the part map. US1M C412437 (75 ns, as D8) for the 400 kHz soft start of the LLC
+(`simulation/heater_dab/HEATER_DAB.md`). **D7 (flyback clamp) stays S1M:** in the saved 450 V / 20 W netlist a fast diode
+raises the peak drain voltage from 621 to 670 V (limit 640 V), because the slow recovery discharges the clamp.
+
 ## Stage 18d: X capacitors C86 / C117 680n → 1 µF, R4–R6 180k → 120k (2026-11-28)
 
 Owner decision 2026-11-28 after the PFC input-filter study (CHANGES_5_2.md 6.11). Value-only change, procedure of stage
