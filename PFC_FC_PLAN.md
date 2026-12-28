@@ -40,11 +40,11 @@ The switch node, the flying capacitors and the inductor stay on the plug-in boar
 the connector. The main board keeps its rule of no DC+ / power GND on inner layers; the plug-in board needs inner power
 copper to close the switching loops and is exempt.
 
-## 2. Operating point (540 W decided)
+## 2. Operating point (350 W continuous, 540 W short peak)
 
 | | Value | Basis |
 |---|---|---|
-| Power / mains / bus | 540 W / 230 V (207–253 V) / 400 V | 5.2 review, findings 05 |
+| Power / mains / bus | **350 W continuous, 540 W short peak** (owner 2026-12-28) / 230 V (207–253 V) / 400 V | 5.2 review, findings 05 |
 | Line current at 540 W | 2.35 A rms, 3.3 A peak (3.7 A at 207 V) | |
 | Cell voltage | 133 V (150 V at a 450 V bus) | 400 V / 3 |
 | FET switching frequency | **runs at 300 kHz** (900 kHz at the inductor; no fan, owner 2026-12-27); board stays sized for 500 kHz, first pulses at 140–200 kHz | section 3 |
@@ -167,33 +167,36 @@ dielectric, no vias in the gate loop, small switch-node copper. Leave places for
 DAB stay on it. A bare board without a sink would run about 120 K above ambient at 500 kHz.
 `simulation/pfc_fc/plate_thermal.py`, plate rise / GaN junction at **70 °C ambient** (the 5.1 design value):
 
-| Plate | K/W | 300 kHz, 200 W | 300 kHz, 540 W | 500 kHz, 200 W | 500 kHz, 540 W |
-|---|---|---|---|---|---|
-| heat into the plate | | 3.6 W | 7.5 W | 5.7 W | 10.2 W |
-| flat 120 x 30 mm (5.2 assumption) | 15.0 | 54 K / 136 °C | 112 K / 199 °C | 85 K / 174 °C | 153 K / 249 °C |
-| flat 120 x 45 mm | 10.6 | 38 K / 120 °C | 80 K / 166 °C | 60 K / 149 °C | 108 K / 204 °C |
-| **120 x 45 mm + 8 fins 12 mm** | 6.9 | 25 K / 106 °C | **51 K / 138 °C** | 39 K / 128 °C | 70 K / 166 °C |
-| same, about 1.5 m/s air | 3.1 | 11 K / 93 °C | 24 K / 110 °C | 18 K / 107 °C | 32 K / 128 °C |
+| Plate | K/W | 300 kHz, 200 W | 300 kHz, 350 W | 300 kHz, 540 W | 500 kHz, 350 W | 500 kHz, 540 W |
+|---|---|---|---|---|---|---|
+| heat into the plate | | 3.6 W | 5.0 W | 7.5 W | 7.4 W | 10.2 W |
+| flat 120 x 30 mm (5.2 assumption) | 15.0 | 54 K / 136 °C | 75 K / 159 °C | 112 K / 199 °C | 111 K / 203 °C | 153 K / 249 °C |
+| flat 120 x 45 mm | 10.6 | 38 K / 120 °C | 53 K / 137 °C | 80 K / 166 °C | 78 K / 170 °C | 108 K / 204 °C |
+| **120 x 45 mm + 8 fins 12 mm** | 6.9 | 25 K / 106 °C | **34 K / 118 °C** | 51 K / 138 °C | 51 K / 143 °C | 70 K / 166 °C |
+| same, about 1.5 m/s air | 3.1 | 11 K / 93 °C | 16 K / 99 °C | 24 K / 110 °C | 23 K / 115 °C | 32 K / 128 °C |
 
 - The board stands in front of part of the plate; 75 % of the cooling of that part is counted as lost.
-- **Treat 540 W as a peak of minutes until the plate is measured:** 138 °C (141 °C at 207 V) leaves about 10 K to the limit, less than the uncertainty of the estimate. At 200 W there are more than 40 K.
-- 70 °C is the air inside, not the plate: with fins the plate itself reaches about 121 °C at continuous 540 W.
+- **350 W continuous at 300 kHz: 118 °C, 120 °C at 207 V; with the 30 % uncertainty 135 °C.** Limit 150 °C, so this works without a fan.
+- A short 540 W peak from the warm plate gives 123 °C (139 °C with 30 %). The time constant of the finned plate is about 5 minutes; after many minutes at 540 W it is 138–141 °C.
+- 70 °C is the air inside, not the plate: with fins the plate itself reaches about 105 °C at 350 W and 121 °C at continuous 540 W.
 - **Thermal pad: 5 W/mK or better, 0.25 mm at most, at least 1 kV, usable at 150 °C.** The bar presses on the back of the die (2.6 mm²), so the pad decides: junction above
   plate at 540 W and 300 kHz 9 K with 0.20 mm / 8 W/mK, 17 K with 0.25 mm / 5 W/mK (table), 36 K with ordinary silicone (junction 157 °C, too hot).
-- **500 kHz at continuous 540 W does not work without a fan** (166 °C, limit 150 °C).
-- **The plate needs fins.** 120 × 30 × 2 mm, the size assumed so far, overheats at continuous 540 W (limit 150 °C). *Proposed:* 45 mm high,
+- **500 kHz has no margin without a fan:** 143–145 °C at 350 W, 168 °C with the 30 % uncertainty (limit 150 °C). Stay at 300 kHz.
+- **The plate needs fins.** 120 × 30 × 2 mm, the size assumed so far, overheats at 350 W already (159 °C, limit 150 °C). *Proposed:* 45 mm high,
   8 fins of 12 mm (not more: the bulk capacitors start 14 mm from the plate) on the freed 48 mm of its east face, two 3 mm bars on the west face for the FETs. The bulk capacitors beside it are 45 mm high too.
-- Continuous 540 W at 500 kHz also wants some airflow, one reason to run at 300 kHz (no fan). The 5.1 continuous load is about 130 W, with 540 W as a peak, and
+- 500 kHz also wants some airflow, one reason to run at 300 kHz (no fan). The 5.1 continuous load is about 130 W, with 540 W as a peak, and
   the plate takes minutes to warm up.
 - The numbers are estimates (± 30 %); heat through the board into the plate is not counted. Measure the plate temperature in step 5.
 - The FET side presses on the plate through an insulating pad that covers the FETs and the copper around them. The FETs sit
   at six potentials up to 400 V, so the pad needs a rated isolation voltage.
 - **Earthed plate** (owner 2026-12-28: its screws connect to the chassis). Side A then needs *basic insulation* to the plate and the bars, about 3.2 mm creepage in air (5.2 rules for PE).
   It has 0.4 mm from capacitor pads to the bars, 0.9 mm from capacitor bodies, and 4 mm or less to the plate. *Proposed*, without a copper change:
-  - an insulating film (polyimide or similar, rated for basic insulation at 450 V and mains transients) over the whole plate face behind the board and folded round the bars,
-    at least 5 mm larger than the board on every side, with holes only for the two PEEK screws;
-  - the thermal pad on top of it, or a pad that is itself rated as basic insulation; the 1 kV above is **not enough** then. The film adds thermal resistance on the die: count it in
-    `plate_thermal.py` before choosing, the margin is only about 10 K;
+  - **the two bars of ceramic instead of aluminium**, best aluminium nitride (170 W/mK): 3 mm of solid insulation, about 1 K more at the die. Alumina (24 W/mK) costs about 9 K.
+    The soft pad on the dies then needs no insulation rating. Creepage from the board copper over the side of the bar is about 3.4 mm;
+  - an insulating film (polyimide or similar, rated for basic insulation at 450 V and mains transients) on the plate face behind the board, at least 5 mm larger than the board on
+    every side, sealed to the bars and with holes only for the bars and the two PEEK screws;
+  - **no plastic film over the dies:** 50 µm of ordinary polyimide on 2.6 mm² is 159 K/W and puts the junction above 200 °C;
+  - ceramic bars are brittle and cannot be screwed: bond them to the plate with thermal adhesive (replaces the M2.5 screws above);
   - a voltage test between the whole primary side and the plate after assembly;
   - the inductor pins trimmed and covered by the film.
   - Not calculated yet: the insulation values against the standard, and the common-mode current through the plate.
@@ -503,5 +506,5 @@ Decided by the owner on 2026-12-27: 4 levels, 500 kHz sizing, **540 W without ex
 **primary heatsink plate**, no mains polarity comparator, **no fan** (so 300 kHz with 33 µH).
 
 Open:
-1. Is 70 °C still the right ambient? Estimated junction at continuous 540 W without a fan: 138–141 °C at 300 kHz with the pad of section 5 (limit 150 °C), 166–170 °C at 500 kHz.
+1. Is 70 °C still the right ambient? Estimated junction without a fan at 300 kHz: 118–120 °C at 350 W continuous, 123 °C in a short 540 W peak (limit 150 °C).
 2. Coilcraft's answer on the operating voltage of the AGP2923.

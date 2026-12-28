@@ -26,7 +26,7 @@ SINKS = [("flat 120 x 30 mm (5.2 assumption)", ua(0.030) * (1 - COVER)), ("flat 
 def tot(x): return x if isinstance(x, (int, float)) else (x["total"] if isinstance(x, dict) else (sum(x)))
 
 if __name__ == "__main__":
-    ops = [(f, L, p) for f, L in ((300e3, 33e-6), (500e3, 20e-6)) for p in (130.0, 200.0, 540.0)]
+    ops = [(f, L, p) for f, L in ((300e3, 33e-6), (500e3, 20e-6)) for p in (200.0, 350.0, 540.0)]
     print(f"{'':36s}{'K/W':>6s}" + "".join(f"{f/1e3:.0f}k/{p:.0f}W".rjust(11) for f, _, p in ops))
     heat, fet = [], []
     for f, L, p in ops:
