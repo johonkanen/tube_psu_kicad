@@ -49,6 +49,30 @@ The switch node, the flying capacitors and the inductor stay on the plug-in boar
 the connector. The main board keeps its rule of no DC+ / power GND on inner layers; the plug-in board needs inner power
 copper to close the switching loops and is exempt.
 
+### Is it better than the dual boost of 5.2?
+
+**Not in efficiency, and this amplifier does not need it. It is built for the multilevel converter itself** (owner 2026-12-28).
+Losses without the inductors (`simulation/pfc_fc/compare_dual_boost.py`; rough, nothing measured, the toroids of 5.2 are unknown):
+
+| Power | 5.2 dual boost, 140 kHz, 200 µH | FC board, 300 kHz, 33 µH | of that fixed: resistors 1.1 W, driver supplies 0.4 W |
+|---|---|---|---|
+| 130 W (typical load of 5.1) | 1.7–2.6 W | 4.6 W | 1.5 W |
+| 200 W | 2.4–3.4 W | 4.9 W | 1.5 W |
+| 350 W | 3.9–5.5 W | 5.6 W | 1.5 W |
+| 540 W | 6.2–8.5 W | 6.7 W | 1.5 W |
+
+| Better with the FC board | Price |
+|---|---|
+| one 33 µH inductor instead of two toroids of about 200 µH | 240 parts, $88 at JLC plus consigned parts and assembly |
+| ripple current 1.1 A at 900 kHz instead of 2.0–3.6 A at 140 kHz | firmware: balancing, dead-time correction, more protection; more ways to fail |
+| switching steps of 133 V instead of 400 V; unbalanced capacitors put some of the ripple at 300 kHz | primary to 420V 820 Vpk instead of 778: TR3 cover, 13.0 mm |
+| continuous current down to no load; the dual boost is discontinuous at light load | cooling plate 88 × 90 mm, 95 mm high |
+| the SiC parts of 5.2 (C2M0160120D, C3D02060A) are obsolete, but have successors | |
+
+- For efficiency alone, two 50 Hz MOSFETs in place of the return through DB1 would be simpler: about 1 W less at 350 W.
+- 5.2 keeps the dual boost and stays the working supply. Measure its efficiency, mains current and interference: that is the reference for this board.
+- If the light-load loss matters later: larger balancing resistors (47k now, 1.1 W; check the charging of the flying capacitors first, section 4) and a lower frequency at light load.
+
 ## 2. Operating point (350 W continuous, 540 W short peak)
 
 | | Value | Basis |
@@ -537,9 +561,10 @@ The plug-in board is built and tested (step 5) before the main board is ordered.
 
 Decided by the owner on 2026-12-27: 4 levels, 500 kHz sizing, **540 W without extra headroom**, consigned UCC33420, cooling on the
 **primary heatsink plate**, no mains polarity comparator, **no fan** (so 300 kHz with 33 µH).
+Decided on 2026-12-28: the board is built for the multilevel converter itself, not for efficiency (section 1).
 
 Open:
-1. Is 70 °C still the right ambient? Estimated junction without a fan at 300 kHz: 118–120 °C at 350 W continuous, 123 °C in a short 540 W peak (limit 150 °C).
+1. Is 70 °C still the right ambient? Estimated junction without a fan at 300 kHz with the 88 × 90 mm plate: 125 °C at 350 W continuous (limit 150 °C).
 2. Coilcraft's answer on the operating voltage of the AGP2923.
 
 ## 12. Main board 5.3 (`kicad_5_3/`, started 2026-12-28)
