@@ -70,6 +70,11 @@ def studies():
                    for lo, n, ls in ((190e-6, 32, 60e-6), (253e-6, 31, 56.3e-6), (237e-6, 30, 52.7e-6))
                    for v, o, i in ((400, 6.4, 0), (400, 6.4, 2), (400, 6.4, 5), (400, 6.4, 15), (380, 6.5, 0),
                                    (380, 6.5, 2), (380, 6.5, 15), (420, 6.3, 0), (420, 6.3, 15))]
+    # proposed DAB with the on-resistances of the Infineon models at 100 C, for the LLC comparison (spice_llc.py)
+    s["final"] = [case(fsw=200e3, dtp=200e-9, iload=i, vdc=v, vref=o, lopen=215e-6, nturns=30, lsc=52.7e-6,
+                       cscale=SMALL, rdsp=0.86, rdss=1.3e-3)
+                  for v, o, i in ((400, 6.4, 0), (400, 6.4, 2), (400, 6.4, 5), (400, 6.4, 10), (400, 6.4, 15),
+                                  (380, 6.5, 0), (380, 6.5, 15))]
     return s
 
 

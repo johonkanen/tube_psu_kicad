@@ -78,6 +78,26 @@ scales as 1/f. Studies `lm280`, `lm600`, `lmcorner`, `lmload`; 64 T, 200 kHz:
 - Loss = bus input - output; gate-driver power and core loss not included. Solver settings move it by about 0.5 W.
 - 14 periods from start; the uneven switches in the 190 / 270 uH runs were still drifting.
 
+## Losses against the present LLC
+
+`spice_llc.py` (ngspice) and study `final` (hVHDL_ode). Same winding resistances (0.5 ohm, 5 mohm) and 100 C
+on-resistances. DAB: 60 T, 215 uH, 200 kHz, IPD60R600P7S, 4 x 1.3 mohm. LLC: 64 T, 320 / 60 uH, 13.2 nF, IPD60R280P7S,
+centre tap with 2 x BUK9Y15-60E (19.5 mohm hot, assumed) or 2 x 1.3 mohm. Simulated loss, W:
+
+| | 2 A | 5 A | 10 A | 15 A | 380 V / 6.5 V, 15 A |
+|---|---|---|---|---|---|
+| LLC as built | 0.7 | 1.4 | 3.8 | 8.0 | 8.8 |
+| LLC with 1.3 mohm rectifier FETs | 0.5 | 0.8 | 1.6 | **2.7** | 2.9 |
+| proposed DAB | 1.2 | 1.6 | 2.6 | **4.4** | 5.6 |
+
+- The LLC rectifiers are ideal (on exactly while they conduct); the DAB includes its secondary dead time. The DAB with
+  the Infineon models (237 uH) gave 6.0 W at 15 A, so the real gap is likely larger than shown.
+- 6.7 of the LLC's 8.0 W are in the rectifier path. The DAB has two secondary FETs in series and more rms current
+  (19 A against 16.7 A).
+- 0 A: LLC below about 0.8 W up to 280 kHz; DAB 1.1 W (hVHDL_ode), 1.6 W (Infineon models, 237 uH).
+- Not included: core, gate drive, frequency-dependent winding loss. The LLC frequencies here (180-210 kHz) are higher
+  than in `../llc/TR2_OPENMAGNETICS.md` (other leakage model); do not use them for the control range.
+
 ## Other results
 
 - **Secondary FETs:** 2 mΩ hot each gives 3 W at 15 A. The present BUK9Y15-60E (19.5 mΩ hot, assumed) in a full bridge
