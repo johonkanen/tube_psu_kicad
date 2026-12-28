@@ -1,0 +1,2 @@
+fsw,lsc,lopen,nturns,vdc,vref,iload,dtp,dts,cs,rdsp,rdss,cscale,tsim,phi_cmd,phi_eff,vo,i1rms,i1pk,i2rms,ioff,t_swing,v_on,n_hard,p_out,p_pfet,p_wind,p_sfet,p_hard,p_tank
+300000,6e-05,0.00032,32,400,6.4,15,2e-07,5e-08,3e-07,0.95,0.002,0.532143,0.0025,30.8387,20.7072,6.4,0.567271,0.702412,19.5232,0.695478,1.2e-07,6.00413,0,95.8417,0.269073,2.06667,2.89273,0.0425312,100.801
