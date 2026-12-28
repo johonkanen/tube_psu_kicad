@@ -27,8 +27,12 @@ and insulating spacers at the brackets H4 / H7; no metal part may connect the pl
 through R138 88.7k / R139 49.9k, 0.1 %: 4.88–5.12 V with the 1.76–1.84 V reference. Load steps add 0.03 V, start-up at most 2.4 % (simulated, `simulation/flyback/EEL19_DESIGN.md` 13.4):
 5.25 V at worst. Not covered: a broken R138 or feedback, and ringing in the gate loop. Measure 5 V at start-up on the first 5.2 board, and the gate of Q12 on the first plug-in board.
 
-Open questions for the owner
-- PEEK M3 screws were chosen without asking; say if something else is wanted.
+**Files for JLCPCB written 2026-12-28**, not ordered: `kicad_pfc/fab/` from `tools/pfc/fab.py` (`--check` tells whether they fit the board). Start with `README.md` there. Before ordering:
+- Rotations: no correction is known for EPC2019, ThinPAK and UCC33420. Compare with `ROTATION_CHECK.md` and the drawings (pin 1 in red) in JLC's preview.
+- UCC33420RAQR, 5 per board, must be in the JLC parts library. The current sensor ACS733-20AB had 4 pieces left, one per board.
+- Order after 5.2 has been measured, so that findings from it can still go into this board.
+
+**Screws: M3 x 10 cheese head, PEEK** (decided 2026-12-28), Essentra 20834456, DigiKey 145-20834456-ND, two per board.
 
 ## 1. What changes
 
