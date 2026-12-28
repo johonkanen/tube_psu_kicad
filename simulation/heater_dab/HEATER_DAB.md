@@ -98,6 +98,66 @@ centre tap with 2 x BUK9Y15-60E (19.5 mohm hot, assumed) or 2 x 1.3 mohm. Simula
 - Not included: core, gate drive, frequency-dependent winding loss. The LLC frequencies here (180-210 kHz) are higher
   than in `../llc/TR2_OPENMAGNETICS.md` (other leakage model); do not use them for the control range.
 
+## Start-up into empty capacitors and cold filaments
+
+`spice_startup.py` (first 1 ms at a fixed frequency, 3000 uF, filaments at 1/7 of the hot resistance = 0.061 ohm,
+driver powered), `warmup.py`, study `cold`. Near 0 V output only the 60 uH leakage limits the current in both circuits.
+
+| start frequency | LLC: primary / secondary peak | DAB: primary / secondary peak |
+|---|---|---|
+| 180 (LLC) / 200 kHz (DAB) | 14 / 410 A | 5.2 / 134 A |
+| 270 kHz (present start) | 5.5 / 157 A | - |
+| 400 kHz | 2.8 / 81 A | 2.5 / 65 A |
+| 700 kHz | 1.4 / 40 A | 1.4 / 36 A |
+
+- LLC held at 20 A: about 640 kHz at 0.6 V, 630 at 1.2 V, 500 at 3 V, 200 at 6.4 V, always soft, about 5 W with
+  1.3 mohm rectifiers (14 W with 19.5 mohm).
+- DAB held at 20 A by phase at 1.2 V: 36 W at 200 kHz (59 A rms circulating in the secondary), 10.5 W at 400 kHz.
+- The rectifier driver runs from the 6.3 V output and needs up to 4.65 V. Below that the body diodes carry the
+  current: about 15 W at 20 A in the centre tap, 30 W in a full bridge (estimate, 0.75 V each).
+- Warm-up (assumed filament, 11 s on a stiff supply), time to 4.5 V / to 90 % resistance: 60 A 0.4 / 11 s,
+  40 A 2.4 / 13 s, 30 A 6 / 16 s, 20 A 20 / 29 s.
+- Body-diode start-up runs mostly did not converge and are left out. The 270 kHz peak is above the 100 A start-up peak
+  of the design document; filament resistance and wiring are not known.
+
+### Highest frequency of the present half bridge
+
+`hb_fmax.py`: Infineon IPD60R280P7S model at 100 C, board gate network, output near 0 V. Loss per FET without gate power:
+
+| frequency, dead time | peak current | Vds at turn-on | loss per FET |
+|---|---|---|---|
+| 640 kHz, 250 ns | 1.36 A | 0 V | 0.2 W |
+| 850 kHz, 250 ns | 0.97 A | 8 V | 0.2 W |
+| 900 kHz, 250 / 200 ns | 0.91 A | 15 / 259 V | 0.4 / 1.5 W |
+| 1000 kHz, 250 ns | 0.84 A | 380 V | 5.4 W |
+| 1200 kHz, 200 ns | 0.71 A | 391 V | 24 W |
+
+The limit is the current left to move 2 x 112 nC, not switching or gate loss (0.3 W per FET at 850 kHz). Hot filaments
+at no load: use at most about 280 kHz (runs at 300-340 kHz gave 16 to 319 V, 500 kHz 145 V). Winding loss at these
+frequencies is not modelled.
+
+### Starting before the PFC (320 V bus)
+
+- Peaks (primary / secondary): 270 kHz 4.3 / 122 A, 400 kHz 2.3 / 64 A, 500 kHz 1.7 / 49 A, 700 kHz 1.1 / 32 A.
+- 20 A is held at about 500 kHz at 1.2 V, 350 kHz at 3 V, 210 kHz at 4.5 V. 17 A at 5 V needs 178 kHz, 15 A at 6.4 V
+  132 kHz (`out/llc_320V.txt`; this model's frequencies read high, see the loss section).
+- Soft switching ends slightly earlier, because the FET charge hardly falls with the bus voltage: 700 kHz / 250 ns 5 V,
+  800 kHz / 300 ns 8 V, 900 kHz / 300 ns 299 V left at turn-on.
+
+### Soft start: on-time ramp at 400 kHz, frequency ramp, then the bus
+
+`softstart.py`, `softstart_edges.py`, `softstart_ramp.py`: 320 V, 3000 uF, cold filaments, rectifiers = body diodes,
+high side silent for the first 10 periods (assumed bootstrap charging).
+
+- Full width at once: 3.7 A primary / 100 A secondary peak. On-time 100 ns -> 1 us in 2 ms: 1.6 / 45 A, no overshoot
+  above the steady 24 A output. 0.5 ms: 1.8 / 50 A.
+- On-times of about 150 - 500 ns switch hard (about 300 V at turn-on, up to 8 W per FET averaged over 0.3 ms,
+  millijoules). No turn-on into a conducting body diode when starting at 100 ns; 3 small ones (0.17 A) from 300 ns.
+- Frequency ramp 400 -> 180 kHz must take seconds (assumed filament): 2 ms 62 A and still rising, 2 s 48 A, 5 s 35 A,
+  10 s 28 A peak output. Body diodes together 36 / 26 / 21 W at the worst moment; 4.5 V after 3.8 / 5.4 / 9.7 s.
+- At 180 kHz and 320 V with hot filaments: 4.9 V, 13 A on body diodes; the rectifier driver starts at up to 4.65 V.
+- Not modelled: D11 (S1M, slow recovery) as bootstrap diode at 400 kHz, the PFC start.
+
 ## Other results
 
 - **Secondary FETs:** 2 mΩ hot each gives 3 W at 15 A. The present BUK9Y15-60E (19.5 mΩ hot, assumed) in a full bridge

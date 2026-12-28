@@ -1,0 +1,83 @@
+{
+ "DAB 200 kHz driver powered": {
+  "i1mn": -4.74305,
+  "i1pk": 5.16638,
+  "i1rms": 2.15009,
+  "iavg": 47.3156,
+  "isecpk": 133.751,
+  "stack": 0.0,
+  "voend": 2.87625
+ },
+ "DAB 400 kHz body diodes  ": {
+  "i1mn": -2.16125,
+  "i1pk": 2.29723,
+  "i1rms": 1.08578,
+  "iavg": 23.8701,
+  "isecpk": 59.9233,
+  "stack": 0.0,
+  "voend": 1.44643
+ },
+ "DAB 400 kHz driver powered": {
+  "i1mn": -2.35089,
+  "i1pk": 2.44989,
+  "i1rms": 1.26292,
+  "iavg": 28.336,
+  "isecpk": 64.5542,
+  "stack": 0.0,
+  "voend": 1.71261
+ },
+ "DAB 700 kHz driver powered": {
+  "i1mn": -1.40833,
+  "i1pk": 1.40833,
+  "i1rms": 0.760324,
+  "iavg": 17.1548,
+  "isecpk": 36.1667,
+  "stack": 0.0,
+  "voend": 1.03328
+ },
+ "LLC 180 kHz body diodes  ": {
+  "i1mn": -14.0986,
+  "i1pk": 14.1011,
+  "i1rms": 3.36448,
+  "iavg": 86.5356,
+  "isecpk": 407.382,
+  "stack": 0.0,
+  "voend": 5.2742
+ },
+ "LLC 180 kHz driver powered": {
+  "i1mn": -14.2301,
+  "i1pk": 14.2301,
+  "i1rms": 3.36397,
+  "iavg": 86.5264,
+  "isecpk": 410.72,
+  "stack": 0.0,
+  "voend": 5.27419
+ },
+ "LLC 270 kHz driver powered": {
+  "i1mn": -5.37514,
+  "i1pk": 5.47186,
+  "i1rms": 2.03366,
+  "iavg": 51.8748,
+  "isecpk": 156.819,
+  "stack": 0.0,
+  "voend": 3.15748
+ },
+ "LLC 400 kHz driver powered": {
+  "i1mn": -2.59216,
+  "i1pk": 2.83765,
+  "i1rms": 1.26189,
+  "iavg": 31.8365,
+  "isecpk": 81.1174,
+  "stack": 0.0,
+  "voend": 1.92777
+ },
+ "LLC 700 kHz driver powered": {
+  "i1mn": -1.25976,
+  "i1pk": 1.35267,
+  "i1rms": 0.693087,
+  "iavg": 17.4029,
+  "isecpk": 39.5876,
+  "stack": 0.0,
+  "voend": 1.04945
+ }
+}

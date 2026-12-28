@@ -1,0 +1,16 @@
+start 320 V 200 kHz: I1 pk 8.75 A sec pk 252 A, after 1 ms 61.6 A 3.76 V
+start 320 V 270 kHz: I1 pk 4.26 A sec pk 122 A, after 1 ms 40.9 A 2.49 V
+start 320 V 350 kHz: I1 pk 2.68 A sec pk 77 A, after 1 ms 29.5 A 1.79 V
+start 320 V 400 kHz: I1 pk 2.25 A sec pk 64 A, after 1 ms 25.3 A 1.53 V
+start 320 V 500 kHz: I1 pk 1.69 A sec pk 49 A, after 1 ms 19.8 A 1.20 V
+start 320 V 600 kHz: I1 pk 1.32 A sec pk 39 A, after 1 ms 16.3 A 0.98 V
+start 320 V 700 kHz: I1 pk 1.09 A sec pk 32 A, after 1 ms 13.9 A 0.84 V
+320 V Vo 1.2 20 A: f 504 kHz Io 19.6 True v_on -0 I1 0.78/1.28
+320 V Vo 1.2 30 A: f 368 kHz Io 30.0 True v_on -1 I1 1.18/1.90
+320 V Vo 3.0 20 A: f 349 kHz Io 20.2 True v_on -0 I1 0.82/1.29
+320 V Vo 4.5 20 A: f 210 kHz Io 19.8 True v_on 2 I1 0.87/1.20
+320 V Vo 5.0 17 A: f 178 kHz Io 16.9 True v_on 2 I1 0.85/1.16
+320 V Vo 5.5 15 A: f 156 kHz Io 15.0 True v_on -0 I1 0.86/1.17
+320 V Vo 6.0 15 A: f 140 kHz Io 15.3 True v_on -1 I1 0.95/1.26
+320 V Vo 6.4 15 A: f 132 kHz Io 14.9 True v_on -0 I1 1.01/1.31
+320 V Vo 6.4 5 A: f 142 kHz Io 4.7 True v_on -1 I1 0.79/1.19

@@ -75,6 +75,9 @@ def studies():
                        cscale=SMALL, rdsp=0.86, rdss=1.3e-3)
                   for v, o, i in ((400, 6.4, 0), (400, 6.4, 2), (400, 6.4, 5), (400, 6.4, 10), (400, 6.4, 15),
                                   (380, 6.5, 0), (380, 6.5, 15))]
+    # 20 A into a nearly shorted output (cold filaments) with the phase shift in control
+    s["cold"] = [case(fsw=f * k, dtp=200e-9, iload=20, vref=o, lopen=215e-6, nturns=30, lsc=52.7e-6, tsim=1.0e-3,
+                      cscale=SMALL, rdsp=0.86, rdss=1.3e-3) for f in (200, 400) for o in (0.6, 1.2, 3.0, 6.4)]
     return s
 
 
