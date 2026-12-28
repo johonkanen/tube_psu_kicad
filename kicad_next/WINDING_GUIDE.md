@@ -8,11 +8,11 @@ does not change, the design values of:
 |---|---|
 | TR1 aux flyback, EEL19 4+6 | `simulation/flyback/EEL19_DESIGN.md` – "TR1 winding specification – current build" (top), sections 4, 12.5, 14 |
 | TR3 DAB transformer, EC42/15 | `simulation/dab/DAB_TRANSFORMER.md` – sections 5, 6, 8 |
-| TR2 heater LLC, EF25 | `simulation/llc/TR2_OPENMAGNETICS.md` (model check of the existing 5.1 part) |
+| TR2 heater LLC, EF25 | `simulation/llc/TR2_OPENMAGNETICS.md` (model check of the existing 5.1 part); `simulation/heater_dab/HEATER_DAB.md` (rewind with 0.1 mm litz) |
 | L1 / L2 PFC chokes | bought ready-wound (AliExpress sendust toroids); NEXT_REVISION.md 5.2, review 05 A7 |
 
 If a number here disagrees with the design document, the design document is the source; fix this guide.
-Written 2026-12-08. Board pin numbers are those of the 5.2 footprints.
+Written 2026-12-08; TR2 rewind (3.5) added 2026-12-28. Board pin numbers are those of the 5.2 footprints.
 
 ---
 
@@ -244,13 +244,14 @@ polyester tape** or fit an insulating core cap.
 
 ---
 
-## 3. TR2 – heater LLC transformer, EF25 (existing 5.1 part)
+## 3. TR2 – heater LLC transformer, EF25 (existing 5.1 part, or rewound with 0.1 mm litz)
 
-TR2 is the bench-verified 5.1 transformer (verified to 15 A secondary current). Reuse it, or rewind to the same
-build. The build data come from the owner (2026-11-23) and the 2021 design document; parts are **not confirmed**
+TR2 is the bench-verified 5.1 transformer (verified to 15 A secondary current). Reuse it (3.1–3.4), or
+rewind it with 0.1 mm litz (3.5): same core, pins and resonant capacitors, and a much lower loss in the model. The
+build data of the existing part come from the owner (2026-11-23) and the 2021 design document; parts are **not confirmed**
 (see 3.4).
 
-### 3.1 Build (as known)
+### 3.1 Existing part: build (as known)
 
 - Core E25/13/7 (N97 assumed), bobbin with a 4.2 × 15.8 mm window (Norwe 10220-024 assumed).
 - **Primary 66 T** (the design document says 64 T), 8 strands AWG30 in two parallel portions: 6 strands wound
@@ -262,7 +263,7 @@ build. The build data come from the owner (2026-11-23) and the 2021 design docum
   (Q14_DRAIN) to the centre tap WP3 (6V3), half 2 from the centre tap WP2 (6V3) to pins 6 + 7 / WP1 (Q13_DRAIN).
   Check the dots against the 5.1 transformer (CHANGES_5_2.md, TR2 table).
 
-### 3.2 Targets and bench check (LCR meter on the primary, 100–200 kHz)
+### 3.2 Existing part: targets and bench check (LCR meter on the primary, 100–200 kHz)
 
 | Condition | Expected |
 |---|---|
@@ -284,14 +285,98 @@ At 400 V the 6.3 V output needs about 157–168 kHz (Lm 320 µH, 13.2 nF); the c
 - Measure the **winding temperature at 10 A and 15 A** (the model predicts 4–6 W at 10–15 A, which is not
   plausible for a part verified at 15 A – the measurement settles it).
 - Look at the switch-node waveform: 150 ns dead time may be short (estimate ≈ 270 ns, speculative).
+- The fixed 2.65 µs rectifier on-time is too long above ≈ 189 kHz: it must follow the switching frequency.
 
 ### 3.4 Open (owner)
 
 - Real primary turns (64 or 66), gap type and size, core material.
 - How the 42 µH was measured (one half or the whole secondary shorted).
-- **Isolation**: TR2 bridges primary and the heater domain (reinforced, 410 Vrms, 8.2 mm creepage). The model's
-  radial build (4.31 mm in a 4.2 mm window) leaves no room for reinforced insulation as wound – decide on TIW for
-  the secondary or accept the 5.1 build.
+- **Isolation**: TR2 (existing part) bridges primary and the heater domain (reinforced, 410 Vrms, 8.2 mm creepage). The model's
+  radial build (4.31 mm in a 4.2 mm window) leaves no room for reinforced insulation as wound – the 5.1 build is
+  accepted because the heater circuit is earthed (README "TR2 insulation"). For a rewind see 3.5, build B.
+
+### 3.5 Rewind with 0.1 mm litz (primary first, secondary on top)
+
+Added 2026-12-28 from `simulation/heater_dab/HEATER_DAB.md` ("TR2 rewound with 0.1 mm litz"). **Model values, no
+sample wound yet.** The four 3.3 nF capacitors of the 5.2 board stay (13.2 nF).
+
+**Targets** (LCR meter on the primary, 100–200 kHz, core clamped)
+
+| Quantity | Target | How |
+|---|---|---|
+| **Leakage, one half shorted** | **60 µH, accepted 55–65 µH** | short WP4 → WP3 (or WP2 → WP1), other half open; repeat with the other half |
+| Lopen | ≈ 320 µH | secondary open; spacer ≈ 1.0 mm under all legs as a start |
+| Resonance with 13.2 nF | 179 kHz at 60 µH (187 at 55, 172 at 65) | calculated |
+| Series resistance at 200 kHz | ≈ 1.3 Ω secondary open, ≈ 2.6 Ω one half shorted | model, 100 °C copper, build A; a cold part differs somewhat |
+| Primary DC resistance | ≈ 0.30 Ω at 20 °C (66 T, without leads) | 4-wire |
+| Turns ratio | 10 V on the primary: 0.30 V per half (66 T), 0.31 V (64 T) | 50–100 kHz sine, secondary open; reads a little lower because of the leakage |
+
+**Builds**
+
+| | A: like 5.1, not reinforced | B: triple-insulated secondary |
+|---|---|---|
+| Primary | 66 T, 20 × 0.1 mm litz, 3 layers of 22 | 64 T, same litz, 3 layers (22 + 22 + 20) |
+| Secondary | 2 + 2 T, 140 × 0.1 mm litz | 2 + 2 T, 100 × 0.1 mm TIW litz, OD ≤ 1.7 mm |
+| Insulation between them | round litz (1.76 mm): **0.1–0.2 mm**; pressed flat to 1.25 mm: **≈ 0.6 mm** | 0.1–0.2 mm tape (mechanical; the jacket is the barrier) |
+| Stack (window 4.2 mm) | 4.0–4.1 mm round, 3.95 mm pressed | 3.9–4.0 mm |
+| Model leakage; expect ≈ 10 % more | 56–58 µH round, 55 µH pressed | 58–60 µH |
+| Loss at 400 V, 10 A / 15 A | ≈ 1.0 / 1.6 W (model, pressed litz) | not calculated |
+
+The primary litz must be ≤ 0.70 mm over its serving, otherwise 22 turns do not fit one layer. 30 × 0.1 mm needs a
+fourth layer and does not fit.
+
+**Winding**
+
+1. **Primary**: start (dot) on **pins 1 + 2**, three full layers, finish on **pins 4 + 5**. Tape between the layers is
+   optional and adds to the stack.
+2. **Insulation**: full window width, thickness from the table.
+3. **Secondary**: one layer, both halves side by side (bifilar), centred, same direction as the primary.
+   Half 1: start (dot) at **WP4** (Q14_DRAIN) → **WP3** (6V3). Half 2: start (dot) at **WP2** (6V3) → **WP1** (Q13_DRAIN).
+4. Outer tape if there is room, core with the spacer, clamp, measure.
+5. **Tin every strand**: solder pot or hot iron until the whole bundle is wetted. Unsoldered strands show as a high DC
+   resistance.
+
+**Dots**: with pins 1 + 2 positive against 4 + 5, WP4 is positive against WP3 and WP2 is positive against WP1. This
+follows from the schematic, not from the 5.1 part (CHANGES_5_2.md, TR2 table). Check it before power-on.
+
+**Tuning the leakage**
+
+| Action | Effect (model) |
+|---|---|
+| insulation thickness between primary and secondary | ≈ 2–2.5 µH per 0.1 mm; first choice, watch the stack |
+| primary turn **moved** from the inner layers to the outside, in series | ≈ −2 µH per turn; total turns, Lopen and ratio stay |
+| primary turn **added** outside | leakage almost unchanged; Lopen and the ratio go up, the output voltage down |
+| secondary spread wider over the window | lowers the leakage (not calculated) |
+
+A complete layer on top of the secondary does not fit the window. Turns beside the secondary fit (≈ 4 mm free on each
+side with the pressed litz) but give only ≈ 3 µH in total. To trim that way, wind a few turns fewer inside and finish
+them outside. Set the leakage first, then Lopen with the spacer.
+
+| Reading | Action |
+|---|---|
+| leakage 55–65 µH | keep |
+| leakage < 55 µH | more insulation, if the stack allows |
+| leakage > 65 µH | less insulation (never below what the isolation needs), or move turns outside |
+| Lopen off 320 µH | thicker spacer → lower, thinner → higher |
+| series resistance far above the table | unsoldered strands, or not the 0.1 mm litz |
+
+**Frequency on the board** (model, 66 T, pressed litz, 6.4 V). The two values are for two assumptions about the
+coupling; the bench decides:
+
+| | 5 A | 15 A |
+|---|---|---|
+| 380 V | 170–217 kHz | 157–191 kHz |
+| 400 V | 188–260 kHz | 171–215 kHz |
+| 420 V | 213–335 kHz | 189–243 kHz |
+
+The control range is 150–270 kHz, so 420 V with a light load may leave it. Check that and the rectifier on-time (3.3)
+before full load.
+
+**Isolation.** The primary fills the window width (15.4 of 15.8 mm), so there is no room for creepage margins, and tape
+alone does not make the 8.2 mm at the winding ends. Build A is therefore no better than the 5.1 part and relies on the
+earthed heater circuit (README "TR2 insulation"). **Only build B can be reinforced**: jacket unbroken from the winding
+to the wire pads, rated for the working voltage, and stripped ends ≥ 8.2 mm from primary metal and the core.
+Hipot either build before use, primary pins + core → secondary; 3 kV rms 1 min for build B.
 
 ---
 
@@ -318,7 +403,7 @@ report the curve L(I) before any PFC simulation.
 
 1. TR1: test coil → spacer, wind, turns ratio + dots, Lp, leakage, DCR, tape the core, hipot.
 2. TR3: wind, Lsc (tune turns / layout if needed), gap 0.83 mm, Lm, hipot.
-3. TR2: bench check of the existing part (3.2).
+3. TR2: bench check of the existing part (3.2), or rewind: wind, leakage, Lopen, ratio + dots, hipot (3.5).
 4. L1 / L2: L(0 A), L(I), DCR.
 5. On the board: TR1 rails and drain peak first (the aux supply powers everything), then the PFC, then the DAB
    dead-time / Lm tuning, then the heater LLC.

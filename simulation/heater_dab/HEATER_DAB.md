@@ -98,6 +98,64 @@ centre tap with 2 x BUK9Y15-60E (19.5 mohm hot, assumed) or 2 x 1.3 mohm. Simula
 - Not included: core, gate drive, frequency-dependent winding loss. The LLC frequencies here (180-210 kHz) are higher
   than in `../llc/TR2_OPENMAGNETICS.md` (other leakage model); do not use them for the control range.
 
+## Transformer losses (OpenMagnetics)
+
+`om_losses.py`, results `out/om_losses.json`. EF25, N97, copper at 100 C, 8 x AWG 30 primary, litz 35 x 0.2 secondary,
+400 V / 6.4 V, 1.3 mohm secondary FETs. "Flat" (whole primary, then secondary) is the build whose modelled leakage
+(55 uH) fits the measured 60 uH; "sandwich" is the build described for the present TR2. Total in W, spacer gap - centre
+leg gap:
+
+| | f | 0 A | 5 A | 10 A | 15 A | 15 A, all copper as 0.1 mm litz |
+|---|---|---|---|---|---|---|
+| LLC flat, 64 T, 320 uH | 208 - 218 kHz | - | 2.6 - 3.7 | 3.5 - 4.6 | 4.9 - 5.9 | 1.6 - 1.8 |
+| LLC sandwich, 64 T, 320 uH | 201 - 211 kHz | - | 3.9 - 4.4 | 4.6 - 5.2 | 5.7 - 6.3 | 1.8 - 1.9 |
+| DAB flat, 60 T, 215 uH, one litz | 200 kHz | 2.5 - 4.3 | 2.9 - 4.7 | 4.3 - 6.1 | 6.6 - 8.3 | 2.2 - 2.4 |
+| DAB flat, two litz in parallel | 200 kHz | 2.8 - 4.4 | 3.1 - 4.7 | 4.2 - 5.8 | 6.2 - 7.8 | 2.0 - 2.2 |
+
+- Nearly all of it is proximity loss in the 0.25 mm primary strands (gap fringing field and leakage field). DC copper
+  loss is 0.4 - 0.9 W at 15 A, core loss about 0.1 W (78 mT peak at most).
+- Cross-check: proximity loss from an own 2-D finite-difference field agrees with MKF within about 7 %. The table uses
+  that field with a separate section for the end turns, which lowers the total by up to 20 % against MKF (window field on the whole turn).
+- LLC frequency: the table uses the plain ratio 32 and symmetric leakage (as `spice_llc.py`). With the coupling of the
+  model the LLC runs at 257 - 317 kHz and loses 6.4 - 7.1 W at 15 A. LLC at 0 A has no operating point in this model.
+- Bench check of the absolute level: LCR meter on the primary at 200 kHz, series resistance. Model (100 C copper), flat
+  64 T: 7 ohm (spacer) or 11 ohm (centre gap) with the secondary open, 6.5 ohm with one half shorted; sandwich 11.5 /
+  13.5 and 6 ohm.
+- The litz column assumes the same copper area; the flat stack is already 4.1 mm in a 4.2 mm window, so it needs less
+  copper or a check of the fit.
+- Not confirmed: core material, gap type, turns, real build. Not modelled: 3-D field at the corners.
+
+### TR2 rewound with 0.1 mm litz for the 5.2 board (4 x 3.3 nF = 13.2 nF)
+
+`om_litz.py` (steps fit, secondary, loss, range), `om_trim.py`; `out/om_litz.json`, `out/om_litz_range.txt`,
+`out/om_litz_secondary.txt`. Winding instructions: `kicad_next/WINDING_GUIDE.md` section 3. Whole primary first,
+insulation, secondary on top. 19.5 mohm rectifier FETs as on the board, 6.4 V.
+
+- 20 x 0.1 (OD 0.70 mm, assumed serving) is the thickest primary litz that fits: 3 layers of 22. 30 x 0.1 needs 4 layers.
+- **66 T (3 full layers), 0.6 mm insulation, secondary 2 + 2 T of 140 x 0.1 pressed flat to 1.25 mm, Lopen 320 uH**
+  (about 1 mm spacer). Stack 3.95 mm of 4.2. Leakage with one half shorted, model: 50 uH at 0.4 mm, 60 at 0.8 mm. The model read 13 % low
+  for the old flat winding (55 against 62 uH measured), so expect about 60 uH at 0.6 mm: resonance 179 kHz.
+- The secondary height matters as much as the insulation. Model leakage / stack:
+
+  | Secondary | 0.1 mm | 0.2 mm | 0.4 mm | 0.6 mm |
+  |---|---|---|---|---|
+  | 66 T, 140 x 0.1 pressed to 1.25 mm | 44 uH / 3.45 | 46 / 3.55 | 50 / 3.75 | 55 / 3.95 |
+  | 66 T, 140 x 0.1 round, 1.76 mm | 56 uH / 3.96 | 58 / 4.06 | 63 / 4.26 (too high) | 69 / 4.46 (too high) |
+  | 64 T, 100 x 0.1 triple insulated, 1.70 mm (assumed) | 58 uH / 3.90 | 60 / 4.00 | 66 / 4.20 | 72 / 4.40 (too high) |
+
+  A round litz therefore needs only 0.1 - 0.2 mm. The losses and frequencies below are for the pressed litz at
+  0.8 mm (model leakage 57 uH with 64 T, 60 uH with 66 T); the other secondaries were not run for loss.
+- The primary layers fill the window width (22 x 0.70 = 15.4 of 15.8 mm): no room for creepage margins, so reinforced
+  insulation needs a triple-insulated secondary.
+- Transformer loss 400 V: 1.0 W at 10 A, 1.5 - 1.6 W at 15 A (as-described sandwich 4.6 - 5.2 and 5.7 - 6.3 W).
+- Frequency 66 T, plain ratio / model ratio: 400 V 5 A 188 / 260, 400 V 15 A 171 / 215, 380 V 15 A 157 / 191 kHz.
+  The present winding under the same assumptions: 202 / 399, 181 / 258, 165 / 229. At 420 V and light load both can
+  leave the 150 - 270 kHz range with the model ratio.
+- Trim: a primary turn **moved** from inside to on top of the secondary (in series) lowers the leakage by about 2 uH; turns
+  **added** on top leave it nearly unchanged (it follows the inner turns squared) and raise Lopen and the ratio. A layer on top
+  makes the stack 4.7 mm at 0.6 mm insulation (pressed secondary): does not fit. Beside the secondary (4 mm free each side): 3 uH in total.
+  Insulation thickness: about 25 uH/mm, 1.3 uH per 0.055 mm tape layer.
+
 ## Start-up into empty capacitors and cold filaments
 
 `spice_startup.py` (first 1 ms at a fixed frequency, 3000 uF, filaments at 1/7 of the hot resistance = 0.061 ohm,
