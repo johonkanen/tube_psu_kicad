@@ -9,8 +9,8 @@ D3 = C.c_double * 3
 class Par(C.Structure):
     _fields_ = [(n, C.c_double) for n in "fsw L C1 C2 Cb R Cn td vpk fline h tend pload0 pload1 tstep".split()] + \
         [("eH", D3), ("eL", D3)] + [(n, C.c_double) for n in "tc fci fbal trimmax fsens tadc cm v10 v20 vb0 tdip0 tdip1 tfault".split()] + \
-        [("fcell", C.c_int), ("fkind", C.c_int)] + [(n, C.c_double) for n in "Lg Rg Rdamp Cx Isat vtrip ftrip itrip tdel Rsw idt ihold".split()] + [("dH", D3), ("dL", D3)] + [("log_every", C.c_int)]
-COLS = "t vac i V1 V2 Vb vn vsw y1 y2 d trip".split()
+        [("fcell", C.c_int), ("fkind", C.c_int)] + [(n, C.c_double) for n in "Lg Rg Rdamp Cx Isat vtrip ftrip itrip tdel Rsw idt ihold".split()] + [("dH", D3), ("dL", D3)] + [(n, C.c_int) for n in "log_every net plug hard".split()] + [(n, C.c_double) for n in "Cy Cpar Lcm Rp dph".split()]
+COLS = "t vac i V1 V2 Vb vn vsw y1 y2 d trip vgnd ipe icm1 icm2 n1 n2 slow mode".split()     # from vgnd on only with net=1 (zero_crossing_earth.py)
 
 def build():
     so = os.path.join(tempfile.mkdtemp(), "fc.so")
@@ -23,7 +23,8 @@ def sim(settle=0.04, **kw):
     p = dict(fsw=f, L=33e-6 if f < 400e3 else 20e-6, C1=2e-6, C2=2e-6, Cb=328e-6, R=0.17, Cn=1e-9, td=30e-9, vpk=325.0, fline=50.0,
              h=1/f/200, tend=0.1, pload0=540.0, pload1=540.0, tstep=1.0, eH=(0,0,0), eL=(0,0,0), tc=(1 if f < 400e3 else 2)/f, fci=12e3,
              fbal=1000.0, trimmax=0.05, fsens=20e3, tadc=16e-6, cm=0.0, v10=266.7, v20=133.3, vb0=400.0, tdip0=9.0, tdip1=9.0,
-             tfault=0.0, fcell=0, fkind=0, Lg=0.0, Rg=0.5, Rdamp=60.0, Cx=1e-6, Isat=0.0, vtrip=0.0, ftrip=0.0, itrip=0.0, tdel=0.0, Rsw=0.0, idt=0.0, ihold=0.3, dH=(0,0,0), dL=(0,0,0), log_every=100)
+             tfault=0.0, fcell=0, fkind=0, Lg=0.0, Rg=0.5, Rdamp=60.0, Cx=1e-6, Isat=0.0, vtrip=0.0, ftrip=0.0, itrip=0.0, tdel=0.0, Rsw=0.0, idt=0.0, ihold=0.3, dH=(0,0,0), dL=(0,0,0), log_every=100,
+             net=0, plug=0, hard=0, Cy=2.2e-9, Cpar=500e-12, Lcm=5.5e-3, Rp=10e3, dph=0.0)
     p.update(kw)
     q = Par(**{k: (D3(*v) if k in ("eH", "eL", "dH", "dL") else v) for k, v in p.items()})
     n = int(p["tend"] / p["h"]) // p["log_every"] + 2

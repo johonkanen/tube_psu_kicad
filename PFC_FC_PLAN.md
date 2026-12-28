@@ -436,7 +436,9 @@ Signal pins (*proposed*):
    bandwidth, trim ≤ 5 %, divided by the line current and with its sign; **paused below 1.2 A of current reference** (section 9).
 4. Mains polarity comes from VAC_MEAS through a PLL (owner 2026-12-27: no polarity comparator, unlike EPC91107). The slow
    leg stays off in a window around zero, so noise or offset on VAC_MEAS cannot switch it into the wrong half-cycle.
-5. Soft zero crossing: ramp the fast leg up before the slow leg switches over (EPC91107 guide, firmware appendix).
+5. Soft zero crossing: ramp the fast leg up before the slow leg switches over (EPC91107 guide, firmware appendix). **Never skip the ramp** (section 9, "Earth path").
+   The ramp may begin at most **32 µs too early**; up to 100 µs too late does no harm. Aim about 30 µs late. 48 µs too early reaches the 7 A trip.
+   After every start and trip, switch the slow leg on for the first time **at the mains crest** (30 V step instead of up to 190 V).
 6. Start order: DC+ settled → VCF1 / VCF2 in window → relay closed → PFC_OK high → gate enable → bus ramp to 400 V.
    At every restart preload the duty from VAC / DC link: one period with an old duty gives more than 10 A.
 7. Trip limits: overcurrent **± 7 A** (own comparators, 10 A sensor fault as second limit), bus 440 V, any cell above 165 V (comparator).
@@ -516,6 +518,23 @@ are for 2 µF):
 - **To check:** the DC-bias loss. 50 % is assumed; TDK's curves could not be downloaded. With more than 55 % loss the ripple
   at 300 kHz passes 10 %.
 
+**Earth path at the zero crossing** (2026-12-28, `zero_crossing_earth.py`: whole mains filter, Y capacitors, C64 / C66, DB1; question of the Fable review). GND of the PFC jumps 400 V against the mains at every
+zero crossing, which 5.2 did not do, and drives C82 and the stray capacitance through CM4 and CM1:
+
+| | Earth current, peak / rms | Common-mode current of the chokes |
+|---|---|---|
+| 5.2, dual boost | 0.7 / 0.43 mA | |
+| **soft ramp (0.33 ms), 50–540 W, 207–253 V, plug either way** | **10–13 / 0.9–1.2 mA** | **10–13 mA** |
+| soft, 2 nF of stray capacitance | 13 / 1.3 mA | 13 mA |
+| soft, 5 nF stray, or C82 10 nF | 28–33 / 3.1–3.7 mA | 27–33 mA |
+| no ramp | 219 / 12 mA, or overcurrent trip from 350 W | 216 mA |
+
+- **No change on either board.** The chokes saturate at roughly 50–90 mA (estimated from their size, no maker data); the usual limit for earth current of an earthed appliance is 3.5 mA.
+- Interference of the crossing itself from 150 kHz up: about 20 dBµV at the mains with the ramp, 62 dBµV without. The switching noise of the fast leg is not in this model.
+- **Do not enlarge C82**: with 10 nF or 5 nF of stray capacitance the ripple of the ramp meets the resonance with the chokes. Measure the capacitance from primary GND to earth (all supplies off): below 2 nF.
+- The ramp leaves a 28 kHz ringing of some mA on the earth wire, 100 times a second. Look for it as hum in the amplifier.
+- Not in the model: saturation, capacitance of the switch node to earth.
+
 **Also found**
 - Zero crossing: no hard switching of the slow leg with the fast-leg ramp. THD 1.8 % at 300 kHz and 4.3 % at 500 kHz
   (11 and 15 % at 200 W), control not tuned.
@@ -547,7 +566,7 @@ Limits: ideal switching (no ringing), a bus loop and mains filter of my own choi
 
 | # | Step | Done when |
 |---|---|---|
-| 1 | Switching simulation of both legs at 300 and 500 kHz: balancing, zero crossing, mains dip, start-up with clamps | **done 2026-12-27** (section 9): below 200 V with trim, comparators, clamps and load drop. Repeat with the real mains filter |
+| 1 | Switching simulation of both legs at 300 and 500 kHz: balancing, zero crossing, mains dip, start-up with clamps | **done 2026-12-27** (section 9): below 200 V with trim, comparators, clamps and load drop. Zero crossing repeated with the real mains filter and the earth path 2026-12-28; dips and load steps not yet |
 | 2 | Measure the 5 V load on a built 5.2 board | ≥ 150 mA is free, or the 5 V supply is enlarged |
 | 3 | Fix the parts: DC-bias curve, sensor, consigned parts, finned plate; inductor, connector and placement trial **done** (sections 5 and 7) | BOM with stock dates |
 | 4 | Plug-in schematic (**V1 draft 2026-12-27**, ERC clean); footprints, placement and **all routing done 2026-12-27**, two reviews and their fixes 2026-12-28; fab files and 3D models open | ERC / DRC clean, loop review against EPC91107P |
