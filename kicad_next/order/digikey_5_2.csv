@@ -1,0 +1,17 @@
+Quantity,Manufacturer Part Number,Manufacturer,Customer Reference,Note
+5,TBS30M-TP,MCC,DB1,"3 A 1 kV bridge, same MCC TBS package as TBS22K (800 V 2.2 A; TBS22K/M and TBS20M not in stock): datasheet pad layout 5.10 x 7.35 mm with 2.0 x 1.8 pads = the footprint, height 1.30-1.50 mm, IFSM 110 A"
+10,C3M0160120D,Wolfspeed,Q5 Q6,replacement for obsolete C2M0160120D; Digi-Key 1697-C3M0160120D-ND
+10,C6D04065A,Wolfspeed,SICD1 SICD2,substitute for obsolete C3D02060A: 650 V 4 A TO-220-2 same pinout (pin 1 = cathode = tab); Digi-Key 1697-C6D04065A-ND; stock not confirmed
+5,TWW10J47RE,Ohmite,R27,47R 10 W radial
+10,SCF20-05-1100,KEMET,CM1 CM4,"11 mH 5 A 39 mOhm, same SCF20 body and pins as the SCF20-05-550 on the board (5.5 mH 28 mOhm; not in stock); Digi-Key 399-10779-ND"
+10,10ZLH1500MEFC8X20,Rubycon,C31 C32,1500u 10 V 8x20 P3.5 (bulk version of the LCSC part)
+20,450LXW82MEFR12.5X45,Rubycon,C28 C29 C37 C56,82u 450 V 12.5x45 12000 h; substitute for the LCSC part - check
+10,450HXW68MEFR10X50,Rubycon,C19 C30,68u 450 V 10x50 2000 h; substitute for the LCSC part - check
+25,CS45-E2GA222M-NKA,TDK,C65 C81 C82 C84 C85,2n2 Y2 P7.5; Digi-Key listing not confirmed
+10,B32921C3473K289,TDK,C64 C66,47n X2 P10; Digi-Key listing not confirmed
+10,B32923C3105M026,TDK,C86 C117,1u X2 P22.5 max 11 mm wide; Digi-Key listing not confirmed
+5,UCY2E470MPD,Nichicon,C102,"47u 250 V, can 10 x 30.5 mm (footprint part is 10 x 18), P5.0, 12000 h - VALUE CHANGE from 56u and 12.5 mm taller; no 10 mm 56u 250 V part exists in UCY or Rubycon BXW; LCSC C22464691 is the exact part"
+5,M50-3002545,Harwin,J2,"2x25 1.27 mm female THT; Harwin drawing DRG-00639: hole 0.70, tail 0.40x0.15 x 2.4, body 4.40 high x 3.10 x 32.15 - fits the footprint; made for 0.40 mm mating pins: check the card header pin size"
+5,61300611121,Wurth,J4,1x6 2.54 mm header; Digi-Key 732-5319-ND
+60,1287,Keystone,GND HT_6V3 HT_GND IN1 IN2 N15V_OUT N80V_OUT P15V_OUT P400V P5V_OUT PE SEC_GND,"6.35 mm quick-connect PCB tab; Keystone drawing: 2 legs 5.08 mm apart, leg 1.14-1.27 x 0.81, recommended hole 1.3 mm - fits 5.00 mm / drill 1.4 mm"
+15,US1M-13-F,Diodes Incorporated,D11 D18 D19,"1000 V 1 A SMA ultrafast, trr 75 ns; replaces the S1M fitted by JLC on the boards ordered 2026-12-15 (hand rework, cathode band as the S1M); D7 stays S1M; alternative Vishay US1M-E3/61T"
