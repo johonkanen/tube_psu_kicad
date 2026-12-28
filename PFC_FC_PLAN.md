@@ -23,8 +23,11 @@ Copies from before the fixes: `build/pfc/kicad_pfc_before_fixes`, `build/pfc/too
 **The plate floats, as on 5.1 and 5.2** (2026-12-28; the owner accepts it because the supply sits in the amplifier's enclosure and cannot be reached without taking it apart). Nylon screws
 and insulating spacers at the brackets H4 / H7; no metal part may connect the plate to the chassis. See "Floating plate" in section 5.
 
+**The 5 V of the main board stays below 5.4 V** (checked in the 5.2 schematic 2026-12-28), so the gate of Q12 (6 V absolute maximum) can run from it. PWM2 (ICE5AR0680AG) regulates 5 V directly
+through R138 88.7k / R139 49.9k, 0.1 %: 4.88–5.12 V with the 1.76–1.84 V reference. Load steps add 0.03 V, start-up at most 2.4 % (simulated, `simulation/flyback/EEL19_DESIGN.md` 13.4):
+5.25 V at worst. Not covered: a broken R138 or feedback, and ringing in the gate loop. Measure 5 V at start-up on the first 5.2 board, and the gate of Q12 on the first plug-in board.
+
 Open questions for the owner
-- Is the 5 V of the main board always below 5.4 V? It drives the gate of Q12 (6 V absolute maximum).
 - PEEK M3 screws were chosen without asking; say if something else is wanted.
 
 ## 1. What changes
