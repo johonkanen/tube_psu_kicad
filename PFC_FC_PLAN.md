@@ -20,10 +20,10 @@ Copies from before the fixes: `build/pfc/kicad_pfc_before_fixes`, `build/pfc/too
 4. Firmware: active balancing pauses below 1.2 A (sections 8 and 9).
 5. Junction temperatures corrected for the covered part of the plate (section 5).
 
+**The plate floats, as on 5.1 and 5.2** (2026-12-28; the owner accepts it because the supply sits in the amplifier's enclosure and cannot be reached without taking it apart). Nylon screws
+and insulating spacers at the brackets H4 / H7; no metal part may connect the plate to the chassis. See "Floating plate" in section 5.
+
 Open questions for the owner
-- **The plate is connected to the chassis through its screws** (owner 2026-12-28), and the chassis is earthed (STATUS.md), so the plate counts as earth. The assembly has to be changed
-  for that, see "Earthed plate" in section 5. **It contradicts the 5.2 documents:** kicad_next/README.md has the plate floating on nylon screws at H4 / H7. To be settled:
-  metal or nylon screws there.
 - Is the 5 V of the main board always below 5.4 V? It drives the gate of Q12 (6 V absolute maximum).
 - PEEK M3 screws were chosen without asking; say if something else is wanted.
 
@@ -189,17 +189,13 @@ DAB stay on it. A bare board without a sink would run about 120 K above ambient 
 - The numbers are estimates (± 30 %); heat through the board into the plate is not counted. Measure the plate temperature in step 5.
 - The FET side presses on the plate through an insulating pad that covers the FETs and the copper around them. The FETs sit
   at six potentials up to 400 V, so the pad needs a rated isolation voltage.
-- **Earthed plate** (owner 2026-12-28: its screws connect to the chassis). Side A then needs *basic insulation* to the plate and the bars, about 3.2 mm creepage in air (5.2 rules for PE).
-  It has 0.4 mm from capacitor pads to the bars, 0.9 mm from capacitor bodies, and 4 mm or less to the plate. *Proposed*, without a copper change:
-  - **the two bars of ceramic instead of aluminium**, best aluminium nitride (170 W/mK): 3 mm of solid insulation, about 1 K more at the die. Alumina (24 W/mK) costs about 9 K.
-    The soft pad on the dies then needs no insulation rating. Creepage from the board copper over the side of the bar is about 3.4 mm;
-  - an insulating film (polyimide or similar, rated for basic insulation at 450 V and mains transients) on the plate face behind the board, at least 5 mm larger than the board on
-    every side, sealed to the bars and with holes only for the bars and the two PEEK screws;
-  - **no plastic film over the dies:** 50 µm of ordinary polyimide on 2.6 mm² is 159 K/W and puts the junction above 200 °C;
-  - ceramic bars are brittle and cannot be screwed: bond them to the plate with thermal adhesive (replaces the M2.5 screws above);
-  - a voltage test between the whole primary side and the plate after assembly;
-  - the inductor pins trimmed and covered by the film.
-  - Not calculated yet: the insulation values against the standard, and the common-mode current through the plate.
+- **Floating plate** (2026-12-28). The pads are functional insulation, so aluminium bars and the pad above (at least 1 kV) are enough. In exchange the plate counts as live:
+  - nylon screws and insulating spacers at H4 / H7, PEEK screws through this board;
+  - at least 4.2 mm from the plate, its fins and screws to the chassis and every other earthed part, 11.1 mm creepage to the secondary (rules of 5.2);
+  - if a pad fails the plate sits at up to 450 V and nothing trips. Put a "live heatsink" warning on it, and treat it as live on the bench with the enclosure open;
+  - after assembly measure the resistance from the plate to the chassis and to the 400 V side: both open.
+- *If the plate is ever earthed:* side A then needs basic insulation to plate and bars (it has 0.4 mm). Bars of aluminium nitride instead of aluminium (3 mm of solid insulation, about 1 K more),
+  bonded to the plate, and an insulating film on the rest of the plate face. No plastic film over the dies: 50 µm of polyimide on 2.6 mm² is 159 K/W, junction above 200 °C.
 
 **Position and outline** (from the 5.2 board file, KiCad coordinates in mm; *proposed*):
 
