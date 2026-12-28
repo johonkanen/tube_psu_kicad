@@ -15,7 +15,7 @@ for x, lab, chain, pin in ((AX - g(30), "AC2", ("R47", "R48", "R79"), INN),     
     sh.glabel(lab, x, AY - g(30), 90)
     prev = (x, AY - g(30))
     for i, r in enumerate(chain):
-        _, rt, rb = vert2(sh, "R", r, x, AY - g(24) + g(8 * i), "1M", top=1)
+        _, rt, rb = vert2(sh, "R", r, x, AY - g(24) + g(8 * i), sh_value(r), top=1)
         sh.wire(prev, rt)
         prev = rb
     sh.wire(prev, (x, pin[1]), pin)
@@ -58,5 +58,6 @@ power_at(sh, "GND", VN, "down")
 
 sh.text("5.2: R49 / R80 15k -> 12k (gain 0.004, no clipping up to 264 Vrms, NR 4.3), C126 / C127 1 nF C0G across R80 / R49 (NR 4.2); no output cap (ADC mux).", g(40), g(163))
 sh.text("5.3: VAC_MEAS = 1.65 V + 4 mV/V x (AC1 - AC2), positive while the line of the PFC inductor is positive.", g(40), g(166))
+sh.text("5.3: divider 0.1 % (1 % on 5.2): with the totem pole both mains lines rise to 400 V above GND in one half cycle.", g(40), g(169))
 sh.save()
 print("sheet09: written")

@@ -20,7 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path[:0] = [HERE, os.path.join(ROOT, "tools", "p2k")]
 sys.dont_write_bytecode = True
 from p2k.sexpr import find, find_all, parse  # noqa: E402
-from parts import ADDED, REMOVED  # noqa: E402
+from parts import ADDED, CHANGED, REMOVED  # noqa: E402
 
 F, I1, I2, I3, I4, B = pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.In3_Cu, pcbnew.In4_Cu, pcbnew.B_Cu
 b = pcbnew.LoadBoard(os.path.join(ROOT, "kicad_next", "tube_psu_5_2.kicad_pcb"))
@@ -105,6 +105,11 @@ for ref, (value, fpid, *_rest) in ADDED.items():
 for r, f in fps.items():
     if r in LINK:
         link(r, f)
+
+
+for r, (value, code, *_rest) in CHANGED.items():
+    fps[r].SetValue(value)
+    fps[r].SetField("LCSC", code)
 
 
 def put(ref, x, y, rot=0, bottom=False, west=None):

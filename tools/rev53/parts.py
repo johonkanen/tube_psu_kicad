@@ -19,6 +19,10 @@ ADDED = {
             "THT, by hand; PFC board J5. Pin numbers are those of the PFC board, mirrored against the socket drawing"),
     "R164": ("4.7k", "Resistor_SMD:R_0603_1608Metric", "C23162", "0603WAF4701T5E", "exact", "PFC_OK reads as a fault when no PFC board is fitted"),
 }
+# kept parts with another value: refdes: (value, LCSC, MPN, note); footprint as on 5.2
+_1M = ("1M 0.1%", "C706228", "RT0805BRD071ML", "150 V, 25 ppm; at most 140 V each")
+_12K = ("12k 0.1%", "C326735", "RT0603BRD0712KL", "75 V, 25 ppm")
+CHANGED = {**{r: _1M for r in "R47 R48 R79 R50 R51 R52".split()}, "R49": _12K, "R80": _12K}      # VAC_MEAS: both mains lines rise to 400 V above GND
 
 
 def rows(name):
@@ -27,7 +31,7 @@ def rows(name):
 
 
 def values():
-    return {**{r["refdes"]: r["value"] for r in rows("part_map_next.csv")}, **{k: v[0] for k, v in ADDED.items()}}
+    return {**{r["refdes"]: r["value"] for r in rows("part_map_next.csv")}, **{k: v[0] for k, v in {**ADDED, **CHANGED}.items()}}
 
 
 def footprints():
@@ -35,7 +39,7 @@ def footprints():
 
 
 def lcsc():
-    return {**{r["refdes"]: r["lcsc"] for r in rows("jlc_parts_next.csv")}, **{k: v[2] for k, v in ADDED.items()}}
+    return {**{r["refdes"]: r["lcsc"] for r in rows("jlc_parts_next.csv")}, **{k: v[2] for k, v in ADDED.items()}, **{k: v[1] for k, v in CHANGED.items()}}
 
 
 def status():

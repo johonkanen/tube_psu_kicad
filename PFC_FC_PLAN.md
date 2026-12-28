@@ -538,5 +538,5 @@ tools/rev53/check.sh                     # all checks, about 20 s
 
 Checked in simulation: **C64 and C66 (47 nF from the mains lines to GND) can stay.** At 50 W and 350 W nothing changes between 1 nF and 94 nF, as long as the slow leg switches softly at the zero crossing (section 8).
 
-**Open – accuracy of VAC_MEAS.** With the totem pole both mains lines rise to 400 V above GND in one half cycle. The 1 % resistors of the divider (R47 R48 R79 R50 R51 R52 1M, R49 R80 12k) turn this into an
-error of typically 4 V, at worst 16 V, that changes with the half cycle; the slow leg stays off within ±17 V of zero. With 0.1 % resistors it is a tenth of that. 1M 0.1 % 0805: RT0805BRD071ML (C706228).
+**VAC_MEAS divider: 0.1 % resistors** (owner 2026-12-28). With the totem pole both mains lines rise to 400 V above GND in one half cycle. The 1 % resistors of 5.2 (R47 R48 R79 R50 R51 R52 1M, R49 R80 12k) would turn this into an
+error of typically 4 V, at worst 16 V, that changes with the half cycle; the slow leg stays off within ±17 V of zero. Now RT0805BRD071ML (C706228) and RT0603BRD0712KL (C326735), same footprints: 0.4 V typically, 1.6 V at worst, 3.6 V with 50 K of drift all in the wrong direction (resistors only, without the offset of U8).

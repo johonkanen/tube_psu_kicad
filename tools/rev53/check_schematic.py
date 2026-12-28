@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from parts import ADDED, REMOVED, ROOT  # noqa: E402
+from parts import ADDED, CHANGED, REMOVED, ROOT  # noqa: E402
 
 CLI = os.path.join(ROOT, "tools", "p2k", "bin", "kicad-cli")
 J2 = {27: "PFC_PWM1H", 30: "PFC_PWM1L", 29: "PFC_PWM2L", 32: "PFC_PWM2H", 31: "PFC_PWM3H", 34: "PFC_PWM3L",
@@ -47,7 +47,7 @@ for m in re.finditer(r"^\[.*?(?=^\[|^\*{5}|\Z|^ \*\*)", rep, re.S | re.M):
         errors.append("ERC: " + " ".join(m[0].split()))
 if set(ocomp) - set(ncomp) != set(REMOVED) or set(ncomp) - set(ocomp) != set(ADDED):
     errors.append(f"parts: gone {sorted(set(ocomp) - set(ncomp))}, new {sorted(set(ncomp) - set(ocomp))}")
-errors += [f"{r}: {ocomp[r]} is now {ncomp[r]}" for r in ocomp if r in ncomp and ocomp[r] != ncomp[r]]
+errors += [f"{r}: {ocomp[r]} is now {ncomp[r]}" for r in ocomp if r in ncomp and (CHANGED[r][0] if r in CHANGED else ocomp[r][0], ocomp[r][1]) != ncomp[r]]
 # every kept pin must see the same kept pins as before
 side = lambda pins, keep: {k: frozenset(q for q in g if q[0] in keep and q != k and q not in {("J2", str(n)) for n in J2}) for g in groups(pins).values() for k in g if k[0] in keep}
 
@@ -82,5 +82,5 @@ for m, s in (("J1", "J11"), ("J2", "J12"), ("J3", "J13"), ("J4", "J14")):
             errors.append(f"{s}-{n} is {new[(s, n)]}, {m}-{n} of the PFC board is {pfc[(m, n)]}")
 alone = [n for n, g in groups(new).items() if len(g) == 1 and not n.startswith("unconnected")]
 print(f"{len(ncomp)} parts ({len(ocomp)} on 5.2), {len(groups(new))} nets; nets with one pin: {', '.join(sorted(alone))}")
-print("\n".join(errors) if errors else "schematic checks passed: ERC clean, 5.2 parts unchanged, J15 = J5 of the PFC board, J2 as planned")
+print("\n".join(errors) if errors else f"schematic checks passed: ERC clean, 5.2 parts unchanged except {len(CHANGED)} values, J15 = J5 of the PFC board, J2 as planned")
 sys.exit(bool(errors))
