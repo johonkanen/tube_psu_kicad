@@ -565,7 +565,9 @@ error of typically 4 V, at worst 16 V, that changes with the half cycle; the slo
 
 **420 V against primary GND: 13.0 mm instead of 11.1 mm.** With the totem pole primary GND lies 400 V below the earthed neutral for a whole half cycle, so 420V sees 820 Vpk (860 V at the 440 V trip) and
 √((420² + 820²) / 2) = 651 Vrms; 5.2 has 778 Vpk and 552 Vrms. The board keeps 13.0 mm now (`check_isolation.py`, rules in `tube_psu_5_3.kicad_dru`). ISO_GND (283 Vrms), and with it ISO2, the heater and the UART stay within
-their figures. **Still open: TR3.** `kicad_next/WINDING_GUIDE.md` is written for 5.2. For 5.3 its secondary needs 13.0 mm from bare 420 V metal to the core and the primary pins, and the partial-discharge test at **1.3 kVpk** (1.5 × 860 V) instead of 1.2 kVpk.
+their figures. **TR3: `kicad_5_3/WINDING_TR3.md`** (2026-12-28,
+voltages from `simulation/pfc_fc/working_voltage.py`). Its pins see at most 502 Vrms (10.0 mm), so the 11.1 mm of the 5.2 guide stay enough; only the 420V pads of C16, C89 and C90 beside it need 13.0 mm to the core.
+New: three layers of tape over the secondary half of the core, no metal clamp, wire rated 1000 Vrms / 1414 Vpk, partial-discharge test at 1.3 kVpk. Turns, inductance and gap do not change. TR1 needs no change (494 Vrms, 795 Vpk at worst).
 
 **Fixes after the reviews of 2026-12-28 (Opus and Fable)**
 
