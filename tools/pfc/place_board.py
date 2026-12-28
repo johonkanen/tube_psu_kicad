@@ -241,7 +241,7 @@ def place():
     for j, u in (("J1", 2.7), ("J2", 10.95), ("J3", 19.2), ("J4", 42.95)):
         put(j, "B", u, 9.08, box=False)
     put("J5", "B", 30.5, 6.5, box=False)
-    put("C17", "B", 39.35, 2.05, ["1"], "up")
+    put("C17", "B", 36.85, 10.2, ["1"], "down")                             # beside J5, not between the sockets
     pack("B", (47.04, 0.6, 50.0, 7.3), ["C19", "C18", "R509", "C503", "R519", "C513"])
     # signals
     pack("A", (14.4, 0.6, 49.8, 5.98), [("U51", "r"), ("U52", "r"), ("U61", "r"), ("U63", "r"), "D61", "D63", ("R607", "v"), ("R606", "v"),             # pin 8 at the top, its capacitor over it

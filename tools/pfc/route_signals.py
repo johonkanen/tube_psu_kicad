@@ -119,4 +119,4 @@ def run(m):
 
     # ---- 5 V to the 3.3 V regulator and the bulk capacitors ----------------------------------------------------------------------------------
     pass  # C610 / U67 and C18: route_logic.py
-    track(V5, F, .5, (32.41, 6.3), (32.41, 5.5), (38.7, 5.5), (39.35, 4.85), (39.35, 2.9))
+    # C17: route_logic.py

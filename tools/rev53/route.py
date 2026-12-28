@@ -17,7 +17,7 @@ X0, Y0, W, H = -6.0, -40.001, 55.0, 46.0                     # window of the rou
 GRID, WIDTHS, VIA_COST, ITERATIONS, STARTS = 0.05, [0.15, 0.4, 0.12], 7.0, 14, 4
 SUPPLY = {"5V": (29.55, -30.6), "15V": (10.7, -34.8), "+1V65_BIAS": (28.32, 4.57)}         # where the supplies are fetched: vias of 5.2
 COST = [1.2, 9, 1.0, 1.2, 9, 1.5]                             # F In1 In2 In3 In4 B
-HOLES = {"H4": 4.95, "H7": 5.05}                             # free radius round the mounting holes (.kicad_dru)
+HOLES = {"H4": 4.95, "H7": 5.05, "H9": 5.05}                             # free radius round the mounting holes (.kicad_dru)
 KEEPOUT = [("B", 1.2, -21.4, 14.4, -11.0)]                   # GND return from J13 to C73 on the bottom stays whole
 NAME = ["F", "In1", "In2", "In3", "In4", "B"]
 
@@ -29,9 +29,9 @@ def run(b, nets, pad_net, track, via, work):
     lay = [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.In3_Cu, pcbnew.In4_Cu, pcbnew.B_Cu]
     exe = os.path.join(work, "maze53")
     src = open(os.path.join(ROOT, "tools", "pfc", "maze.cpp")).read()
-    assert src.count("CL = 0.132") == 1
+    assert src.count("CL = 0.132, VR = 0.2, VH = 0.1") == 1
     env = {k: v for k, v in os.environ.items() if k not in ("LD_LIBRARY_PATH", "PYTHONHOME", "PYTHONPATH")}
-    code = src.replace("CL = 0.132", "CL = 0.204")
+    code = src.replace("CL = 0.132, VR = 0.2, VH = 0.1", "CL = 0.204, VR = 0.225, VH = 0.15")                # 0.45 / 0.3 mm vias
     if not os.path.exists(exe) or not os.path.exists(exe + ".cpp") or open(exe + ".cpp").read() != code:
         open(exe + ".cpp", "w").write(code)
         subprocess.run(["/usr/bin/g++", "-O3", "-march=native", "-std=c++17", "-fopenmp", "-o", exe, exe + ".cpp"], check=True, env=env)
@@ -149,7 +149,7 @@ def run(b, nets, pad_net, track, via, work):
                 step = tuple(y - x for x, y in zip(c[i - 1], c[i]))
                 if step[0]:
                     if (n, c[i][1:]) not in seen:
-                        via(n, at(c[i]), d=.4, h=.2)
+                        via(n, at(c[i]), d=.45, h=.3)
                     seen.add((n, c[i][1:]))
                     start = i
                 elif i == len(c) - 1 or tuple(y - x for x, y in zip(c[i], c[i + 1])) != step:

@@ -23,7 +23,7 @@ Then go through `ROTATION_CHECK.md` in the preview. The drawings `pfc_plugin-ass
 | Silkscreen | none; remove the order number |
 | Vias | epoxy filled and capped (vias in pads) |
 | Smallest hole | 0.2 mm |
-| Assembly | standard, both sides, rails and fiducials added by JLCPCB (57 parts are less than 2.5 mm from the edge) |
+| Assembly | standard, both sides, rails and fiducials added by JLCPCB (56 parts are less than 2.5 mm from the edge) |
 | Confirm production file | yes, for the board and for the placement |
 
 Remark for the PCB:
@@ -48,7 +48,7 @@ Standard assembly on both sides: top 89, bottom 125 parts. No silkscreen, so no 
 
 | Part | Type | Side | Note |
 |---|---|---|---|
-| J1 J2 J3 J4 | PZ254R-11-02P-A40 | top | 4 mm mating pins; main board HC-PM254-5.0H-1x2PZ-02A |
+| J1 J2 J3 J4 | PZ254R-11-02P-A40 | top | 4 mm mating pins; main board socket 5.7 mm high, HX PM2.54-1x2P ZC H5.7 |
 | J5 | X1321WR-2x12J-C40D18 | top | main board X1321FVS-2x12-C43D48 |
 | L1 | AGP2923-333KL | top | Coilcraft; through-hole |
 
@@ -67,5 +67,5 @@ Standard assembly on both sides: top 89, bottom 125 parts. No silkscreen, so no 
 | Ring of a pin | 0.159 | 0.15 |
 | Copper to board edge | 0.25 | 0.2 |
 
-Checked while writing: layers and outline of the Gerbers, 382 plated holes, 2 plated slots and 2 screw holes against the board, every part of the board once in the BOM, 180 chip parts on their Gerber pads.
+Checked while writing: layers and outline of the Gerbers, 383 plated holes, 2 plated slots and 2 screw holes against the board, every part of the board once in the BOM, 180 chip parts on their Gerber pads.
 Placed at the centre of their pads instead of the footprint origin: Q41 0.45 mm, Q42 0.45 mm.

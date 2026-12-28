@@ -4,8 +4,7 @@
   1. sockets under the header pins of the PFC board (kicad_pfc/pfc_plugin.kicad_pcb), pin by pin and net by net
   2. parts of 5.2 at their place, except the ones listed in MOVED
   3. courtyards of moved and new parts free; the height left under the PFC inductor
-  4. isolation distances (tools/next/check_domains.py)
-  5. copper outside the work area as on 5.2"""
+  4. copper outside the work area as on 5.2"""
 import json
 import os
 import subprocess
@@ -20,7 +19,8 @@ from parts import ADDED, REMOVED, ROOT  # noqa: E402
 KIPY = os.path.join(ROOT, "tools", "p2k", "bin", "kipy")
 NEW, OLD, PFC = (os.path.join(ROOT, p) for p in ("kicad_5_3/tube_psu_5_3.kicad_pcb", "kicad_next/tube_psu_5_2.kicad_pcb", "kicad_pfc/pfc_plugin.kicad_pcb"))
 MOVED = {"C117", "C64", "C66", "DB1", "R47", "R50", "R71", "R69", "C79"}
-AREA = (-33, -58, 38, 20)                                    # x0 y0 x1 y1: everything outside is 5.2
+AREA = (-33, -58, 38, 20)                                    # x0 y0 x1 y1: everything outside is 5.2 ...
+AREA2 = (37.9, -30, 60, -26.8)                               # ... except the 3.3 V and GND vias of C98, moved for 420V
 HEADER = {"J1": ("J11", -.15, -.15), "J2": ("J12", -.15, -.15), "J3": ("J13", -.15, -.15), "J4": ("J14", -.15, -.15), "J5": ("J15", .035, -1.235)}     # x of odd / even pins
 bad = []
 
@@ -32,8 +32,7 @@ def dump(board, out):
 
 with tempfile.TemporaryDirectory() as t, ThreadPoolExecutor(4) as ex:
     a, b, c = (ex.submit(dump, p, f"{t}/{i}.json") for i, p in enumerate((NEW, OLD, PFC)))
-    d = ex.submit(subprocess.run, [sys.executable, os.path.join(ROOT, "tools", "next", "check_domains.py"), NEW], capture_output=True, text=True)
-    new, old, pfc, dom = a.result(), b.result(), c.result(), d.result()
+    new, old, pfc = a.result(), b.result(), c.result()
 
 pins = {(p["ref"], p["num"]): p for p in new["pads"]}
 n, off = 0, 0
@@ -63,18 +62,15 @@ for r in MOVED | set(ADDED):
 under = [f["ref"] for f in fn.values() if f["crt"] and not f["bottom"] and touch(f["crt"], (-22.6, -.1, 1.1, 16.9))]
 print("under the PFC inductor (17 mm free):", ", ".join(sorted(under)))
 
-print("isolation:", (dom.stdout.strip().split("\n") or [""])[-1][:200])
-if dom.returncode:
-    bad.append("check_domains.py:\n" + dom.stdout[-1500:])
 
 
 def outside(g):
     o = set()
     for t in g["tracks"]:
         p = t.get("pts")
-        if p and not all(AREA[0] < p[i] < AREA[2] and AREA[1] < p[i + 1] < AREA[3] for i in (0, 2)):
+        if p and not any(all(a[0] < p[i] < a[2] and a[1] < p[i + 1] < a[3] for i in (0, 2)) for a in (AREA, AREA2)):
             o.add((t["layer"], round(t["w"], 3), *sorted(((round(p[0], 3), round(p[1], 3)), (round(p[2], 3), round(p[3], 3))))))
-    return o | {(round(v["x"], 3), round(v["y"], 3), v["d"]) for v in g["vias"] if not (AREA[0] < v["x"] < AREA[2] and AREA[1] < v["y"] < AREA[3])}
+    return o | {(round(v["x"], 3), round(v["y"], 3), v["d"]) for v in g["vias"] if not any(a[0] < v["x"] < a[2] and a[1] < v["y"] < a[3] for a in (AREA, AREA2))}
 
 
 x, y = outside(new), outside(old)

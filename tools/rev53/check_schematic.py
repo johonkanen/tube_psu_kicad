@@ -10,11 +10,11 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from parts import ADDED, CHANGED, REMOVED, ROOT  # noqa: E402
+from parts import ADDED, CHANGED, REFIT, REMOVED, ROOT  # noqa: E402
 
 CLI = os.path.join(ROOT, "tools", "p2k", "bin", "kicad-cli")
 J2 = {27: "PFC_PWM1H", 30: "PFC_PWM1L", 29: "PFC_PWM2L", 32: "PFC_PWM2H", 31: "PFC_PWM3H", 34: "PFC_PWM3L",
-      19: "PFC_GATE_EN", 22: "PFC_LF_H", 33: "PFC_LF_L", 23: "PFC_OK", 40: "PFC_IL_MEAS", 42: "PFC_VCF1_MEAS", 44: "PFC_VCF2_MEAS"}
+      19: "PFC_GATE_EN", 22: "PFC_LF_H", 33: "PFC_LF_L", 23: "PFC_OK", 40: "PFC_IL_MEAS", 42: "PFC_VCF1_MEAS", 44: "PFC_VCF2_MEAS", 20: "BOARD_ID"}
 RENAMED = {"PFC_PWM1": "PFC_LF_H", "PFC_PWM2": "PFC_LF_L", "AC1": "AC2", "AC2": "AC1"}      # AC1 / AC2: names exchanged, copper kept
 errors = []
 
@@ -41,13 +41,13 @@ def erc():
 with ThreadPoolExecutor(4) as ex:
     a, b, c, e = ex.submit(netlist, "kicad_next/tube_psu_5_2.kicad_sch"), ex.submit(netlist, "kicad_5_3/tube_psu_5_3.kicad_sch"), ex.submit(netlist, "kicad_pfc/pfc_plugin.kicad_sch"), ex.submit(erc)
 (old, ocomp), (new, ncomp), (pfc, _), rep = a.result(), b.result(), c.result(), e.result()
-KNOWN = [r"\[isolated_pin_label\].*'(G15|L16|N14|N16|K16)'", r"\[ground_pin_not_ground\].*DRV[356] Pin 14"]      # as on 5.2: spare J2 pins, floating driver grounds
+KNOWN = [r"\[isolated_pin_label\].*'(L16|N14|N16|K16)'", r"\[ground_pin_not_ground\].*DRV[356] Pin 14"]      # as on 5.2: spare J2 pins, floating driver grounds
 for m in re.finditer(r"^\[.*?(?=^\[|^\*{5}|\Z|^ \*\*)", rep, re.S | re.M):
     if not any(re.search(k, m[0], re.S) for k in KNOWN):
         errors.append("ERC: " + " ".join(m[0].split()))
 if set(ocomp) - set(ncomp) != set(REMOVED) or set(ncomp) - set(ocomp) != set(ADDED):
     errors.append(f"parts: gone {sorted(set(ocomp) - set(ncomp))}, new {sorted(set(ncomp) - set(ocomp))}")
-errors += [f"{r}: {ocomp[r]} is now {ncomp[r]}" for r in ocomp if r in ncomp and (CHANGED[r][0] if r in CHANGED else ocomp[r][0], ocomp[r][1]) != ncomp[r]]
+errors += [f"{r}: {ocomp[r]} is now {ncomp[r]}" for r in ocomp if r in ncomp and (CHANGED[r][0] if r in CHANGED else ocomp[r][0], REFIT.get(r, ocomp[r][1])) != ncomp[r]]
 # every kept pin must see the same kept pins as before
 side = lambda pins, keep: {k: frozenset(q for q in g if q[0] in keep and q != k and q not in {("J2", str(n)) for n in J2}) for g in groups(pins).values() for k in g if k[0] in keep}
 

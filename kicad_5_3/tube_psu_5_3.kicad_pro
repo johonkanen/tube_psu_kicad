@@ -920,10 +920,6 @@
       },
       {
         "netclass": "SIGNAL",
-        "pattern": "/04 MCU connector/G15"
-      },
-      {
-        "netclass": "SIGNAL",
         "pattern": "/04 MCU connector/K16"
       },
       {
@@ -953,6 +949,10 @@
       {
         "netclass": "SIGNAL",
         "pattern": "B12"
+      },
+      {
+        "netclass": "SIGNAL",
+        "pattern": "BOARD_ID"
       },
       {
         "netclass": "SIGNAL",

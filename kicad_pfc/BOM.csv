@@ -1,5 +1,5 @@
 refs,qty,value,footprint,lcsc,mpn,status,note
-J1 J2 J3 J4,4,1x2 2.54,pfc_plugin:Header_1x02_PZ254R-A40,C42419921,PZ254R-11-02P-A40,jlc,4 mm mating pins; main board HC-PM254-5.0H-1x2PZ-02A
+J1 J2 J3 J4,4,1x2 2.54,pfc_plugin:Header_1x02_PZ254R-A40,C42419921,PZ254R-11-02P-A40,jlc,"4 mm mating pins; main board socket 5.7 mm high, HX PM2.54-1x2P ZC H5.7"
 J5,1,2x12 1.27,pfc_plugin:Header_2x12_X1321WR,C2881832,X1321WR-2x12J-C40D18,jlc,main board X1321FVS-2x12-C43D48
 Q11 Q12 Q21 Q22 Q31 Q32,6,EPC2019,pfc_plugin:EPC2019_LGA-7,C2836675,EPC2019,jlc,"200 V GaN, solder bars"
 Q41 Q42,2,IPL60R065P7,pfc_plugin:PG-VSON-4_ThinPAK_8x8,C537016,IPL60R065P7AUMA1,jlc,ThinPAK 8x8

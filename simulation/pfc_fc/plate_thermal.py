@@ -18,6 +18,7 @@ def ua(H, h_forced=None, fin_area=0.0, L=0.12, t=2e-3, k=150.0, dT=45.0, Ta=325.
     m = math.sqrt(2 * h / (k * t)); Le = 2 * L / 3
     return h * 2 * H * L * math.tanh(m * Le) / (m * Le) + (hc * 0.8) * fin_area     # fins: 80 % effective, no radiation
 
+# The plate that fits on the 5.3 board is in plate_2d.py; 12 mm fins and 120 mm do not fit.
 FINS = 8 * 2 * 0.042 * 0.012    # 8 fins 42 x 12 mm (12 mm: the bulk capacitors start 14 mm from the plate; 42 mm: above C73)
 COVER = 0.75 * 0.050 / 0.120 / 2      # the PFC board stands 4 mm in front of 50 of the 120 mm on one face: 75 % of the cooling of that part is lost
 SINKS = [("flat 120 x 30 mm (5.2 assumption)", ua(0.030) * (1 - COVER)), ("flat 120 x 45 mm", ua(0.045) * (1 - COVER)),

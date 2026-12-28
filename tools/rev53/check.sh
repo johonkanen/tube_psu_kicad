@@ -1,5 +1,5 @@
 #!/bin/bash
-# All checks of the revision after 5.2, side by side (about 20 s).   tools/rev53/check.sh
+# All checks of the revision after 5.2, side by side (about 35 s).   tools/rev53/check.sh
 cd "$(dirname "$0")/../.."
 export PYTHONDONTWRITEBYTECODE=1
 W=build/rev53; mkdir -p $W; st=0
@@ -16,10 +16,12 @@ run sheets python3 tools/rev53/gen_schematic.py --check &
 run schematic python3 tools/rev53/check_schematic.py &
 run classes python3 tools/rev53/setup_project.py --check &
 run board python3 tools/rev53/check_board.py &
+run isolation python3 tools/rev53/check_isolation.py &
+run fit python3 tools/rev53/check_fit.py &
 run drc drc &
 run by_script sha256sum --status -c kicad_5_3/tube_psu_5_3.generated &
 wait
-for n in footprints sheets schematic classes board drc by_script; do
+for n in footprints sheets schematic classes board isolation fit drc by_script; do
     [ "$(cat $W/check_$n.rc)" = 0 ] && r=ok || { r=FAILED; st=1; }
     echo "== $n: $r"; cut -c1-300 $W/check_$n.txt
 done

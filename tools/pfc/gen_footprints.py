@@ -8,7 +8,7 @@ All views from the component side, dimensions in mm from the makers' drawings:
   PG-VSON-4_ThinPAK_8x8    IPL60R065P7 rev 2.1 p. 12, "Footprint" F1-F8; pin 1 left from the picture on p. 1 (which is a bottom view)
   VSON-12_RAQ0012C         UCC33420 land pattern 4230399/A; pads 3-5 and 9-11 joined by a bar
   L_Coilcraft_AGP2923      Document 932-2 p. 2: slots 4.83 x 1.54, mounting holes 2.24
-  Header_1x02_PZ254R-A40   XFCN PZ254R-11: hole to plastic front 4.4 - 0.32, plastic 2.5 (4.0 mm pins: drawing of PZ254R-12-XX-A40)
+  Header_1x02_PZ254R-A40   XFCN PZ254R-11-XX-A40: hole to plastic front 3.5 - 0.32, plastic 2.5, pins 4.0
   Header_2x12_X1321WR      XKB X1321WR-2x12J-C40D18: first tail 1.0 below the plastic (tail 0.4), plastic 1.0, pins 4.0.
                            Numbers as on the XKB drawing: odd pins in the row next to the plastic. KiCad's own footprint has it the other way.
 Headers point to +y (down on the page, towards the main board)."""
@@ -117,8 +117,8 @@ def pz254():
     f = FP("Header_1x02_PZ254R-A40", "XFCN PZ254R-11-02P-A40, right angle, 4.0 mm pins", "through_hole")
     for k in (0, 1):
         f.tht(str(k + 1), -1.27 + 2.54 * k, 0, 1.7, 1.7, 1.02, "roundrect" if k == 0 else "circle")
-        f.rect(-1.59 + 2.54 * k, 4.08, -.95 + 2.54 * k, 8.08, "F.Fab", 0.1)
-    return f.done((-2.54, 1.58, 2.54, 4.08), (-2.79, -1.1, 2.79, 8.33))
+        f.rect(-1.59 + 2.54 * k, 3.18, -.95 + 2.54 * k, 7.18, "F.Fab", 0.1)
+    return f.done((-2.54, .68, 2.54, 3.18), (-2.79, -1.1, 2.79, 8.33))
 
 
 def xkb():

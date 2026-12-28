@@ -2920,7 +2920,7 @@
 				)
 			)
 		)
-		(property "Footprint" "tube_psu_53:PinSocket_1x02_P2.54mm_H5.0"
+		(property "Footprint" "tube_psu_53:PinSocket_1x02_P2.54mm_H5.7"
 			(at 266.7 63.5 0)
 			(effects
 				(font
@@ -2947,7 +2947,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C42163120"
+		(property "LCSC" "C46061761"
 			(at 266.7 63.5 0)
 			(effects
 				(font
@@ -3064,7 +3064,7 @@
 				)
 			)
 		)
-		(property "Footprint" "tube_psu_53:PinSocket_1x02_P2.54mm_H5.0"
+		(property "Footprint" "tube_psu_53:PinSocket_1x02_P2.54mm_H5.7"
 			(at 266.7 81.28 0)
 			(effects
 				(font
@@ -3091,7 +3091,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C42163120"
+		(property "LCSC" "C46061761"
 			(at 266.7 81.28 0)
 			(effects
 				(font
@@ -3252,7 +3252,7 @@
 				)
 			)
 		)
-		(property "Footprint" "tube_psu_53:PinSocket_1x02_P2.54mm_H5.0"
+		(property "Footprint" "tube_psu_53:PinSocket_1x02_P2.54mm_H5.7"
 			(at 266.7 99.06 0)
 			(effects
 				(font
@@ -3279,7 +3279,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C42163120"
+		(property "LCSC" "C46061761"
 			(at 266.7 99.06 0)
 			(effects
 				(font
@@ -3440,7 +3440,7 @@
 				)
 			)
 		)
-		(property "Footprint" "tube_psu_53:PinSocket_1x02_P2.54mm_H5.0"
+		(property "Footprint" "tube_psu_53:PinSocket_1x02_P2.54mm_H5.7"
 			(at 266.7 116.84 0)
 			(effects
 				(font
@@ -3467,7 +3467,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C42163120"
+		(property "LCSC" "C46061761"
 			(at 266.7 116.84 0)
 			(effects
 				(font
@@ -4103,7 +4103,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 178.7652 156.21 0)
 			(effects
 				(font
@@ -4130,7 +4130,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C6119856"
+		(property "LCSC" "C354262"
 			(at 177.8 152.4 0)
 			(effects
 				(font
@@ -4284,6 +4284,698 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "tube_psu_53:R")
+		(at 203.2 152.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a32cf954-069d-537d-b9a3-6506eec73013")
+		(property "Reference" "R165"
+			(at 207.94 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1M"
+			(at 206.84 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 201.422 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 203.2 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 203.2 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C22935"
+			(at 203.2 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "96a31534-a7fa-56b6-90be-0445ad3cd7dc")
+		)
+		(pin "2"
+			(uuid "75b7fe42-7278-5cee-85e9-0a47800756bb")
+		)
+		(instances
+			(project "tube_psu_5_3"
+				(path "/cce323c4-7450-4a52-888d-93ce286361fa/553ab6bc-8d29-430e-9326-7f1259a8c57d"
+					(reference "R165")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 203.2 148.59) (xy 203.2 146.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58239e47-d8ed-58e8-b22d-0c7a809e281c")
+	)
+	(global_label "PFC_IL_MEAS"
+		(shape passive)
+		(at 203.2 146.05 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "69591103-a59d-5200-b43e-d7f151b4b5fe")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 203.2 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "tube_psu_53:GND")
+		(at 203.2 156.21 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "48d4d008-1848-5e09-95ff-19ffe8005bc3")
+		(property "Reference" "#PWR019"
+			(at 203.2 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 203.2 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 203.2 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 203.2 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol for net \"GND\" (IPC net name)"
+			(at 203.2 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6a406988-5219-5b4f-a361-b196e59f0dc1")
+		)
+		(instances
+			(project "tube_psu_5_3"
+				(path "/cce323c4-7450-4a52-888d-93ce286361fa/553ab6bc-8d29-430e-9326-7f1259a8c57d"
+					(reference "#PWR019")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "tube_psu_53:R")
+		(at 228.6 152.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5d622787-644f-50bd-84b3-d8250e1758ba")
+		(property "Reference" "R166"
+			(at 233.34 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1M"
+			(at 232.24 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 226.822 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 228.6 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 228.6 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C22935"
+			(at 228.6 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "30053bca-30d6-5234-91a3-4e55b614c694")
+		)
+		(pin "2"
+			(uuid "9d32c42a-3737-50ce-b088-937216b81d3c")
+		)
+		(instances
+			(project "tube_psu_5_3"
+				(path "/cce323c4-7450-4a52-888d-93ce286361fa/553ab6bc-8d29-430e-9326-7f1259a8c57d"
+					(reference "R166")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 228.6 148.59) (xy 228.6 146.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f383ffa5-48af-550d-8e73-09b3d360fbd5")
+	)
+	(global_label "PFC_VCF1_MEAS"
+		(shape passive)
+		(at 228.6 146.05 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2550aa5a-0b14-5fd3-aede-0da058fdf500")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 228.6 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "tube_psu_53:GND")
+		(at 228.6 156.21 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bebd041d-aa8f-5ffb-a217-262415ca9f77")
+		(property "Reference" "#PWR020"
+			(at 228.6 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 228.6 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 228.6 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 228.6 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol for net \"GND\" (IPC net name)"
+			(at 228.6 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "346fc1de-7435-5651-9600-5a2e4a1578dc")
+		)
+		(instances
+			(project "tube_psu_5_3"
+				(path "/cce323c4-7450-4a52-888d-93ce286361fa/553ab6bc-8d29-430e-9326-7f1259a8c57d"
+					(reference "#PWR020")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "tube_psu_53:R")
+		(at 254 152.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c25c3c67-e2fe-598d-9c23-a6d0ea979e26")
+		(property "Reference" "R167"
+			(at 258.74 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1M"
+			(at 257.64 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 252.222 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 254 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 254 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C22935"
+			(at 254 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0c3a87f0-50fb-50bf-8f13-a78844b033df")
+		)
+		(pin "2"
+			(uuid "cc74ec95-d94c-5917-b0dc-5a923ebe89b9")
+		)
+		(instances
+			(project "tube_psu_5_3"
+				(path "/cce323c4-7450-4a52-888d-93ce286361fa/553ab6bc-8d29-430e-9326-7f1259a8c57d"
+					(reference "R167")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 254 148.59) (xy 254 146.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a3cdfd57-3e89-5ab5-88ec-9f63291a5615")
+	)
+	(global_label "PFC_VCF2_MEAS"
+		(shape passive)
+		(at 254 146.05 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d0825f4a-0f09-578b-b761-d5ac2de387df")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 254 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "tube_psu_53:GND")
+		(at 254 156.21 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7133429d-7326-5851-a567-d6ea10079961")
+		(property "Reference" "#PWR021"
+			(at 254 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 254 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 254 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 254 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol for net \"GND\" (IPC net name)"
+			(at 254 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f14d3c48-73c6-5708-825c-faa6436e7d99")
+		)
+		(instances
+			(project "tube_psu_5_3"
+				(path "/cce323c4-7450-4a52-888d-93ce286361fa/553ab6bc-8d29-430e-9326-7f1259a8c57d"
+					(reference "#PWR021")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "tube_psu_53:R")
+		(at 279.4 152.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "16c57172-e96f-5b38-af53-76a26e2389c6")
+		(property "Reference" "R168"
+			(at 284.14 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 283.04 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 277.622 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 279.4 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 279.4 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C21190"
+			(at 279.4 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9f34786b-3079-593c-8421-a827d18b2e1a")
+		)
+		(pin "2"
+			(uuid "f1a88ad9-c621-5ee5-bffd-24760e10db9c")
+		)
+		(instances
+			(project "tube_psu_5_3"
+				(path "/cce323c4-7450-4a52-888d-93ce286361fa/553ab6bc-8d29-430e-9326-7f1259a8c57d"
+					(reference "R168")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 279.4 148.59) (xy 279.4 146.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7cc4933e-db3d-53b4-a477-539a49d52c0a")
+	)
+	(global_label "BOARD_ID"
+		(shape passive)
+		(at 279.4 146.05 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1e809082-2559-5f1f-b6e0-ff48f2b50a01")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 279.4 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "tube_psu_53:GND")
+		(at 279.4 156.21 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f9057d9e-6529-542e-8875-25902aa78199")
+		(property "Reference" "#PWR022"
+			(at 279.4 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 279.4 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 279.4 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 279.4 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol for net \"GND\" (IPC net name)"
+			(at 279.4 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "333bb44b-815c-5f73-9096-c20d18b8858e")
+		)
+		(instances
+			(project "tube_psu_5_3"
+				(path "/cce323c4-7450-4a52-888d-93ce286361fa/553ab6bc-8d29-430e-9326-7f1259a8c57d"
+					(reference "#PWR022")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(text "Plug-in PFC board (kicad_pfc/), stands upright on J11 ... J15. Never plug or unplug it with the bus charged."
 		(exclude_from_sim no)
 		(at 76.2 190.5 0)
@@ -4293,7 +4985,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "58239e47-d8ed-58e8-b22d-0c7a809e281c")
+		(uuid "e1d7b3f2-b8d4-5b6f-835c-fe685a072c03")
 	)
 	(text "J15 pin numbers = J5 of the PFC board. Seen from above the even row is WEST of the odd row, mirrored against the socket drawing."
 		(exclude_from_sim no)
@@ -4304,7 +4996,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "69591103-a59d-5200-b43e-d7f151b4b5fe")
+		(uuid "7cad20e6-5aab-5e94-bc75-5a3789b98c75")
 	)
 	(text "PFC_IL_MEAS 66 mV/A, zero 1.65 V. PFC_VCF1 / VCF2_MEAS 6.72 mV/V, zero at GND. All three are filtered on the PFC board and go straight to the ADC."
 		(exclude_from_sim no)
@@ -4315,9 +5007,9 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f383ffa5-48af-550d-8e73-09b3d360fbd5")
+		(uuid "94eba50a-9944-51df-8155-437bb013be07")
 	)
-	(text "A 5.2 FPGA image must never run on this board: J2-23 is an input here, J2-22 / 33 drive the slow leg and J2-19 enables all drivers."
+	(text "A 5.2 FPGA image must never run on this board: J2-23 is an input here, J2-22 / 33 drive the slow leg and J2-19 enables all drivers. BOARD_ID (J2-20) is low here and open on 5.2: images check it before they drive anything."
 		(exclude_from_sim no)
 		(at 76.2 201.93 0)
 		(effects
@@ -4326,7 +5018,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "2550aa5a-0b14-5fd3-aede-0da058fdf500")
+		(uuid "c09c42d2-45c0-5fb5-8c18-b0115d1d4f91")
 	)
 	(embedded_fonts no)
 )

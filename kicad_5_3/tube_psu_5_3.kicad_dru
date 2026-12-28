@@ -103,6 +103,19 @@
 	(constraint clearance (min 11.1mm))
 	(constraint hole_clearance (min 11.1mm)))
 
+# 5.3: with the totem-pole PFC primary GND lies 400 V below the earthed neutral for a whole half cycle. 420V against it: 820 Vpk,
+# sqrt((420^2 + 820^2) / 2) = 651 Vrms -> creepage 2 x 6.5 = 13.0 mm. The other secondary nets stay below 552 Vrms.
+(rule "PRI-420V reinforced creepage"
+	(layer outer)
+	(condition "((A.NetName == '420V' && (B.hasNetclass('HV_PRIMARY') || B.hasNetclass('PRIMARY_LV') || B.hasNetclass('SIGNAL'))) || (B.NetName == '420V' && (A.hasNetclass('HV_PRIMARY') || A.hasNetclass('PRIMARY_LV') || A.hasNetclass('SIGNAL'))))")
+	(constraint creepage (min 13.0mm)))
+
+(rule "PRI-420V inner layers"
+	(layer inner)
+	(condition "((A.NetName == '420V' && (B.hasNetclass('HV_PRIMARY') || B.hasNetclass('PRIMARY_LV') || B.hasNetclass('SIGNAL'))) || (B.NetName == '420V' && (A.hasNetclass('HV_PRIMARY') || A.hasNetclass('PRIMARY_LV') || A.hasNetclass('SIGNAL'))))")
+	(constraint clearance (min 13.0mm))
+	(constraint hole_clearance (min 13.0mm)))
+
 # (The exception 'PRI-SEC inner layers, Q19/Q21 across the barrier slot' of 2026-11-19 was removed in routing
 # stage 4k, 2026-11-22: Q19 stands in the single primary heatsink line since stage 4a and is no longer next to
 # Q21, so no pair needs it. Every primary <-> secondary pair on the inner layers is checked at 11.1 mm.)
@@ -268,6 +281,13 @@
 	(constraint clearance (min 3.5mm))
 	(constraint creepage (min 3.5mm))
 	(constraint hole_clearance (min 3.5mm)))
+
+# H9 (5.3): south bracket of the floating cooling plate, nylon screw and insulating spacer
+(rule "Mounting hole H9 - primary (achieved, insulating hardware)"
+	(condition "(A.memberOfFootprint('H9') && (B.hasNetclass('HV_PRIMARY') || B.hasNetclass('PRIMARY_LV') || B.hasNetclass('SIGNAL'))) || (B.memberOfFootprint('H9') && (A.hasNetclass('HV_PRIMARY') || A.hasNetclass('PRIMARY_LV') || A.hasNetclass('SIGNAL')))")
+	(constraint clearance (min 2.0mm))
+	(constraint creepage (min 2.0mm))
+	(constraint hole_clearance (min 2.0mm)))
 
 (rule "Mounting hole H8 - secondary (achieved, insulating hardware)"
 	(condition "(A.memberOfFootprint('H8') && (B.hasNetclass('HV_SECONDARY') || B.hasNetclass('SECONDARY_LV'))) || (B.memberOfFootprint('H8') && (A.hasNetclass('HV_SECONDARY') || A.hasNetclass('SECONDARY_LV')))")

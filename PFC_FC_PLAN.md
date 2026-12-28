@@ -7,8 +7,10 @@ and cooling sized for **500 kHz**. Everything marked
 
 ## State (2026-12-28)
 
+**The 5.3 main board was reviewed by Opus and Fable (2026-12-28), fixes in on both boards**, list at the end of section 12. For the PFC board that means: new fab files (C17 moved), and the
+**power sockets are 5.7 mm high**, not 5.0. The cooling plate has a new size (section 5). Reports: `../fc_pfc_review53_opus/build/review53/REPORT.md`, `../fc_pfc_review53_fable/build/review53/REPORT.md`.
+
 **The board has the fixes of both reviews and passes every check** (`tools/pfc/build_board.sh`: DRC 0, no open connection, same parts and nets as the schematic).
-Fab files do not exist.
 Copies from before the fixes: `build/pfc/kicad_pfc_before_fixes`, `build/pfc/tools_before_fixes`. Reviews: `build/pfc_review/REPORT.md` (Opus) and
 `../fc_pfc_review_fable/build/pfc_review/REPORT.md` (Fable, own worktree). What changed is at the end of section 5.
 
@@ -21,7 +23,7 @@ Copies from before the fixes: `build/pfc/kicad_pfc_before_fixes`, `build/pfc/too
 5. Junction temperatures corrected for the covered part of the plate (section 5).
 
 **The plate floats, as on 5.1 and 5.2** (2026-12-28; the owner accepts it because the supply sits in the amplifier's enclosure and cannot be reached without taking it apart). Nylon screws
-and insulating spacers at the brackets H4 / H7; no metal part may connect the plate to the chassis. See "Floating plate" in section 5.
+and insulating spacers at the brackets H4 / H9; no metal part may connect the plate to the chassis. See "Floating plate" in section 5.
 
 **The 5 V of the main board stays below 5.4 V** (checked in the 5.2 schematic 2026-12-28), so the gate of Q12 (6 V absolute maximum) can run from it. PWM2 (ICE5AR0680AG) regulates 5 V directly
 through R138 88.7k / R139 49.9k, 0.1 %: 4.88–5.12 V with the 1.76–1.84 V reference. Load steps add 0.03 V, start-up at most 2.4 % (simulated, `simulation/flyback/EEL19_DESIGN.md` 13.4):
@@ -174,6 +176,18 @@ dielectric, no vias in the gate loop, small switch-node copper. Leave places for
 DAB stay on it. A bare board without a sink would run about 120 K above ambient at 500 kHz.
 `simulation/pfc_fc/plate_thermal.py`, plate rise / GaN junction at **70 °C ambient** (the 5.1 design value):
 
+**The plate for the real space (2026-12-28): 88 × 90 × 2 mm aluminium, no fins** (`simulation/pfc_fc/plate_2d.py`, with heat spreading in the sheet). The table below assumed 120 mm and
+12 mm fins; neither fits: the isolated UART and the board edge leave 88 mm, and the capacitors begin 7.4 mm from the plate (14 mm is the distance to their middle). 350 W, 300 kHz, 70 °C:
+
+| Plate | behind the FETs | junction | with 30 % |
+|---|---|---|---|
+| 88 × 45 mm | 150 °C | 163 °C | 184 °C |
+| 88 × 75 mm | 118 °C | 132 °C | 146 °C |
+| **88 × 90 mm** | **112 °C** | **125 °C** | **138 °C** |
+| 88 × 90 mm, 8 fins 40 × 20 mm above the capacitors | 102 °C | 116 °C | 127 °C |
+
+There is enough room above the board (owner 2026-12-28). Continuous 540 W would give 144 °C (161 °C with 30 %), so it stays a short peak. The older table, for comparison of frequencies and powers:
+
 | Plate | K/W | 300 kHz, 200 W | 300 kHz, 350 W | 300 kHz, 540 W | 500 kHz, 350 W | 500 kHz, 540 W |
 |---|---|---|---|---|---|---|
 | heat into the plate | | 3.6 W | 5.0 W | 7.5 W | 7.4 W | 10.2 W |
@@ -183,22 +197,21 @@ DAB stay on it. A bare board without a sink would run about 120 K above ambient 
 | same, about 1.5 m/s air | 3.1 | 11 K / 93 °C | 16 K / 99 °C | 24 K / 110 °C | 23 K / 115 °C | 32 K / 128 °C |
 
 - The board stands in front of part of the plate; 75 % of the cooling of that part is counted as lost.
-- **350 W continuous at 300 kHz: 118 °C, 120 °C at 207 V; with the 30 % uncertainty 135 °C.** Limit 150 °C, so this works without a fan.
+- With that plate 350 W continuous at 300 kHz would be 118 °C.
 - A short 540 W peak from the warm plate gives 123 °C (139 °C with 30 %). The time constant of the finned plate is about 5 minutes; after many minutes at 540 W it is 138–141 °C.
 - 70 °C is the air inside, not the plate: with fins the plate itself reaches about 105 °C at 350 W and 121 °C at continuous 540 W.
 - **Thermal pad: 5 W/mK or better, 0.25 mm at most, at least 1 kV, usable at 150 °C.** The bar presses on the back of the die (2.6 mm²), so the pad decides: junction above
   plate at 540 W and 300 kHz 9 K with 0.20 mm / 8 W/mK, 17 K with 0.25 mm / 5 W/mK (table), 36 K with ordinary silicone (junction 157 °C, too hot).
 - **500 kHz has no margin without a fan:** 143–145 °C at 350 W, 168 °C with the 30 % uncertainty (limit 150 °C). Stay at 300 kHz.
-- **The plate needs fins.** 120 × 30 × 2 mm, the size assumed so far, overheats at 350 W already (159 °C, limit 150 °C). *Proposed:* 45 mm high,
-  8 fins of 12 mm (not more: the bulk capacitors start 14 mm from the plate) on the freed 48 mm of its east face, two 3 mm bars on the west face for the FETs. The bulk capacitors beside it are 45 mm high too.
+- Two 3 mm bars on the west face press on the FETs (below).
 - 500 kHz also wants some airflow, one reason to run at 300 kHz (no fan). The 5.1 continuous load is about 130 W, with 540 W as a peak, and
   the plate takes minutes to warm up.
 - The numbers are estimates (± 30 %); heat through the board into the plate is not counted. Measure the plate temperature in step 5.
 - The FET side presses on the plate through an insulating pad that covers the FETs and the copper around them. The FETs sit
   at six potentials up to 400 V, so the pad needs a rated isolation voltage.
 - **Floating plate** (2026-12-28). The pads are functional insulation, so aluminium bars and the pad above (at least 1 kV) are enough. In exchange the plate counts as live:
-  - nylon screws and insulating spacers at H4 / H7, PEEK screws through this board;
-  - at least 4.2 mm from the plate, its fins and screws to the chassis and every other earthed part, 11.1 mm creepage to the secondary (rules of 5.2);
+  - nylon screws and insulating spacers at H4 / H9, PEEK screws through this board;
+  - at least 4.2 mm from the plate, its fins and screws to the chassis and every other earthed part, 11.1 mm creepage to the secondary, 13.0 mm to 420V;
   - if a pad fails the plate sits at up to 450 V and nothing trips. Put a "live heatsink" warning on it, and treat it as live on the bench with the enclosure open;
   - after assembly measure the resistance from the plate to the chassis and to the 400 V side: both open.
 - *If the plate is ever earthed:* side A then needs basic insulation to plate and bars (it has 0.4 mm). Bars of aluminium nitride instead of aluminium (3 mm of solid insulation, about 1 K more),
@@ -209,7 +222,12 @@ DAB stay on it. A bare board without a sink would run about 120 K above ambient 
 | | Value |
 |---|---|
 | Board | stands upright along the **west face** of the plate (plate x 6.7–8.7), FETs facing it, drivers on the other side |
-| Length | 50 mm, y −37 to +13, between the plate brackets H4 (y −40) and H7 (y 14.5); **54.2 mm above 10 mm height**, over the foot of H7, to carry the inductor |
+| Length | 50 mm, y −37 to +13, **54.2 mm above 10 mm height** to carry the inductor |
+| Plate | x 6.7–8.7, y −69.2 to 18.5, 90 mm high |
+| Bracket H4 (5.84, −40.13) | leg on the east face, foot west under the plate, x 3.1–8.7, **y −43.1 to −37.6 (5.5 mm wide, not 8)**: the PFC board begins at y −37. Countersunk nylon M3, cut-out in the plate above it |
+| Bracket **H9 (13.0, 12.0)**, new on 5.3 | leg on the east face, foot **east**, x 8.7–15.8, y 8–16; nylon M3 with a head of 5.6 mm at most, C29 begins at x 16.1 |
+| H7 (3.37, 14.48) | **stays empty**: a screw head would stand 1.2 mm in the PFC board. If the chassis has a standoff there, remove it |
+| Order of assembly | screw the PFC board to the plate first, then lower both: the PEEK screws are hard to reach behind CM4 and C117 |
 | Height | up to 45 mm above the main board (bulk capacitors 45 mm) |
 | Position in x | **4.0 mm from the plate** (bar 3.0 + die 0.8 + pad 0.2), board 1.6 mm: side A (plate side) at x 2.7, side B (west) at x 1.1 |
 | Inductor | on the board's west side at its south end, x −22.6 to 1.1, y −0.1 to 16.9, 17–45 mm above the main board, inside the freed L1 area (x −32 to 1.7, y −4 to 17.7) |
@@ -314,7 +332,8 @@ the ball-like names in `kicad_next/J2_PINOUT.md` are the 5.1 PDF names, not Ti60
 | 33 | 34 | B11 / translator | PFC_LF_L (was PFC_PWM2) | out | slow leg, low side | R69 10k, kept |
 | 19 | 20 | B10 / translator | PFC_GATE_EN (was PFC_PWM1) | out | enables all 8 drivers | 10k to GND |
 | 23 | 24 | A4 / TL | PFC_OK | **in** | high = no fault and board present | R164 4.7k to GND |
-| 20, 21, 25, 28 | 19, 22, 26, 27 | B3, A3, C5, C4 / TL | – | – | **4 spare** | – |
+| 20 | 19 | B3 / TL | BOARD_ID | **in** | low = 5.3; open on 5.2 (weak pull-up in the FPGA) | R168 1k to GND |
+| 21, 25, 28 | 22, 26, 27 | A3, C5, C4 / TL | – | – | **3 spare** | – |
 
 | J2 | Card ADC | New net | Was | Scale |
 |---|---|---|---|---|
@@ -338,6 +357,8 @@ Why this way:
 - The card needs no hardware change, but J1-24 changes from output to input in the FPGA project. **The new
   image must never run on a 5.2 board, nor the 5.2 image on the new one.**
 
+**BOARD_ID:** every image, for 5.2 as well as 5.3, reads it before it drives J2-19, 22, 27, 29–34. A 5.2 image on 5.3 would switch the slow leg at PWM frequency and overload Q42. It only protects if both images test it.
+
 **Pins reordered 2026-12-28** when the main board was routed: the order at J2 now follows the order at the plug-in connector, which takes 15 vias instead of 60.
 Swapped only inside equal groups: the six PWMs in bank TR, LF_H and GATE_EN behind translators, PFC_OK in bank TL, the three measurements on ADC A.
 
@@ -347,7 +368,7 @@ Right-angle headers on side B of the plug-in board, pointing down into sockets o
 
 | Group | Plug-in board | Main board | Rating | JLC stock 2026-12-27 |
 |---|---|---|---|---|
-| Power, one pair **per net**: AC2, DC+, GND, AC1 | 4 × PZ254R-11-02P-A40, 1×2, 2.54 mm (C42419921) | 4 × HC-PM254-5.0H-1x2PZ-02A, 5.0 mm high (C42163120) | 2 × 3 A per net, against 2.6 A rms | 8,048 / 14,509 |
+| Power, one pair **per net**: AC2, DC+, GND, AC1 | 4 × PZ254R-11-02P-A40, 1×2, 2.54 mm (C42419921) | 4 × HX PM2.54-1x2P ZC H5.7, **5.7 mm high** (C46061761) | 2 × 3 A per net, against 2.6 A rms | 8,048 / 6,567 |
 | Signals, 24 pins | X1321WR-2x12J-C40D18, 1.27 mm (C2881832) | X1321FV-2x12-C43D24, **THT**, 4.3 mm high (C2881755) | 1 A per pin | 733 / 51 (2026-12-28) |
 
 - **Order along the edge** (u in mm): AC2 2.7, DC+ 10.95, GND 19.2, signals 30.5, AC1 42.95. The power nets are 4.0 mm apart from
@@ -356,6 +377,7 @@ Right-angle headers on side B of the plug-in board, pointing down into sockets o
   way round), pin 1 at the GND end. Number the main-board socket from this, not from a library default.
 - The 2.54 mm connectors are rated 250 V between neighbouring pins. That does not matter here: both pins of a pair are the same net.
 - **Signal socket THT instead of SMD** (2026-12-28): it holds the upright board better, is the same series as J2 and lets lines pass between its pins. The SMD one (C2881860, 881 pieces) needs another footprint.
+- **Power socket 5.7 mm** (2026-12-28): the tail of PZ254R-11-02P-A40 lies 3.18 mm behind its plastic (drawing), not 4.08 as first drawn. With the holes at v 9.08 a 5.0 mm socket would leave 0.9 mm of air; with 5.7 mm it is 0.2 mm and 3.8 of 4.0 mm of pin go in. `tools/rev53/check_fit.py` checks this. Try it with real parts before ordering.
 - **Heights:** the plastic of each header rests on its own socket, so the holes are 9.1 mm (power) and 6.5 / 7.8 mm (signals)
   above the main board. Check with real parts before ordering boards. The common headers with 6 mm pins are too long for the 5 mm sockets.
 - 2×2 power headers were tried and dropped: their second row lands under the low-side drivers.
@@ -523,13 +545,13 @@ Made from the 5.2 files by script; `kicad_next/` and `tools/next/` are not touch
 ```
 python3 tools/rev53/gen_schematic.py     # 5.2 sheets, with 04, 05, 09 and 10 replaced by tools/rev53/sheets
 tools/rev53/build_board.sh               # board from the 5.2 board, about 1 minute
-tools/rev53/check.sh                     # all checks, about 20 s
+tools/rev53/check.sh                     # all checks, about 35 s
 ```
 
 | | |
 |---|---|
 | Out | 35 parts: L1 L2 Q5 Q6 SICD1 SICD2 R93 R21, both gate drivers with their parts, both shunt amplifiers |
-| In | J11 AC2, J12 DC+, J13 GND, J14 AC1, J15 signals, R164 (4.7k at PFC_OK) |
+| In | J11 AC2, J12 DC+, J13 GND, J14 AC1, J15 signals, R164 (4.7k at PFC_OK), R165–R167 (1M at the three ADC lines), R168 (BOARD_ID), hole H9 |
 | Sockets | x −0.15 (power), x 0.035 / −1.235 (J15 odd / even); y = −37 + u. J15 has the pin numbers of the PFC board, mirrored against the socket drawing |
 | Moved | C117 4.6 mm west; C64 and DB1 to the old L2 area; C66 under the PFC inductor (17 mm free); R47, R50, R69, R71, C79 |
 | Names | **AC1 and AC2 have changed places** against 5.2 (same copper): the PFC board wants AC2 north and AC1 south. VAC_MEAS is now positive while AC1, the line of the inductor, is positive |
@@ -540,3 +562,26 @@ Checked in simulation: **C64 and C66 (47 nF from the mains lines to GND) can sta
 
 **VAC_MEAS divider: 0.1 % resistors** (owner 2026-12-28). With the totem pole both mains lines rise to 400 V above GND in one half cycle. The 1 % resistors of 5.2 (R47 R48 R79 R50 R51 R52 1M, R49 R80 12k) would turn this into an
 error of typically 4 V, at worst 16 V, that changes with the half cycle; the slow leg stays off within ±17 V of zero. Now RT0805BRD071ML (C706228) and RT0603BRD0712KL (C326735), same footprints: 0.4 V typically, 1.6 V at worst, 3.6 V with 50 K of drift all in the wrong direction (resistors only, without the offset of U8).
+
+**420 V against primary GND: 13.0 mm instead of 11.1 mm.** With the totem pole primary GND lies 400 V below the earthed neutral for a whole half cycle, so 420V sees 820 Vpk (860 V at the 440 V trip) and
+√((420² + 820²) / 2) = 651 Vrms; 5.2 has 778 Vpk and 552 Vrms. The board keeps 13.0 mm now (`check_isolation.py`, rules in `tube_psu_5_3.kicad_dru`). ISO_GND (283 Vrms), and with it ISO2, the heater and the UART stay within
+their figures. **Still open: TR3.** `kicad_next/WINDING_GUIDE.md` is written for 5.2. For 5.3 its secondary needs 13.0 mm from bare 420 V metal to the core and the primary pins, and the partial-discharge test at **1.3 kVpk** (1.5 × 860 V) instead of 1.2 kVpk.
+
+**Fixes after the reviews of 2026-12-28 (Opus and Fable)**
+
+| Finding | Fix |
+|---|---|
+| Bracket at H7 stands where the PFC board stands | new hole H9, H7 stays empty |
+| Plate of the plan does not fit | 88 × 90 × 2 mm (section 5) |
+| Power headers 0.9 mm over their sockets | sockets 5.7 mm high |
+| 420 V working voltage | planes, 3.3 V and GND vias of C98 moved, 13.0 mm |
+| GND test pad of the PFC board 0.9 mm above bare DC+ | DC+ and AC1 copper cut back, at least 1.5 mm now |
+| AC2 copper 1.25 mm wide at one place | 3 mm |
+| C17 of the PFC board between two sockets | moved beside J5 |
+| C79 X5R (85 °C) beside the plate | X7R, 0805 (C354262) |
+| DB1 with two GND vias; J13 / J15 GND hard to solder | four vias; thermal spokes |
+| ADC inputs float without the PFC board | R165–R167, 1M (0.1 % of error with the 1k in front) |
+| 19 vias of 0.2 / 0.25 mm | all 0.3 mm |
+| 5.2 image on 5.3 | BOARD_ID on J2-20 |
+
+`check_fit.py` (heights, brackets, plate, bare copper between the boards) and `check_isolation.py` are new; neither problem was visible to the checks before.
