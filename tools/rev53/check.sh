@@ -18,10 +18,11 @@ run classes python3 tools/rev53/setup_project.py --check &
 run board python3 tools/rev53/check_board.py &
 run isolation python3 tools/rev53/check_isolation.py &
 run fit python3 tools/rev53/check_fit.py &
+run plate python3 tools/pfc/plate_drawing.py --check &
 run drc drc &
 run by_script sha256sum --status -c kicad_5_3/tube_psu_5_3.generated &
 wait
-for n in footprints sheets schematic classes board isolation fit drc by_script; do
+for n in footprints sheets schematic classes board isolation fit plate drc by_script; do
     [ "$(cat $W/check_$n.rc)" = 0 ] && r=ok || { r=FAILED; st=1; }
     echo "== $n: $r"; cut -c1-300 $W/check_$n.txt
 done

@@ -186,7 +186,10 @@ DAB stay on it. A bare board without a sink would run about 120 K above ambient 
 | **88 × 90 mm** | **112 °C** | **125 °C** | **138 °C** |
 | 88 × 90 mm, 8 fins 40 × 20 mm above the capacitors | 102 °C | 116 °C | 127 °C |
 
-There is enough room above the board (owner 2026-12-28). Continuous 540 W would give 144 °C (161 °C with 30 %), so it stays a short peak. The older table, for comparison of frequencies and powers:
+**The plate must be black anodised:** bare aluminium hardly radiates and gives 142 °C (159 °C with 30 %).
+
+**Drawing: `kicad_5_3/cooling_plate/`** (2026-12-28; PDF 1:1 with brackets, bars, small parts and order of assembly, DXF of the plate), from `tools/pfc/plate_drawing.py`; dimensions in `tools/pfc/plate.py`, compared with both
+boards by `check_fit.py`. There is enough room above the board (owner 2026-12-28); the plate needs 99 mm of clear height. Continuous 540 W would give 144 °C (161 °C with 30 %), so it stays a short peak. The older table, for comparison of frequencies and powers:
 
 | Plate | K/W | 300 kHz, 200 W | 300 kHz, 350 W | 300 kHz, 540 W | 500 kHz, 350 W | 500 kHz, 540 W |
 |---|---|---|---|---|---|---|
@@ -223,9 +226,10 @@ There is enough room above the board (owner 2026-12-28). Continuous 540 W would 
 |---|---|
 | Board | stands upright along the **west face** of the plate (plate x 6.7–8.7), FETs facing it, drivers on the other side |
 | Length | 50 mm, y −37 to +13, **54.2 mm above 10 mm height** to carry the inductor |
-| Plate | x 6.7–8.7, y −69.2 to 18.5, 90 mm high |
-| Bracket H4 (5.84, −40.13) | leg on the east face, foot west under the plate, x 3.1–8.7, **y −43.1 to −37.6 (5.5 mm wide, not 8)**: the PFC board begins at y −37. Countersunk nylon M3, cut-out in the plate above it |
-| Bracket **H9 (13.0, 12.0)**, new on 5.3 | leg on the east face, foot **east**, x 8.7–15.8, y 8–16; nylon M3 with a head of 5.6 mm at most, C29 begins at x 16.1 |
+| Plate | x 6.7–8.7, y −69.2 to 18.5, 5 to 95 mm above the main board |
+| Bracket H4 (5.84, −40.13) | L 25 × 25 × 3, leg on the east face, foot west under the plate, x 3.1–11.7, y −43.1 to −37.6 (5.5 mm wide): the PFC board begins at y −37 |
+| Bracket **H9 (13.0, 12.0)**, new on 5.3 | same profile, leg on the east face, foot **east**, x 8.7–15.6, y 8–16 |
+| Fixing of both feet | M3 thread in the foot, **nylon standoff with stud from below**, 1 mm insulating spacer under the foot. No screw head on top: at H4 no screwdriver passes the plate, at H9 the head would touch the leg. No cut-out in the plate |
 | H7 (3.37, 14.48) | **stays empty**: a screw head would stand 1.2 mm in the PFC board. If the chassis has a standoff there, remove it |
 | Order of assembly | screw the PFC board to the plate first, then lower both: the PEEK screws are hard to reach behind CM4 and C117 |
 | Height | up to 45 mm above the main board (bulk capacitors 45 mm) |
@@ -251,7 +255,7 @@ which had two errors: the inductor terminals were mirrored, and some 60 small pa
   `place_check.py`). Height: measured die height on a soldered board plus the compressed pad, about 1.0 mm; order shims to match. Without them two M3 screws put some
   35–60 N on each die (estimate of the third review). **EPC allows 50 PSI, 0.9 N on this die** (How2AppNote012, which also uses spacers). So the pad must be soft: it has to
   reach its final thickness (0.25 mm at most) at less than 50 PSI, for example a 0.5 mm soft pad compressed to 0.20–0.25 mm, similar to that note.
-- *Proposed:* the bars are screwed to the plate from the fin side with two countersunk M2.5 screws each and thermal grease; the two PEEK M3 screws through the board go into
+- The bars are screwed to the plate from the east side with two countersunk **M2** screws each (M2.5 leaves too little wall in a 3 mm bar) and thermal grease; the two PEEK M3 screws through the board go into
   press-in nuts in the plate between the bars, tightened to 0.1 Nm.
 - Side A: FETs, two of the three capacitors of each position, the six fast drivers, slow-leg FETs, current sensor, op amps and
   comparators. Side B: the third capacitors, the five UCC33420, UCC21520, sensing resistors, inductor and connector.

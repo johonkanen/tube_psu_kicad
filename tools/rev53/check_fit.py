@@ -2,6 +2,7 @@
 """Does the PFC board fit on the main board: heights, neighbours, bare copper across the gap, plate and brackets (python3 + shapely).
 
 Main-board coordinates x, y (mm) and z above it. The PFC board stands at x 1.1 (side B, west) ... 2.7 (side A), y = -37 + u, z = v."""
+import ast
 import json
 import os
 import subprocess
@@ -18,9 +19,13 @@ WEST, EAST = 1.1, 2.7                                        # faces of the PFC 
 HIGH = {"DC+", "AC1", "AC2"}
 AIR = 1.5                                                    # bare copper of the PFC board to high voltage of the main board and back; the main board itself keeps 1.2
 # cooling plate and its L brackets (plan section 5); legs on the east face, H4: foot west under the plate, H9: foot east
-PLATE = (6.7, -69.2, 8.7, 18.5)
-FOOT = {"H4": (3.1, -43.1, 8.7, -37.6), "H9": (8.7, 8.0, 15.8, 16.0)}
-SCREW = 5.6 / 2
+sys.path.insert(0, os.path.join(ROOT, "tools", "pfc"))
+sys.dont_write_bytecode = True
+import plate  # noqa: E402
+
+PLATE = (plate.X0, plate.Y0, plate.X1, plate.Y1)
+FOOT = plate.FOOT                                            # nylon stud from below, no head on top
+SCREW, STUD = 5.6 / 2, 1.5
 
 
 def dump(path):
@@ -56,7 +61,7 @@ def dump(path):
 
 if "--dump" in sys.argv:
     dump(sys.argv[-1])                                       # in KiCad's Python, which has no shapely
-from shapely.geometry import Polygon, box  # noqa: E402
+from shapely.geometry import Point, Polygon, box  # noqa: E402
 from shapely.ops import unary_union  # noqa: E402
 
 kipy = os.path.join(ROOT, "tools", "p2k", "bin", "kipy")
@@ -117,7 +122,7 @@ parts = [(r, f["box"]) for r, f in pfc["fps"].items() if f["bottom"] and z_of(f[
 top = {r: f for r, f in main["fps"].items() if not f["bottom"] and not r.startswith(("H4", "H7", "H9"))}
 for h, foot in FOOT.items():
     x, y = main["fps"][h]["x"], main["fps"][h]["y"]
-    f, s = box(*foot), Polygon([(x + dx, y + dy) for dx, dy in ((-SCREW, 0), (0, -SCREW), (SCREW, 0), (0, SCREW))]).buffer(0).centroid.buffer(SCREW)
+    f, s = box(*foot), Point(x, y).buffer(STUD)
     lowpart = box(WEST, -37, EAST, 13)                                          # under the tab there is room (z 10.4)
     d = {"PFC board": min(f.distance(lowpart), s.distance(lowpart))}
     for r, q in parts:
@@ -127,7 +132,7 @@ for h, foot in FOOT.items():
         d[r] = min(f.distance(box(*q["box"])), s.distance(box(*q["box"])))
     k = sorted(d, key=d.get)[:3]
     print(f"bracket at {h}: " + ", ".join(f"{r} {d[r]:.2f} mm" for r in k))
-    if not f.buffer(.01).contains(s) and h == "H9" or d[k[0]] < .05:                 # courtyards: 0.25 mm more to the bodies
+    if not f.buffer(-.8).contains(s) or d[k[0]] < .05:                 # courtyards: 0.25 mm more to the bodies
         bad.append(f"bracket at {h}: {k[0]} {d[k[0]]:.2f} mm")
 s7 = main["fps"]["H7"]
 print(f"H7: a 5.6 mm screw head would stand {SCREW - ((s7['x'] - EAST) ** 2 + (s7['y'] - 13) ** 2) ** .5:.2f} mm in the PFC board: leave the hole empty")
@@ -135,5 +140,17 @@ on = [r for r, f in top.items() if box(*PLATE).intersects(box(*f["box"]))]
 print("parts in the strip of the plate:", ", ".join(on) or "none")
 if set(on) - {"C73", "Q7", "Q19"}:                                              # Q7, Q19 are screwed to it; C73: courtyard 0.13 mm in, body 0.9 mm away
     bad.append(f"plate stands on {on}")
+# holes of the plate drawing against the two boards
+src = ast.parse(open(os.path.join(ROOT, "tools", "pfc", "place_check.py")).read())     # needs KiCad's Python, so only its constants
+val = {n.targets[0].id: ast.literal_eval(n.value) for n in src.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") in ("BARS", "BAR_U", "STOPS_U")}
+pad = lambda b, r, n: [sum(q[i] for q in p["ring"]) / len(p["ring"]) for p in b["pads"] if (p["ref"], p["num"]) == (r, n) for i in (0, 1)]  # noqa: E731
+want = [(f"{r} pin 2", y, pad(main, r, "2")[1]) for r, y in plate.FET.items()]
+want += [(f"stud {h} {'xy'[i]}", plate.STUD[h][i], main["fps"][h]["xy"[i]]) for h in FOOT for i in (0, 1)]
+want += [(f"PEEK screw {r} {n}", a, b) for r, y in zip(("H1", "H2"), plate.PEEK_Y) for n, a, b in (("y", y, pfc["fps"][r]["x"] - 137), ("z", plate.PEEK_Z, z_of(pfc["fps"][r]["y"])))]
+want += [(f"bar z {k}", z + s, v) for k, (z, q) in enumerate(zip(plate.BAR_Z, sorted(val["BARS"]))) for s, v in zip((-1.5, 1.5), q)]
+want += [("bar y", y, u - 37) for y, u in zip(plate.BAR_Y, val["BAR_U"])] + [("hard stop y", y, u - 37) for a, b in zip(plate.STOP_Y, val["STOPS_U"]) for y, u in zip(a, b)]
+wrong = [f"plate drawing: {n} {a:.2f}, board {b:.2f}" for n, a, b in want if abs(a - b) > .011]
+print(f"plate drawing against the boards: {len(want) - len(wrong)} of {len(want)} positions agree")
+bad += wrong
 print("\n".join(bad) if bad else "fit checks passed")
 sys.exit(bool(bad))
