@@ -15,7 +15,7 @@ Copies from before the fixes: `build/pfc/kicad_pfc_before_fixes`, `build/pfc/too
 **Third review, only of the changed areas (Opus, 2026-12-28, `build/pfc_review2/REPORT.md`): no blocker. Its fixes are in:**
 1. No logic track over, under or within 0.3 mm of high voltage on the next layer (0.1 mm of insulation). Before: PFC_GATE_EN and 15 V at DC+ copper, DRV_DIS at two joints of the
    measuring chains. KiCad's DRC does not look between layers, so `tools/pfc/layers.py` checks it in every build, and the router keeps the distance.
-2. Hard stops on the bars and 4.0 mm from board to plate (section 5). **C117 on the main board has to move.**
+2. Hard stops on the bars and 4.0 mm from board to plate (section 5). C117 on the main board had to move: done in 5.3 (section 12).
 3. The 85 °C capacitors are now X7R / X7S (125 °C); only C19 at the connector is X6S (105 °C).
 4. Firmware: active balancing pauses below 1.2 A (sections 8 and 9).
 5. Junction temperatures corrected for the covered part of the plate (section 5).
@@ -150,7 +150,7 @@ table written from this plan and the data sheets, runs ERC and recalculates the 
 | VCF1 / VCF2 | 2 op-amp difference amplifiers, **50 kHz**, 3.3 V supply, rail-to-rail (TLV9062) | **6.72 mV/V both** (495 V range): 3 × 330k and 6.65k, 0.1 %, 120 pF C0G across both 6.65k (200 kHz), then 1k / 3.3 nF (48 kHz) to the ADC. See section 9 |
 | Cell overvoltage | 3 comparators at 165 V: VCF2, VCF1 − VCF2, DC+ − VCF1, **200 kHz pole, ≤ 0.5 µs to gates off** | small capacitors charge quickly, so the comparators need their own faster path: op amps with about 200 kHz, then 50 kHz filters only towards the ADC. The third needs a DC+ divider with the same scale and filter on this board |
 | Protection | overcurrent, flying-capacitor overvoltage and supply faults combined into PFC_OK | PFC_OK low also blocks the drivers on the plug-in board itself, without the FPGA |
-| Fuse | mains fuse on the main board | 5.2 has none |
+| Fuse | external slow-blow mains fuse, as on 5.1 and 5.2 | the board itself has none |
 
 **Why this inductor.** The switch node puts steps of about 133 V across it.
 - The usual moulded metal-powder parts are not made for that: Coilcraft states 60 V for the XAL1510, Vishay 100 V for the
@@ -304,23 +304,23 @@ the ball-like names in `kicad_next/J2_PINOUT.md` are the 5.1 PDF names, not Ti60
 
 | J2 | Card J1 | Ball / bank | New net | Dir. (FPGA) | Function | Board part |
 |---|---|---|---|---|---|---|
-| 29 | 30 | A13 / TR | PFC_PWM1H | out | Q1H, outer cell | 4.7k to GND |
+| 27 | 28 | B12 / TR | PFC_PWM1H | out | Q1H, outer cell | 4.7k to GND |
 | 30 | 29 | C12 / TR | PFC_PWM1L | out | Q1L | 4.7k to GND |
-| 31 | 32 | A14 / TR | PFC_PWM2H | out | Q2H, middle cell | 4.7k to GND |
-| 32 | 31 | D12 / TR | PFC_PWM2L | out | Q2L | 4.7k to GND |
-| 27 | 28 | B12 / TR | PFC_PWM3H | out | Q3H, inner cell | 4.7k to GND |
+| 32 | 31 | D12 / TR | PFC_PWM2H | out | Q2H, middle cell | 4.7k to GND |
+| 29 | 30 | A13 / TR | PFC_PWM2L | out | Q2L | 4.7k to GND |
+| 31 | 32 | A14 / TR | PFC_PWM3H | out | Q3H, inner cell | 4.7k to GND |
 | 34 | 33 | B14 / TR | PFC_PWM3L | out | Q3L | 4.7k to GND |
-| 19 | 20 | B10 / translator | PFC_LF_H (was PFC_PWM1) | out | slow leg, high side | R71 10k, kept |
+| 22 | 21 | A11 / translator | PFC_LF_H | out | slow leg, high side | R71 10k, kept |
 | 33 | 34 | B11 / translator | PFC_LF_L (was PFC_PWM2) | out | slow leg, low side | R69 10k, kept |
-| 22 | 21 | A11 / translator | PFC_GATE_EN (was EPWM1A) | out | enables all 8 drivers | 10k to GND |
-| 20 | 19 | B3 / TL | PFC_OK | **in** | high = no fault and board present | 4.7k to GND |
-| 21, 23, 25, 28 | 22, 24, 26, 27 | A3, A4, C5, C4 / TL | – | – | **4 spare** | – |
+| 19 | 20 | B10 / translator | PFC_GATE_EN (was PFC_PWM1) | out | enables all 8 drivers | 10k to GND |
+| 23 | 24 | A4 / TL | PFC_OK | **in** | high = no fault and board present | R164 4.7k to GND |
+| 20, 21, 25, 28 | 19, 22, 26, 27 | B3, A3, C5, C4 / TL | – | – | **4 spare** | – |
 
 | J2 | Card ADC | New net | Was | Scale |
 |---|---|---|---|---|
-| 42 | ADA4 | PFC_IL_MEAS | PFC_I1_MEAS | 66 mV/A, zero at 1.65 V |
-| 44 | ADA3 | PFC_VCF1_MEAS | PFC_I2_MEAS | 6.72 mV/V, zero at GND, 50 kHz |
-| 40 | ADA5 | PFC_VCF2_MEAS | GND | 6.72 mV/V, zero at GND, 50 kHz |
+| 40 | ADA5 | PFC_IL_MEAS | GND | 66 mV/A, zero at 1.65 V |
+| 42 | ADA4 | PFC_VCF1_MEAS | PFC_I1_MEAS | 6.72 mV/V, zero at GND, 50 kHz |
+| 44 | ADA3 | PFC_VCF2_MEAS | PFC_I2_MEAS | 6.72 mV/V, zero at GND, 50 kHz |
 | 47, 41 | ADB1, ADB4 | VAC_MEAS, DC_LINK_MEAS | unchanged | unchanged |
 | 37, 39, 46, 48, 50 | ADB6, ADB5, ADA2, ADA1, ADA0 | GND | unchanged | **5 spare** |
 
@@ -335,8 +335,11 @@ Why this way:
   are taken at the same time. ADC A also serves DHB_I. At 1.5 µs per sample (NEXT_REVISION 4c) a 2 µs period has
   room for only one, so at 500 kHz the current is sampled every second period (250 kHz) and DHB_I and VCF1 / VCF2 use the
   other slots. VCF1 and VCF2 need one sample each per 32 µs (62.5 kS/s together), a quarter of those slots.
-- The card needs no hardware change, but J1-19 changes from output to input in the FPGA project. **The new
+- The card needs no hardware change, but J1-24 changes from output to input in the FPGA project. **The new
   image must never run on a 5.2 board, nor the 5.2 image on the new one.**
+
+**Pins reordered 2026-12-28** when the main board was routed: the order at J2 now follows the order at the plug-in connector, which takes 15 vias instead of 60.
+Swapped only inside equal groups: the six PWMs in bank TR, LF_H and GATE_EN behind translators, PFC_OK in bank TL, the three measurements on ADC A.
 
 ## 7. Plug-in connector (chosen 2026-12-27)
 
@@ -345,13 +348,14 @@ Right-angle headers on side B of the plug-in board, pointing down into sockets o
 | Group | Plug-in board | Main board | Rating | JLC stock 2026-12-27 |
 |---|---|---|---|---|
 | Power, one pair **per net**: AC2, DC+, GND, AC1 | 4 × PZ254R-11-02P-A40, 1×2, 2.54 mm (C42419921) | 4 × HC-PM254-5.0H-1x2PZ-02A, 5.0 mm high (C42163120) | 2 × 3 A per net, against 2.6 A rms | 8,048 / 14,509 |
-| Signals, 24 pins | X1321WR-2x12J-C40D18, 1.27 mm (C2881832) | X1321FVS-2x12-C43D48, SMD, 4.3 mm high (C2881860); similar: PM127-2-12-S-4.3 (C3975138) | 1 A per pin | 733 / 881 (1,670) |
+| Signals, 24 pins | X1321WR-2x12J-C40D18, 1.27 mm (C2881832) | X1321FV-2x12-C43D24, **THT**, 4.3 mm high (C2881755) | 1 A per pin | 733 / 51 (2026-12-28) |
 
 - **Order along the edge** (u in mm): AC2 2.7, DC+ 10.95, GND 19.2, signals 30.5, AC1 42.95. The power nets are 4.0 mm apart from
   pad to pad, AC1 and the signals 2.9 mm. Between the signals and GND 1 mm is enough.
 - **Pin rows of J5:** odd numbers are in the row next to the plastic, as on the XKB drawing (KiCad's own footprint has the rows the other
   way round), pin 1 at the GND end. Number the main-board socket from this, not from a library default.
 - The 2.54 mm connectors are rated 250 V between neighbouring pins. That does not matter here: both pins of a pair are the same net.
+- **Signal socket THT instead of SMD** (2026-12-28): it holds the upright board better, is the same series as J2 and lets lines pass between its pins. The SMD one (C2881860, 881 pieces) needs another footprint.
 - **Heights:** the plastic of each header rests on its own socket, so the holes are 9.1 mm (power) and 6.5 / 7.8 mm (signals)
   above the main board. Check with real parts before ordering boards. The common headers with 6 mm pins are too long for the 5 mm sockets.
 - 2×2 power headers were tried and dropped: their second row lands under the low-side drivers.
@@ -498,10 +502,10 @@ Limits: ideal switching (no ringing), a bus loop and mains filter of my own choi
 | 3 | Fix the parts: DC-bias curve, sensor, consigned parts, finned plate; inductor, connector and placement trial **done** (sections 5 and 7) | BOM with stock dates |
 | 4 | Plug-in schematic (**V1 draft 2026-12-27**, ERC clean); footprints, placement and **all routing done 2026-12-27**, two reviews and their fixes 2026-12-28; fab files and 3D models open | ERC / DRC clean, loop review against EPC91107P |
 | 5 | Prototype alone from an isolated DC supply: 60 V, then 400 V; then low-voltage AC | waveforms and temperatures match section 3 at 300 kHz / 33 µH, then at 500 kHz / 22 µH |
-| 6 | Main-board revision: remove the old PFC, add connector and fuse, J2 changes | sheets 04, 05, 09, 10 updated |
+| 6 | Main-board revision: remove the old PFC, add sockets, J2 changes (**schematic and board drawn 2026-12-28**, `kicad_5_3/`, section 12) | `tools/rev53/check.sh` passes; order only after step 5 |
 | 7 | Full power on mains through an isolation transformer; conducted EMI | 540 W at 207–253 V |
 
-The plug-in board is built and tested (step 5) before the main board is changed.
+The plug-in board is built and tested (step 5) before the main board is ordered.
 
 ## 11. Decisions
 
@@ -511,3 +515,28 @@ Decided by the owner on 2026-12-27: 4 levels, 500 kHz sizing, **540 W without ex
 Open:
 1. Is 70 °C still the right ambient? Estimated junction without a fan at 300 kHz: 118–120 °C at 350 W continuous, 123 °C in a short 540 W peak (limit 150 °C).
 2. Coilcraft's answer on the operating voltage of the AGP2923.
+
+## 12. Main board 5.3 (`kicad_5_3/`, started 2026-12-28)
+
+Made from the 5.2 files by script; `kicad_next/` and `tools/next/` are not touched. "5.3" is a working name.
+
+```
+python3 tools/rev53/gen_schematic.py     # 5.2 sheets, with 04, 05, 09 and 10 replaced by tools/rev53/sheets
+tools/rev53/build_board.sh               # board from the 5.2 board, about 1 minute
+tools/rev53/check.sh                     # all checks, about 20 s
+```
+
+| | |
+|---|---|
+| Out | 35 parts: L1 L2 Q5 Q6 SICD1 SICD2 R93 R21, both gate drivers with their parts, both shunt amplifiers |
+| In | J11 AC2, J12 DC+, J13 GND, J14 AC1, J15 signals, R164 (4.7k at PFC_OK) |
+| Sockets | x −0.15 (power), x 0.035 / −1.235 (J15 odd / even); y = −37 + u. J15 has the pin numbers of the PFC board, mirrored against the socket drawing |
+| Moved | C117 4.6 mm west; C64 and DB1 to the old L2 area; C66 under the PFC inductor (17 mm free); R47, R50, R69, R71, C79 |
+| Names | **AC1 and AC2 have changed places** against 5.2 (same copper): the PFC board wants AC2 north and AC1 south. VAC_MEAS is now positive while AC1, the line of the inductor, is positive |
+| Signals | PWMs and enables in one lane on In2 between GND and 3.3 V, IL / VCF1 / VCF2 5 mm south of them, straight to the ADC pins |
+| GND | planes In1 and In4 now reach under J15; J13 on both outer layers. No DC+ on inner layers |
+
+Checked in simulation: **C64 and C66 (47 nF from the mains lines to GND) can stay.** At 50 W and 350 W nothing changes between 1 nF and 94 nF, as long as the slow leg switches softly at the zero crossing (section 8).
+
+**Open – accuracy of VAC_MEAS.** With the totem pole both mains lines rise to 400 V above GND in one half cycle. The 1 % resistors of the divider (R47 R48 R79 R50 R51 R52 1M, R49 R80 12k) turn this into an
+error of typically 4 V, at worst 16 V, that changes with the half cycle; the slow leg stays off within ±17 V of zero. With 0.1 % resistors it is a tenth of that. 1M 0.1 % 0805: RT0805BRD071ML (C706228).
