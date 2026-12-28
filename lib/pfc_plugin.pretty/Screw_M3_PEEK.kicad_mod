@@ -1,0 +1,13 @@
+(footprint "Screw_M3_PEEK"
+	(version 20260206)
+	(generator "pfc_gen_footprints")
+	(layer "F.Cu")
+	(descr "Hole for an M3 cheese-head screw made of PEEK, head 5.5 mm; copper may lie under the head, not under a metal screw")
+	(attr board_only exclude_from_pos_files exclude_from_bom)
+	(pad "" np_thru_hole circle (at 0 0) (size 3.2 3.2) (drill 3.2) (layers "*.Cu" "*.Mask") (uuid "3c2f63f3-8ca4-58ed-be88-7076923d0b1d"))
+	(fp_rect (start -1.6 -1.6) (end 1.6 1.6) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "8222c683-ecb0-50c8-bbc9-d1923b5ddb08"))
+	(fp_circle (center 0 0) (end 2.75 0) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "d32f1f68-a5dd-5d46-a85b-4885ec48ff35"))
+	(property "Reference" "REF**" (at 0 -3.55 0) (layer "F.SilkS") (uuid "3f2f90f9-e168-536a-8f89-44c5ab7c902f") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(property "Value" "Screw_M3_PEEK" (at 0 3.55 0) (layer "F.Fab") (uuid "f5acc6a0-200c-58b4-8d80-639944296a4c") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(fp_text user "${REFERENCE}" (at 0 0 0) (layer "F.Fab") (uuid "461b3588-7ca5-501f-8189-38085cdfe0df") (effects (font (size 0.64 0.64) (thickness 0.096))))
+)

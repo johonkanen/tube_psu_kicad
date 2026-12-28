@@ -1,0 +1,927 @@
+{
+  "meta": {
+    "filename": "pfc_plugin.kicad_pro",
+    "version": 3
+  },
+  "sheets": [
+    [
+      "a553dbfe-81c6-5ec3-9345-f1745b1a7ec2",
+      "Root"
+    ]
+  ],
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.1,
+        "min_copper_edge_clearance": 0.25,
+        "min_via_diameter": 0.4,
+        "min_through_hole_diameter": 0.2,
+        "min_via_annular_width": 0.1,
+        "min_hole_to_hole": 0.2,
+        "min_hole_clearance": 0.2,
+        "min_track_width": 0.1
+      }
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "priority": 2147483647,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.13
+      },
+      {
+        "name": "AC1",
+        "priority": 0,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.13
+      },
+      {
+        "name": "AC2",
+        "priority": 1,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.13
+      },
+      {
+        "name": "C1N",
+        "priority": 2,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.13
+      },
+      {
+        "name": "C1N_1of3",
+        "priority": 3,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.13
+      },
+      {
+        "name": "C1N_2of3",
+        "priority": 4,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.13
+      },
+      {
+        "name": "C1P",
+        "priority": 5,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.13
+      },
+      {
+        "name": "C1P_1of3",
+        "priority": 6,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.13
+      },
+      {
+        "name": "C1P_2of3",
+        "priority": 7,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.13
+      },
+      {
+        "name": "C2N",
+        "priority": 8,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.13
+      },
+      {
+        "name": "C2N_1of3",
+        "priority": 9,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.13
+      },
+      {
+        "name": "C2N_2of3",
+        "priority": 10,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.13
+      },
+      {
+        "name": "C2P",
+        "priority": 11,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.13
+      },
+      {
+        "name": "C2P_1of3",
+        "priority": 12,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.13
+      },
+      {
+        "name": "C2P_2of3",
+        "priority": 13,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.13
+      },
+      {
+        "name": "DCP",
+        "priority": 14,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.13
+      },
+      {
+        "name": "DCP_1of3",
+        "priority": 15,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.13
+      },
+      {
+        "name": "DCP_2of3",
+        "priority": 16,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.13
+      },
+      {
+        "name": "GND",
+        "priority": 17,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.13
+      },
+      {
+        "name": "SNUB_C1N",
+        "priority": 18,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.13
+      },
+      {
+        "name": "SNUB_C2N",
+        "priority": 19,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.13
+      },
+      {
+        "name": "SNUB_SW",
+        "priority": 20,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.13
+      },
+      {
+        "name": "SW",
+        "priority": 21,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.13
+      },
+      {
+        "name": "sig",
+        "priority": 22,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.13
+      }
+    ],
+    "meta": {
+      "version": 5
+    },
+    "netclass_patterns": [
+      {
+        "netclass": "sig",
+        "pattern": "+3V3"
+      },
+      {
+        "netclass": "AC1",
+        "pattern": "/02 Power stage/L_IN"
+      },
+      {
+        "netclass": "C1P",
+        "pattern": "/03 Gate drive high side/VDD11"
+      },
+      {
+        "netclass": "C2P",
+        "pattern": "/03 Gate drive high side/VDD21"
+      },
+      {
+        "netclass": "SW",
+        "pattern": "/03 Gate drive high side/VDD31"
+      },
+      {
+        "netclass": "C1N",
+        "pattern": "/04 Gate drive low side/VDD22"
+      },
+      {
+        "netclass": "C2N",
+        "pattern": "/04 Gate drive low side/VDD32"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "/07 Protection and 3.3 V/HOLD_N"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "/07 Protection and 3.3 V/OK_INT"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "/07 Protection and 3.3 V/TRIP"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "15V"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "5V"
+      },
+      {
+        "netclass": "AC1",
+        "pattern": "AC1"
+      },
+      {
+        "netclass": "AC2",
+        "pattern": "AC2"
+      },
+      {
+        "netclass": "C1N",
+        "pattern": "C1N"
+      },
+      {
+        "netclass": "C1P",
+        "pattern": "C1P"
+      },
+      {
+        "netclass": "C2N",
+        "pattern": "C2N"
+      },
+      {
+        "netclass": "C2P",
+        "pattern": "C2P"
+      },
+      {
+        "netclass": "DCP",
+        "pattern": "DC+"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "DRV_DIS"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "DRV_EN"
+      },
+      {
+        "netclass": "C1P",
+        "pattern": "G11"
+      },
+      {
+        "netclass": "GND",
+        "pattern": "G12"
+      },
+      {
+        "netclass": "C2P",
+        "pattern": "G21"
+      },
+      {
+        "netclass": "C1N",
+        "pattern": "G22"
+      },
+      {
+        "netclass": "SW",
+        "pattern": "G31"
+      },
+      {
+        "netclass": "C2N",
+        "pattern": "G32"
+      },
+      {
+        "netclass": "AC2",
+        "pattern": "G41"
+      },
+      {
+        "netclass": "GND",
+        "pattern": "G42"
+      },
+      {
+        "netclass": "GND",
+        "pattern": "GND"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "IL_S"
+      },
+      {
+        "netclass": "AC2",
+        "pattern": "LFH_DRV"
+      },
+      {
+        "netclass": "GND",
+        "pattern": "LFL_DRV"
+      },
+      {
+        "netclass": "SNUB_C1N",
+        "pattern": "Net-(C11-Pad1)"
+      },
+      {
+        "netclass": "SNUB_C2N",
+        "pattern": "Net-(C12-Pad1)"
+      },
+      {
+        "netclass": "SNUB_SW",
+        "pattern": "Net-(C13-Pad1)"
+      },
+      {
+        "netclass": "AC2",
+        "pattern": "Net-(D41-K)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(D61-Pad1)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(D61-Pad2)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(D62-Pad1)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(D62-Pad2)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(D63-Pad1)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(D63-Pad2)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(DRV11-VI)"
+      },
+      {
+        "netclass": "C1P",
+        "pattern": "Net-(DRV11-VO+)"
+      },
+      {
+        "netclass": "C1P",
+        "pattern": "Net-(DRV11-VO-)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(DRV12-VI)"
+      },
+      {
+        "netclass": "GND",
+        "pattern": "Net-(DRV12-VO+)"
+      },
+      {
+        "netclass": "GND",
+        "pattern": "Net-(DRV12-VO-)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(DRV21-VI)"
+      },
+      {
+        "netclass": "C2P",
+        "pattern": "Net-(DRV21-VO+)"
+      },
+      {
+        "netclass": "C2P",
+        "pattern": "Net-(DRV21-VO-)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(DRV22-VI)"
+      },
+      {
+        "netclass": "C1N",
+        "pattern": "Net-(DRV22-VO+)"
+      },
+      {
+        "netclass": "C1N",
+        "pattern": "Net-(DRV22-VO-)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(DRV31-VI)"
+      },
+      {
+        "netclass": "SW",
+        "pattern": "Net-(DRV31-VO+)"
+      },
+      {
+        "netclass": "SW",
+        "pattern": "Net-(DRV31-VO-)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(DRV32-VI)"
+      },
+      {
+        "netclass": "C2N",
+        "pattern": "Net-(DRV32-VO+)"
+      },
+      {
+        "netclass": "C2N",
+        "pattern": "Net-(DRV32-VO-)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(DRV41-DT)"
+      },
+      {
+        "netclass": "AC2",
+        "pattern": "Net-(DRV41-VDDA)"
+      },
+      {
+        "netclass": "C1P_2of3",
+        "pattern": "Net-(R501-Pad2)"
+      },
+      {
+        "netclass": "C1P_1of3",
+        "pattern": "Net-(R502-Pad2)"
+      },
+      {
+        "netclass": "C1N_2of3",
+        "pattern": "Net-(R504-Pad2)"
+      },
+      {
+        "netclass": "C1N_1of3",
+        "pattern": "Net-(R505-Pad2)"
+      },
+      {
+        "netclass": "C2P_2of3",
+        "pattern": "Net-(R511-Pad2)"
+      },
+      {
+        "netclass": "C2P_1of3",
+        "pattern": "Net-(R512-Pad2)"
+      },
+      {
+        "netclass": "C2N_2of3",
+        "pattern": "Net-(R514-Pad2)"
+      },
+      {
+        "netclass": "C2N_1of3",
+        "pattern": "Net-(R515-Pad2)"
+      },
+      {
+        "netclass": "DCP_2of3",
+        "pattern": "Net-(R521-Pad2)"
+      },
+      {
+        "netclass": "DCP_1of3",
+        "pattern": "Net-(R522-Pad2)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(R524-Pad2)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(U1-VOC)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(U51A-+)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(U51A--)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(U51B-+)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(U51B--)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(U52A-+)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(U52B-+)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(U61A-+)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(U61B--)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(U62A-+)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(U62A--)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(U62B-+)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(U62B--)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(U63B-+)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "Net-(U67-NR)"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "PFC_GATE_EN"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "PFC_IL_MEAS"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "PFC_LF_H"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "PFC_LF_L"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "PFC_OK"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "PFC_PWM1H"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "PFC_PWM1L"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "PFC_PWM2H"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "PFC_PWM2L"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "PFC_PWM3H"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "PFC_PWM3L"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "PFC_VCF1_MEAS"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "PFC_VCF2_MEAS"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "SUP_EN"
+      },
+      {
+        "netclass": "SW",
+        "pattern": "SW"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "VBUS_S"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "VCF1_S"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "VCF2_S"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "VTH"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "nFAULT"
+      }
+    ]
+  }
+}

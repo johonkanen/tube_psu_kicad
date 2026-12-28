@@ -1,0 +1,13 @@
+(footprint "TestPad_D0.8"
+	(version 20260206)
+	(generator "pfc_gen_footprints")
+	(layer "F.Cu")
+	(descr "Bare test pad, 0.8 mm")
+	(attr smd)
+	(pad "1" smd circle (at 0 0) (size 0.8 0.8) (layers "F.Cu" "F.Mask") (uuid "8b55df1f-318a-5fec-a28c-8002c0d42236"))
+	(fp_rect (start -0.4 -0.4) (end 0.4 0.4) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid "bc9106c9-77c2-5f58-9766-1a37dbbaf845"))
+	(fp_rect (start -0.62 -0.62) (end 0.62 0.62) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "0129834e-6e69-5a9c-b34c-7609e41aecdb"))
+	(property "Reference" "REF**" (at 0 -1.42 0) (layer "F.SilkS") (uuid "5695cc03-3419-599c-815b-63df4ed9178b") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(property "Value" "TestPad_D0.8" (at 0 1.42 0) (layer "F.Fab") (uuid "d131aac1-2c44-5aa6-a2d3-8ecd4d2855f7") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(fp_text user "${REFERENCE}" (at 0 0 0) (layer "F.Fab") (uuid "d3163833-2b03-5fcf-8901-c1f0e19b5bd7") (effects (font (size 0.16 0.16) (thickness 0.024))))
+)

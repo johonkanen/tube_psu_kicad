@@ -1,0 +1,318 @@
+(kicad_sch
+	(version 20260101)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "a553dbfe-81c6-5ec3-9345-f1745b1a7ec2")
+	(paper "A3")
+	(title_block
+		(title "PFC plug-in board")
+		(company "Tube power supply")
+		(rev "V1 draft")
+		(comment 1 "4-level PFC plug-in board, PFC_FC_PLAN.md (tools/pfc)")
+	)
+	(lib_symbols)
+	(text "PFC plug-in board: 4-level flying-capacitor totem pole, 540 W, 207-253 V, 400 V bus, 300 kHz with 33 uH. Design: PFC_FC_PLAN.md."
+		(exclude_from_sim no)
+		(at 25.4 22.86 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "5c59afc3-a575-5913-b8ae-c114b1a5f15e")
+	)
+	(sheet
+		(at 25.4 38.1)
+		(size 76.2 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "df562aaf-5f62-5b2d-8793-6b186f0ee2f5")
+		(property "Sheetname" "01 Connector"
+			(at 25.4 37.4 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "01_connector.kicad_sch"
+			(at 25.4 59.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pfc_plugin"
+				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 152.4 38.1)
+		(size 76.2 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "ea21fa3f-4daf-531c-bb82-66665d9a9d5b")
+		(property "Sheetname" "02 Power stage"
+			(at 152.4 37.4 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "02_power_stage.kicad_sch"
+			(at 152.4 59.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pfc_plugin"
+				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 279.4 38.1)
+		(size 76.2 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "0ad2eb1b-c322-5ca6-8780-b867750ef95e")
+		(property "Sheetname" "03 Gate drive high side"
+			(at 279.4 37.4 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "03_gate_drive_high.kicad_sch"
+			(at 279.4 59.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pfc_plugin"
+				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 88.9)
+		(size 76.2 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "1ce3bfc8-1dfc-5b14-b28e-a056fe73a36f")
+		(property "Sheetname" "04 Gate drive low side"
+			(at 25.4 88.2 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "04_gate_drive_low.kicad_sch"
+			(at 25.4 109.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pfc_plugin"
+				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 152.4 88.9)
+		(size 76.2 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "a107126c-8145-5895-b0da-84ec9d3f71f0")
+		(property "Sheetname" "05 Slow-leg drive"
+			(at 152.4 88.2 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "05_slow_leg_drive.kicad_sch"
+			(at 152.4 109.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pfc_plugin"
+				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 279.4 88.9)
+		(size 76.2 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "9e58da48-643a-5e5e-bc54-6bf123c90787")
+		(property "Sheetname" "06 Measurement"
+			(at 279.4 88.2 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "06_measurement.kicad_sch"
+			(at 279.4 109.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pfc_plugin"
+				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 139.7)
+		(size 76.2 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "3798be50-fb41-513b-ba0f-16b0f5dd5938")
+		(property "Sheetname" "07 Protection and 3.3 V"
+			(at 25.4 139 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "07_protection.kicad_sch"
+			(at 25.4 160.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pfc_plugin"
+				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
