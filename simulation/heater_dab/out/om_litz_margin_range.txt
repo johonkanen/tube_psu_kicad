@@ -1,0 +1,8 @@
+margin tape, plain ratio, 380 V, 5 A: 172 kHz
+margin tape, plain ratio, 380 V, 15 A: 158 kHz
+margin tape, plain ratio, 420 V, 5 A: 217 kHz
+margin tape, plain ratio, 420 V, 15 A: 191 kHz
+margin tape, model ratio, 380 V, 5 A: 197 kHz
+margin tape, model ratio, 380 V, 15 A: 178 kHz
+margin tape, model ratio, 420 V, 5 A: 280 kHz
+margin tape, model ratio, 420 V, 15 A: 226 kHz

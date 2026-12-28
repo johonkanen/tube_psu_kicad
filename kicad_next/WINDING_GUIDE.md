@@ -293,7 +293,9 @@ At 400 V the 6.3 V output needs about 157–168 kHz (Lm 320 µH, 13.2 nF); the c
 - How the 42 µH was measured (one half or the whole secondary shorted).
 - **Isolation**: TR2 (existing part) bridges primary and the heater domain (reinforced, 410 Vrms, 8.2 mm creepage). The model's
   radial build (4.31 mm in a 4.2 mm window) leaves no room for reinforced insulation as wound – the 5.1 build is
-  accepted because the heater circuit is earthed (README "TR2 insulation"). For a rewind see 3.5, build B.
+  accepted because the heater circuit is earthed (README "TR2 insulation"). For a rewind see 3.5.
+- The owner reports 3 mm margin tape in the 5.1 part (2026-12-28). The recorded 8 strands of AWG30 do not fit the window
+  with margins, so the recorded strand count or wire must be wrong: check on the part.
 
 ### 3.5 Rewind with 0.1 mm litz (primary first, secondary on top)
 
@@ -305,34 +307,35 @@ sample wound yet.** The four 3.3 nF capacitors of the 5.2 board stay (13.2 nF).
 | Quantity | Target | How |
 |---|---|---|
 | **Leakage, one half shorted** | **60 µH, accepted 55–65 µH** | short WP4 → WP3 (or WP2 → WP1), other half open; repeat with the other half |
-| Lopen | ≈ 320 µH | secondary open; spacer ≈ 1.0 mm under all legs as a start |
+| Lopen | ≈ 320 µH | secondary open; spacer under all legs, start ≈ 1.0 mm (build A), ≈ 1.3 mm (build C) |
 | Resonance with 13.2 nF | 179 kHz at 60 µH (187 at 55, 172 at 65) | calculated |
-| Series resistance at 200 kHz | ≈ 1.3 Ω secondary open, ≈ 2.6 Ω one half shorted | model, 100 °C copper, build A; a cold part differs somewhat |
-| Primary DC resistance | ≈ 0.30 Ω at 20 °C (66 T, without leads) | 4-wire |
-| Turns ratio | 10 V on the primary: 0.30 V per half (66 T), 0.31 V (64 T) | 50–100 kHz sine, secondary open; reads a little lower because of the leakage |
+| Series resistance at 200 kHz | ≈ 1.3 Ω secondary open, ≈ 2.6 Ω one half shorted | model, 100 °C copper, build A; build C ≈ 1.2 / 3.8 Ω; a cold part differs somewhat |
+| Primary DC resistance | at 20 °C, without leads: ≈ 0.30 Ω (20 × 0.1), ≈ 0.59 Ω (10 × 0.1) | 4-wire |
+| Turns ratio | 10 V on the primary: 0.30 V per half (66 T) | 50–100 kHz sine, secondary open; reads a little lower because of the leakage |
 
-**Builds**
+**Builds.** C is the recommended one: enamelled litz, the full 8.2 mm creepage, and room left in the window.
 
-| | A: like 5.1, not reinforced | B: triple-insulated secondary |
-|---|---|---|
-| Primary | 66 T, 20 × 0.1 mm litz, 3 layers of 22 | 64 T, same litz, 3 layers (22 + 22 + 20) |
-| Secondary | 2 + 2 T, 140 × 0.1 mm litz | 2 + 2 T, 100 × 0.1 mm TIW litz, OD ≤ 1.7 mm |
-| Insulation between them | round litz (1.76 mm): **0.1–0.2 mm**; pressed flat to 1.25 mm: **≈ 0.6 mm** | 0.1–0.2 mm tape (mechanical; the jacket is the barrier) |
-| Stack (window 4.2 mm) | 4.0–4.1 mm round, 3.95 mm pressed | 3.9–4.0 mm |
-| Model leakage; expect ≈ 10 % more | 56–58 µH round, 55 µH pressed | 58–60 µH |
-| Loss at 400 V, 10 A / 15 A | ≈ 1.0 / 1.6 W (model, pressed litz) | not calculated |
+| | A: full width, **not reinforced** | B: triple-insulated secondary | **C: margin tape** |
+|---|---|---|---|
+| Margin tape at the primary | none | none | **3.3 mm on both sides** (9.2 mm winding width) |
+| Primary | 66 T, 20 × 0.1 mm litz, OD ≤ 0.70, 3 layers of 22 | as A | 66 T, **10 × 0.1 mm** litz, OD ≤ 0.50, 4 layers (18 + 18 + 18 + 12) |
+| Secondary | 2 + 2 T, 140 × 0.1 mm litz, OD 1.76 | 2 + 2 T, 100 × 0.1 mm TIW litz, OD ≤ 1.7 | 2 + 2 T, 100 × 0.1 mm litz, OD ≤ 1.5, **centred, ≤ 6.0 mm wide**, margin tape 4.9 mm on both sides |
+| Insulation between them | round litz: **0.2–0.3 mm**; pressed flat to 1.25 mm: ≈ 0.6 mm | 0.2–0.3 mm tape (the jacket is the barrier) | **0.3–0.4 mm tape**, never less than 3 layers |
+| Stack (window 4.2 mm) | 4.06–4.16 mm round, 3.95 mm pressed | 4.0–4.1 mm | 3.82–3.92 mm, + 0.17 mm outer wrap |
+| Model leakage; expect ≈ 10 % more | 53–56 µH round, 55 µH pressed | 54–56 µH | 55–58 µH |
+| Loss at 400 V, 10 A / 15 A (model) | ≈ 1.0 / 1.6 W (pressed litz) | not calculated | ≈ 1.2 / 2.0 W |
 
-The primary litz must be ≤ 0.70 mm over its serving, otherwise 22 turns do not fit one layer. 30 × 0.1 mm needs a
-fourth layer and does not fit.
+The diameters are over the serving. A thicker primary litz loses turns per layer and does not fit: 30 × 0.1 mm in A, or
+20 × 0.1 mm in C.
 
 **Winding**
 
-1. **Primary**: start (dot) on **pins 1 + 2**, three full layers, finish on **pins 4 + 5**. Tape between the layers is
-   optional and adds to the stack.
+1. **Primary**: build C: margin tape on both flanges first, built up with the layers. Start (dot) on **pins 1 + 2**,
+   layers as in the table, finish on **pins 4 + 5**. Tape between the layers is optional and adds to the stack.
 2. **Insulation**: full window width, thickness from the table.
 3. **Secondary**: one layer, both halves side by side (bifilar), centred, same direction as the primary.
    Half 1: start (dot) at **WP4** (Q14_DRAIN) → **WP3** (6V3). Half 2: start (dot) at **WP2** (6V3) → **WP1** (Q13_DRAIN).
-4. Outer tape if there is room, core with the spacer, clamp, measure.
+4. Outer tape (build C: 3 layers, required; A and B: if there is room), core with the spacer, clamp, measure.
 5. **Tin every strand**: solder pot or hot iron until the whole bundle is wetted. Unsoldered strands show as a high DC
    resistance.
 
@@ -343,40 +346,52 @@ follows from the schematic, not from the 5.1 part (CHANGES_5_2.md, TR2 table). C
 
 | Action | Effect (model) |
 |---|---|
-| insulation thickness between primary and secondary | ≈ 2–2.5 µH per 0.1 mm; first choice, watch the stack |
+| insulation thickness between primary and secondary | ≈ 2–3 µH per 0.1 mm; first choice, watch the stack |
 | primary turn **moved** from the inner layers to the outside, in series | ≈ −2 µH per turn; total turns, Lopen and ratio stay |
 | primary turn **added** outside | leakage almost unchanged; Lopen and the ratio go up, the output voltage down |
-| secondary spread wider over the window | lowers the leakage (not calculated) |
+| secondary spread wider over the window | lowers the leakage (not calculated); not in build C, it takes the creepage |
 
 A complete layer on top of the secondary does not fit the window. Turns beside the secondary fit (≈ 4 mm free on each
 side with the pressed litz) but give only ≈ 3 µH in total. To trim that way, wind a few turns fewer inside and finish
-them outside. Set the leakage first, then Lopen with the spacer.
+them outside. In build C no primary turns go outside or beside the secondary: they would need a second barrier. Set the
+leakage first, then Lopen with the spacer.
 
 | Reading | Action |
 |---|---|
 | leakage 55–65 µH | keep |
 | leakage < 55 µH | more insulation, if the stack allows |
-| leakage > 65 µH | less insulation (never below what the isolation needs), or move turns outside |
+| leakage > 65 µH | less insulation (never below what the isolation needs), or move turns outside (not in build C) |
 | Lopen off 320 µH | thicker spacer → lower, thinner → higher |
 | series resistance far above the table | unsoldered strands, or not the 0.1 mm litz |
 
-**Frequency on the board** (model, 66 T, pressed litz, 6.4 V). The two values are for two assumptions about the
-coupling; the bench decides:
+**Frequency on the board** (model, 66 T, 6.4 V). The two values are for two assumptions about the coupling; the
+bench decides:
 
-| | 5 A | 15 A |
-|---|---|---|
-| 380 V | 170–217 kHz | 157–191 kHz |
-| 400 V | 188–260 kHz | 171–215 kHz |
-| 420 V | 213–335 kHz | 189–243 kHz |
+| | A (pressed litz), 5 A | A, 15 A | C, 5 A | C, 15 A |
+|---|---|---|---|---|
+| 380 V | 170–217 kHz | 157–191 kHz | 172–197 kHz | 158–178 kHz |
+| 400 V | 188–260 kHz | 171–215 kHz | 191–229 kHz | 172–200 kHz |
+| 420 V | 213–335 kHz | 189–243 kHz | 217–280 kHz | 191–226 kHz |
 
 The control range is 150–270 kHz, so 420 V with a light load may leave it. Check that and the rectifier on-time (3.3)
 before full load.
 
-**Isolation.** The primary fills the window width (15.4 of 15.8 mm), so there is no room for creepage margins, and tape
-alone does not make the 8.2 mm at the winding ends. Build A is therefore no better than the 5.1 part and relies on the
-earthed heater circuit (README "TR2 insulation"). **Only build B can be reinforced**: jacket unbroken from the winding
-to the wire pads, rated for the working voltage, and stripped ends ≥ 8.2 mm from primary metal and the core.
-Hipot either build before use, primary pins + core → secondary; 3 kV rms 1 min for build B.
+**Isolation.** Reinforced between primary and heater: 8.2 mm creepage (board design value).
+
+- **Build C**: the creepage is the primary margin plus the free side of the secondary, 3.3 + 4.9 = 8.2 mm with no
+  allowance: measure both on the first sample. The secondary must not spread; fill its sides with margin tape.
+- All tape layers of the barrier cover the full window width, over the margin tape as well; at least 3 layers.
+- **Sleeve every lead that crosses a margin.** Primary leads leave on the pin 1–5 side, secondary leads on the WP side.
+- Outer wrap: 3 layers of tape over the secondary, towards the core. The core counts as primary (section 0), and the
+  path from the secondary over the bobbin flange to the core is probably shorter than 8.2 mm: measure it, or wrap the
+  core parts facing the secondary in 3 layers of tape as well.
+- **3 + 3 mm margins** give 6 mm. That is enough only if tape and bobbin are of material group II or better (CTI ≥ 400,
+  ≈ 5.7 mm for 410 Vrms; check against the standard). The 8.2 mm assumes the worst group.
+- **Build B**: jacket unbroken from the winding to the wire pads, rated for the working voltage, stripped ends ≥ 8.2 mm
+  from primary metal and the core.
+- **Build A** has no margins, so less creepage than a part with 3 mm margin tape. It relies on the earthed heater circuit
+  (README "TR2 insulation").
+- Hipot every build before use, primary pins + core → secondary; 3 kV rms 1 min for B and C.
 
 ---
 

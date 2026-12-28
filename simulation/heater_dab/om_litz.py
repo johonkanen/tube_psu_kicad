@@ -12,11 +12,13 @@ import numpy as np
 import om_losses as O
 from om_losses import m, P
 
+PORTION = m.strand_portion
 SERVE = 0.06e-3          # assumed serving / tolerance on the bundle diameter
 
 
-def use(np_, ns_, ds=0.1e-3):
-    """replace the primary wire by np_ x 0.1 and the secondary by ns_ x ds litz in the TR2 model"""
+def use(np_, ns_, ds=0.1e-3, jacket=0.0):
+    """replace the primary wire by np_ x 0.1 and the secondary by ns_ x ds litz in the TR2 model; jacket: added to the
+    secondary diameter (triple insulation)"""
     m.load()
     base = P.find_wire_by_name("Litz 30x0.1 - Grade 1 - Unserved")
     b2 = P.find_wire_by_name("Litz 30x0.2 - Grade 1 - Unserved") if ds == 0.2e-3 else base
@@ -27,7 +29,7 @@ def use(np_, ns_, ds=0.1e-3):
         x = json.loads(json.dumps(bb))
         x["name"] = "Litz %dx%.1f" % (n, d * 1e3)
         x["numberConductors"] = n
-        x["outerDiameter"] = {"nominal": P.get_wire_outer_diameter_bare_litz(d, n, 1, "IEC 60317") + SERVE}
+        x["outerDiameter"] = {"nominal": P.get_wire_outer_diameter_bare_litz(d, n, 1, "IEC 60317") + SERVE + (jacket if key == "LITZ35" else 0.0)}
         w[key] = json.dumps(x)
     m._wire_json = lambda name: w[name]
     O.STRANDS.update(P=(np_, 0.1e-3), S=(ns_, ds))
@@ -57,19 +59,54 @@ def geom(a):
 def secondary(a):
     """leakage and stack against the insulation for one secondary wire: pressed flat, round, or triple insulated"""
     label, ns_, thk, jacket, turns = a
-    use(20, ns_)
-    od = m.wire_od("LITZ35")
-    h = thk or od + jacket
+    use(20, ns_, jacket=jacket)
+    h = thk or m.wire_od("LITZ35")
     out = []
     for ins in (0.1e-3, 0.2e-3, 0.3e-3, 0.4e-3, 0.6e-3):
         try:
-            c, r = coil(turns, ins, h)
+            c, r = coil(turns, ins, thk)      # thk None: round bundle, h high and h wide
         except ValueError as e:
             out.append("ins %.1f: %s" % (ins * 1e3, e))
             continue
         x = O.reduced(m.inductance_matrix({"core": O.core_for("spacer", 1.0e-3), "coil": c}, 200e3), O.names(c), "S1")
-        out.append("ins %.1f: stack %.2f Lsc %.1f" % (ins * 1e3, r["stack_mm"], x[1] * 1e6))
+        out.append("ins %.1f: stack %.2f Lsc %.1f (width %.1f)" % (
+            ins * 1e3, r["stack_mm"], x[1] * 1e6, r["S"]["axial_extent_mm"]))
     return "%d T, secondary %dx0.1 %s, height %.2f mm: " % (turns, ns_, label, h * 1e3) + "; ".join(out)
+
+
+def margins(mg):
+    """keep the primary `mg` away from both flanges (margin tape); the secondary is centred anyway"""
+    m.strand_portion = lambda n, t, p, x, y0, y1, pf, *w: PORTION(n, t, p, x, y0 + mg, y1 - mg, pf, *w)
+
+
+def margin_fit(a):
+    np_, ns_, turns, mg, ins = a
+    use(np_, ns_)
+    margins(mg)
+    try:
+        c, r = coil(turns, ins, None)
+    except ValueError as e:
+        return "%s: %s" % (a, e)
+    x = O.reduced(m.inductance_matrix({"core": O.core_for("spacer", 1.0e-3), "coil": c}, 200e3), O.names(c), "S1")
+    w = r["S"]["axial_extent_mm"]
+    return ("primary %dx0.1 (OD %.2f), secondary %dx0.1, %d T, %d layers of %d, margin %.1f, ins %.2f: stack %.2f Lsc %.1f, creepage "
+            "primary margin + secondary side %.1f mm" % (np_, m.wire_od("AWG30") * 1e3, ns_, turns, r["PA"]["layers"],
+            r["PA"]["turns_per_layer"], mg * 1e3, ins * 1e3, r["stack_mm"], x[1] * 1e6, mg * 1e3 + (15.8 - w) / 2))
+
+
+def margin_loss(a):
+    """as final(), margin tape build with a round secondary, one load point"""
+    np_, ns_, mg, ins, plain, io = a
+    use(np_, ns_)
+    margins(mg)
+    O.RSR = 19.5e-3
+    O.coil_for = lambda b, t: coil(t, ins, None)
+    d = dict(conv="LLC", build="", turns=66, lopen=320e-6)
+    if plain:
+        d["n"] = 33.0
+    tag = "margin tape %dx0.1 / %dx0.1, %s ratio, %.0f A" % (np_, ns_, "plain" if plain else "model", io)
+    O.DESIGNS = {tag: d}
+    return O.design((tag, "spacer", (io,)))
 
 
 def final(a):
@@ -116,6 +153,28 @@ if __name__ == "__main__":
         c += [("triple insulated (0.1 mm jacket assumed)", n, None, 0.2e-3, t) for n in (100, 80) for t in (66, 64)]
         with ProcessPoolExecutor(3) as ex:
             print("\n".join(ex.map(secondary, c)))
+    if step == "margin":
+        c = [(*b, i) for b in ((10, 140, 66, 3.0e-3), (10, 140, 64, 3.8e-3), (10, 100, 66, 3.3e-3), (12, 100, 64, 3.3e-3))
+             for i in (0.17e-3, 0.3e-3, 0.4e-3)]
+        with ProcessPoolExecutor(4) as ex:
+            print("\n".join(ex.map(margin_fit, c)), flush=True)
+    if step == "margin_loss":
+        jobs = [(10, 100, 3.3e-3, 0.4e-3, pl, io) for pl in (True, False) for io in (5.0, 10.0, 15.0)]
+        res = {}
+        with ProcessPoolExecutor(6) as ex:
+            for n, k, r in ex.map(margin_loss, jobs):
+                O.show(n, k, r)
+                res[n + " / " + k] = r
+        (O.HERE / "out" / "om_litz_margin.json").write_text(json.dumps(res, indent=1, default=float) + "\n")
+    if step == "margin_range":
+        r = json.loads((O.HERE / "out" / "om_litz_margin.json").read_text())
+        a = next(iter(r.values()))
+        jobs = [(t, a["Lopen"] * 1e-6, a["Lsc"] * 1e-6, n, v, io, k * df) for t, n, k in (("plain", 33.0, 180e3), ("model", a["ratio"], 210e3))
+                for v, df in ((380.0, 0.9), (420.0, 1.15)) for io in (5.0, 15.0)]
+        with ProcessPoolExecutor(8) as ex:
+            for a, f, io, ok, von, pk in ex.map(rng, jobs):
+                print("margin tape, %s ratio, %.0f V, %.0f A: %.0f kHz%s" % (a[0], a[4], a[5], f, "" if ok and von < 60 else
+                      " (%s, Vds at turn-on %.0f V)" % ("ok" if ok else "NOT SOLVED", von)))
     if step == "loss":
         jobs = [(t, 0.8e-3, k, pl, "litz %d T %s" % (t, "plain ratio" if pl else "model ratio"))
                 for t in (64, 66) for pl in (True, False) for k in ("spacer", "centre")]

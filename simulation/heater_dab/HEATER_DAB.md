@@ -127,7 +127,7 @@ leg gap:
 
 ### TR2 rewound with 0.1 mm litz for the 5.2 board (4 x 3.3 nF = 13.2 nF)
 
-`om_litz.py` (steps fit, secondary, loss, range), `om_trim.py`; `out/om_litz.json`, `out/om_litz_range.txt`,
+`om_litz.py` (steps fit, secondary, margin, loss, range), `om_trim.py`; `out/om_litz.json`, `out/om_litz_range.txt`,
 `out/om_litz_secondary.txt`. Winding instructions: `kicad_next/WINDING_GUIDE.md` section 3. Whole primary first,
 insulation, secondary on top. 19.5 mohm rectifier FETs as on the board, 6.4 V.
 
@@ -140,14 +140,21 @@ insulation, secondary on top. 19.5 mohm rectifier FETs as on the board, 6.4 V.
   | Secondary | 0.1 mm | 0.2 mm | 0.4 mm | 0.6 mm |
   |---|---|---|---|---|
   | 66 T, 140 x 0.1 pressed to 1.25 mm | 44 uH / 3.45 | 46 / 3.55 | 50 / 3.75 | 55 / 3.95 |
-  | 66 T, 140 x 0.1 round, 1.76 mm | 56 uH / 3.96 | 58 / 4.06 | 63 / 4.26 (too high) | 69 / 4.46 (too high) |
-  | 64 T, 100 x 0.1 triple insulated, 1.70 mm (assumed) | 58 uH / 3.90 | 60 / 4.00 | 66 / 4.20 | 72 / 4.40 (too high) |
+  | 66 T, 140 x 0.1 round, 1.76 mm | 51 uH / 3.96 | 53 / 4.06 | 58 / 4.26 (too high) | 64 / 4.46 (too high) |
+  | 66 T, 100 x 0.1 triple insulated, 1.70 mm (assumed) | 52 uH / 3.90 | 54 / 4.00 | 59 / 4.20 | 65 / 4.40 (too high) |
 
-  A round litz therefore needs only 0.1 - 0.2 mm. The losses and frequencies below are for the pressed litz at
-  0.8 mm (model leakage 57 uH with 64 T, 60 uH with 66 T); the other secondaries were not run for loss.
-- The primary layers fill the window width (22 x 0.70 = 15.4 of 15.8 mm): no room for creepage margins, so reinforced
-  insulation needs a triple-insulated secondary.
-- Transformer loss 400 V: 1.0 W at 10 A, 1.5 - 1.6 W at 15 A (as-described sandwich 4.6 - 5.2 and 5.7 - 6.3 W).
+  (Corrected 2026-12-28: the first version of the two round rows used a bundle that was too narrow and read 4 - 6 uH
+  high.) A round litz therefore needs 0.2 - 0.3 mm. The losses and frequencies below are for the pressed litz at
+  0.8 mm (model leakage 57 uH with 64 T, 60 uH with 66 T).
+- The 20 x 0.1 primary fills the window width (22 x 0.70 = 15.4 of 15.8 mm): no room for creepage margins. Reinforced
+  insulation needs a triple-insulated secondary or the margin tape build:
+- **Margin tape build** (steps margin, margin_loss, margin_range; `out/om_litz_margin*`): 66 T of 10 x 0.1 (OD 0.50) in 4
+  layers of 18 between 3.3 mm margins, 0.4 mm insulation, secondary 2 + 2 T of 100 x 0.1 (OD 1.50, 6.0 mm wide, centred).
+  Primary margin 3.3 + secondary side 4.9 = 8.2 mm. Stack 3.92 mm, model leakage 57 - 58 uH.
+  Transformer loss 400 V: 1.0 - 1.2 W at 10 A, 1.8 - 2.0 W at 15 A. Frequency, plain / model ratio, 5 A and 15 A: 380 V
+  172 / 197 and 158 / 178, 400 V 191 / 229 and 172 / 200, 420 V 217 / 280 and 191 / 226 kHz.
+  With a 140 x 0.1 secondary (7.1 mm wide) 8.2 mm needs 3.8 mm margins and 64 T: model leakage 50 uH at 0.3 mm.
+- 20 x 0.1 primary, transformer loss 400 V: 1.0 W at 10 A, 1.5 - 1.6 W at 15 A (as-described sandwich 4.6 - 5.2 and 5.7 - 6.3 W).
 - Frequency 66 T, plain ratio / model ratio: 400 V 5 A 188 / 260, 400 V 15 A 171 / 215, 380 V 15 A 157 / 191 kHz.
   The present winding under the same assumptions: 202 / 399, 181 / 258, 165 / 229. At 420 V and light load both can
   leave the 150 - 270 kHz range with the model ratio.
