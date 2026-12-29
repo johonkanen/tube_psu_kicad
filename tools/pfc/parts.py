@@ -36,8 +36,8 @@ TABLE = [
     (["C8", "C9", "C10"], "220n/250V", C12, "C342750", "C3216X7T2E224KT000N", "jlc", "CF2"),
     (["C4"], "2.2u/450V", C2220, "C445674", "C5750X6S2W225KT000N", "jlc", ""),
     (["D1", "D2"], "SMBJ150A", "Diode_SMD:D_SMB", "C123818", "SMBJ150A", "dnp", "start-up clamps, not needed with 220 nF (plan section 4)"),
-    (cells("R{}6"), "47k", R12, "C2078731", "CRCW120647K0FKEAHP", "jlc", "0.75 W; "
-     "one across each FET, but R316 and R326 in series across CF2 (no joint with SW): charges and balances CF1, CF2; 0.19 W average, 0.38 W while its FET stays off"),
+    (cells("R{}6"), "100k", R12, "C3960492", "CRCW1206100KFKEAHP", "jlc", "0.75 W; "
+     "one across each FET, but R316 and R326 in series across CF2 (no joint with SW): charges and balances CF1, CF2; 0.09 W average, 0.18 W while its FET stays off; needs R27 = 100R on the main board"),
     (["R1", "R2", "R3"], "10R", R06, "", "", "dnp", "snubber place for tests: 0.1 W, 20 pF at 300 kHz"),
     (["C11", "C12", "C13"], "20p/250V", C06, "", "", "dnp", "snubber place for tests"),
     (["L1"], "33u", "pfc_plugin:L_Coilcraft_AGP2923", "", "AGP2923-333KL", "consigned", "Coilcraft; through-hole"),

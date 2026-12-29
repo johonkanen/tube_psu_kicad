@@ -7,7 +7,7 @@ C1 C2 C3 C5 C6 C7,6,220n/450V,Capacitor_SMD:C_1210_3225Metric,C342700,C3225X7T2W
 C8 C9 C10,3,220n/250V,Capacitor_SMD:C_1206_3216Metric,C342750,C3216X7T2E224KT000N,jlc,CF2
 C4,1,2.2u/450V,Capacitor_SMD:C_2220_5750Metric,C445674,C5750X6S2W225KT000N,jlc,
 D1 D2,2,SMBJ150A,Diode_SMD:D_SMB,C123818,SMBJ150A,dnp,"start-up clamps, not needed with 220 nF (plan section 4)"
-R116 R126 R216 R226 R316 R326,6,47k,Resistor_SMD:R_1206_3216Metric,C2078731,CRCW120647K0FKEAHP,jlc,"0.75 W; one across each FET, but R316 and R326 in series across CF2 (no joint with SW): charges and balances CF1, CF2; 0.19 W average, 0.38 W while its FET stays off"
+R116 R126 R216 R226 R316 R326,6,100k,Resistor_SMD:R_1206_3216Metric,C3960492,CRCW1206100KFKEAHP,jlc,"0.75 W; one across each FET, but R316 and R326 in series across CF2 (no joint with SW): charges and balances CF1, CF2; 0.09 W average, 0.18 W while its FET stays off; needs R27 = 100R on the main board"
 R1 R2 R3,3,10R,Resistor_SMD:R_0603_1608Metric,,,dnp,"snubber place for tests: 0.1 W, 20 pF at 300 kHz"
 C11 C12 C13,3,20p/250V,Capacitor_SMD:C_0603_1608Metric,,,dnp,snubber place for tests
 L1,1,33u,pfc_plugin:L_Coilcraft_AGP2923,,AGP2923-333KL,consigned,Coilcraft; through-hole

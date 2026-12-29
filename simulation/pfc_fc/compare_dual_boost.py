@@ -16,7 +16,7 @@ from fet_frequency_study import losses  # noqa: E402
 V, F, L, VAC = 400., 140e3, 200e-6, 230.
 th = (np.arange(4000) + .5) / 4000 * np.pi
 ASSUMED = ((7e-6, 8e-9, .22), (14e-6, 20e-9, .32))      # low, high: capacitive energy at 400 V [J], switching time [s], warm Rds(on) [ohm]
-R_BAL, P_SUPPLY = 47e3, 35e-3 * 5 + .2                  # one 47k across each FET; five UCC33420 unloaded + driver load (assumed 0.2 W)
+R_BAL, P_SUPPLY = 100e3, 35e-3 * 5 + .2                 # 100k across each FET, R316 and R326 in series; five UCC33420 unloaded + driver load (assumed 0.2 W)
 
 
 def dual_boost(P, eon, t, rds):
@@ -34,8 +34,8 @@ def dual_boost(P, eon, t, rds):
 
 def fc(P):
     x = losses("EPC2019", 300e3, 33e-6, P, VAC)
-    # each cell holds a third of the bus across one of its two FETs at any time
-    return dict(gan=float(x["total"]), slow_leg=(P / VAC) ** 2 * .085 + .15, balancing=3 * (V / 3) ** 2 / R_BAL, supplies=P_SUPPLY), float(x["ripple"])
+    # cells 1 and 2 hold a third of the bus across one resistor, cell 3 across two in series
+    return dict(gan=float(x["total"]), slow_leg=(P / VAC) ** 2 * .085 + .15, balancing=2.5 * (V / 3) ** 2 / R_BAL, supplies=P_SUPPLY), float(x["ripple"])
 
 
 if __name__ == "__main__":

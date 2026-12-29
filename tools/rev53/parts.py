@@ -26,6 +26,7 @@ ADDED = {
 _1M = ("1M 0.1%", "C706228", "RT0805BRD071ML", "150 V, 25 ppm; at most 140 V each")
 _12K = ("12k 0.1%", "C326735", "RT0603BRD0712KL", "75 V, 25 ppm")
 CHANGED = {**{r: _1M for r in "R47 R48 R79 R50 R51 R52".split()}, "R49": _12K, "R80": _12K,       # VAC_MEAS: both mains lines rise to 400 V above GND
+           "R27": ("100R", "", "TWW10J100E", "Ohmite 10 W radial, by hand. Never below 100 ohm: the 100k balancing resistors of the PFC board need the slow charging of the bus"),
            "C79": ("4.7u", "C354262", "CC0805KKX7R8BB475", "X7R 125 C: beside the PFC board under the 105 C plate")}
 REFIT = {"C79": "Capacitor_SMD:C_0805_2012Metric"}                                               # kept parts with another footprint
 

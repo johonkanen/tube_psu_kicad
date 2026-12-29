@@ -5,6 +5,7 @@
 
 Regenerated files equal, ERC clean, every net has exactly the expected pins, thresholds and part stress in range."""
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -217,7 +218,9 @@ en = 5 - 5 * 10e-6 * val("R622")                               # five inputs of 
 expect(val("R622") >= 18e3 and en > 2.1 * 1.2, f"SUP_EN {en:.2f} V with five UCC33420 (threshold 2.1 V)")
 expect(val("R4") / val("R5") < 9, f"sensor VOC {val('R5') / (val('R4') + val('R5')):.3f} x VCC (range 0.1-0.4)")
 rbal = [val(f"R{c}6") for c in gate_src]
-expect(len(set(rbal)) == 1 and 33e3 <= rbal[0] <= 50e3, f"balancing resistors all {rbal[0] / 1e3:.0f}k (balance_resistor_study.py: 56k and more let the outer FETs pass 165 V at power-up)")
+expect(len(set(rbal)) == 1 and 33e3 <= rbal[0] <= 100e3, f"balancing resistors all {rbal[0] / 1e3:.0f}k (balance_resistor_study.py d: 100k is the limit with 100 ohm in the main board)")
+r27 = re.search(r'"Reference" "R27".*?"Value" "(\d+)R"', open(os.path.join(ROOT, "kicad_5_3", "05_pfc.kicad_sch")).read(), re.S)
+expect(r27 and int(r27[1]) >= (100 if rbal[0] > 50e3 else 47), f"precharge resistor R27 of the main board {r27 and r27[1]} ohm, large enough for these balancing resistors")
 tau = val("R610") / 2 * val("C613")
 expect(tau < 0.15e-6, f"filter at the inputs of U62 {tau * 1e6:.2f} us")
 expect(133.3 ** 2 / rbal[0] < 0.6 * 0.75, f"balancing resistor {133.3 ** 2 / rbal[0]:.2f} W while its FET stays off (0.75 W part)")

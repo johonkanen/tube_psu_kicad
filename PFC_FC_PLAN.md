@@ -54,12 +54,12 @@ copper to close the switching loops and is exempt.
 **Not in efficiency, and this amplifier does not need it. It is built for the multilevel converter itself** (owner 2026-12-28).
 Losses without the inductors (`simulation/pfc_fc/compare_dual_boost.py`; rough, nothing measured, the toroids of 5.2 are unknown):
 
-| Power | 5.2 dual boost, 140 kHz, 200 µH | FC board, 300 kHz, 33 µH | of that fixed: resistors 1.1 W, driver supplies 0.4 W |
+| Power | 5.2 dual boost, 140 kHz, 200 µH | FC board, 300 kHz, 33 µH | of that fixed: resistors 0.45 W, driver supplies 0.4 W |
 |---|---|---|---|
-| 130 W (typical load of 5.1) | 1.7–2.6 W | 4.6 W | 1.5 W |
-| 200 W | 2.4–3.4 W | 4.9 W | 1.5 W |
-| 350 W | 3.9–5.5 W | 5.6 W | 1.5 W |
-| 540 W | 6.2–8.5 W | 6.7 W | 1.5 W |
+| 130 W (typical load of 5.1) | 1.7–2.6 W | 3.9 W | 0.8 W |
+| 200 W | 2.4–3.4 W | 4.2 W | 0.8 W |
+| 350 W | 3.9–5.5 W | 5.0 W | 0.8 W |
+| 540 W | 6.2–8.5 W | 6.0 W | 0.8 W |
 
 | Better with the FC board | Price |
 |---|---|
@@ -71,7 +71,7 @@ Losses without the inductors (`simulation/pfc_fc/compare_dual_boost.py`; rough, 
 
 - For efficiency alone, two 50 Hz MOSFETs in place of the return through DB1 would be simpler: about 1 W less at 350 W.
 - 5.2 keeps the dual boost and stays the working supply. Measure its efficiency, mains current and interference: that is the reference for this board.
-- If the light-load loss matters later: larger balancing resistors (47k now, 1.1 W; check the charging of the flying capacitors first, section 4) and a lower frequency at light load.
+- Balancing resistors raised from 47k to 100k on 2026-12-29 (section 4), 0.7 W less. If the light-load loss matters later: a lower frequency at light load.
 
 ## 2. Operating point (350 W continuous, 540 W short peak)
 
@@ -131,22 +131,36 @@ EPC91107 divider values:
 - **With 3 × 220 nF the clamps are no longer needed for start-up:** at 253 V the highest FET voltage is 163 V with 0.68 µF
   (nominal value, no DC bias loss) and 168 V with 0.33 µF. Keep the two SMB footprints on the prototype, unfitted.
 - If they are fitted: SMBJ150A across Q1H and Q1L (C123818, breakdown 167–185 V). It does not conduct in operation.
-- **One equal resistor, 47k, across each of the six FETs** (owner 2026-12-27) replaces EPC's divider (32.4k / 36k / 133k / 105k /
+- **Now: R27 = 100 Ω and balancing resistors of 100k** (owner 2026-12-29; `balance_resistor_study.py d`). The slower charging of the bus gives the flying capacitors time to follow.
+  Highest FET voltage at power-up, 253 V, 0.73 µF, R316 and R326 in series; second value with 20 % less bus capacitance:
+
+  | Balancing resistors | Loss | R27 47 Ω | **R27 100 Ω** | R27 120 Ω |
+  |---|---|---|---|---|
+  | 47k | 0.95 W | 160 / 172 V | 140 / 140 V | 139 / 139 V |
+  | 82k | 0.54 W | 187 / 199 V | 147 / 159 V | 138 / 149 V |
+  | **100k, 1206, 0.75 W** (C3960492) | **0.44 W** | **197 / 209 V** | **157 / 168 V** | 147 / 159 V |
+  | 120k | 0.37 W | 206 / 217 V | 165 / 177 V | 156 / 167 V |
+
+  - **The two values belong together: never fit 47 Ω (the part of 5.2) with 100k.** `check_schematic.py` compares both boards. R27 is an Ohmite TWW10J100E, 10 W, fitted by hand.
+  - Inrush 3.6 A at most (was 7.6 A). The bus needs 0.30 s to 95 % and 0.44 s to 98 % (was 0.16 and 0.25 s).
+  - **RL1 must be open whenever the bus is charged from low:** section 8, item 6.
+  - 100 µA of leakage in one or two FETs adds 3 V. Light load with 8 ns driver errors and the trim paused: highest cell 145 V, as with 47k.
+- *History, with R27 = 47 Ω:* one equal resistor, 47k, across each of the six FETs (owner 2026-12-27) replaces EPC's divider (32.4k / 36k / 133k / 105k /
   91k). With the gates off it settles CF1 and CF2 near 2/3 and 1/3 of DC+: cells of 123 / 114 / 113 V at 253 V, against
   95 / 102 / 154 V with EPC's values. `simulation/pfc_fc/balance_resistor_study.py`:
 
 | Across each FET | Highest FET voltage at power-up, 0.66 / 0.73 µF | Loss, all six | One part, average / FET stays off |
 |---|---|---|---|
 | 33k | 140 / 145 V | 1.6 W | 0.27 / 0.54 W |
-| **47k, 1206, 0.75 W** (C2078731) | **156 / 161 V** | **1.1 W** | 0.19 / 0.38 W |
+| 47k, 1206, 0.75 W (C2078731) | 156 / 161 V | 1.1 W | 0.19 / 0.38 W |
 | 56k | 165 / 170 V | 1.0 W | 0.16 / 0.32 W |
 | 100k | 193 / 198 V (rating 200 V) | 0.5 W | 0.09 / 0.18 W |
 
-- **R316 and R326 are in series across CF2, without a joint with SW** (net BAL3, owner 2026-12-29); the other four stay one across each FET. Highest FET voltage at power-up, 253 V: 155 V with 0.66 µF,
+- **R316 and R326 are in series across CF2, without a joint with SW** (net BAL3, owner 2026-12-29); the other four stay one across each FET. With 47k and 47 Ω, highest FET voltage at power-up, 253 V: 155 V with 0.66 µF,
   161 V with 0.73 µF, as before; the two inner FETs see 141 V instead of 115 V. Switching without the trim, the cells move by 1–3 V. It saves 0.2 W.
   **The joint with C1P must stay:** without it the outer FETs reach 195 V with 0.66 µF and 200 V with 0.73 µF (rating 200 V).
 - While switching, the resistors give a balancing current of (difference of two neighbouring cell voltages) / R, at any duty.
-  With 47k that is slow (10 and 31 ms) and weak against timing errors: 540 W with 8 ns driver errors and no trim deviates
+  With 47k that is slow (10 and 31 ms, with 100k twice as long) and weak against timing errors: 540 W with 8 ns driver errors and no trim deviates
   15 V with or without them. **They support the duty trim, they do not replace it.**
 - More flying capacitance makes this worse: 1 µF gives 179 V. Stay at or below 0.7 µF nominal without clamps.
 - The same happens after a mains dip that discharges the flying capacitors. Firmware must check VCF1 and VCF2 before
@@ -443,6 +457,8 @@ Signal pins (*proposed*):
    The ramp may begin at most **32 µs too early**; up to 100 µs too late does no harm. Aim about 30 µs late. 48 µs too early reaches the 7 A trip.
    After every start and trip, switch the slow leg on for the first time **at the mains crest** (30 V step instead of up to 190 V).
 6. Start order: DC+ settled → VCF1 / VCF2 in window → relay closed → PFC_OK high → gate enable → bus ramp to 400 V.
+   DC+ takes about 0.45 s with R27 = 100 Ω. **Open RL1 when the bus falls below 260 V** and go through the start order again: with the relay closed a returning mains charges the bus at once, and
+   the outer FETs together then block 358 V minus VCF1; above 260 V VCF1 is still high enough (0.66 × the bus) to keep that at 186 V or less.
    At every restart preload the duty from VAC / DC link: one period with an old duty gives more than 10 A.
 7. Trip limits: overcurrent **± 7 A** (own comparators, 10 A sensor fault as second limit), bus 440 V, any cell above 165 V (comparator).
 8. Mains dip: stop the gates, **drop the load**, restart only with the bus above the mains peak and the cells in window.

@@ -2458,8 +2458,8 @@
 				)
 			)
 		)
-		(property "Value" "47R"
-			(at 36.45 63.5 0)
+		(property "Value" "100R"
+			(at 35.9 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)

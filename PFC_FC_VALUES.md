@@ -24,7 +24,7 @@ PFC board `kicad_pfc/` on main board 5.3 (`kicad_5_3/`), state of 2026-12-29. Va
 
 | Part | Value | Between |
 |---|---|---|
-| R27 | 47 Ω | mains input and filter, bridged by relay RL1 after charging |
+| R27 | 100 Ω, 10 W | mains input and filter, bridged by relay RL1 after charging. Belongs to the 100 kΩ below, never 47 Ω |
 | R4, R5, R6 | 3 × 110 kΩ in series = 330 kΩ | the two mains inputs (discharges the X capacitors) |
 | C86 | 1 µF, X2 | line to line, before CM1 |
 | CM1 | 5.5 mH, 28 mΩ | first choke, SCF20-05-550 |
@@ -43,8 +43,8 @@ PFC board `kicad_pfc/` on main board 5.3 (`kicad_5_3/`), state of 2026-12-29. Va
 | L1 | 33 µH, AGP2923-333KL | current sensor (AC1) to switch node. 22 µH (-223KL) has the same footprint, for 500 kHz |
 | CF1 = C5, C6, C7 | 3 × 220 nF 450 V = 0.66 µF | outer flying capacitor, 267 V |
 | CF2 = C8, C9, C10 | 3 × 220 nF 250 V = 0.66 µF | inner flying capacitor, 133 V |
-| R116, R126, R216, R226 | 47 kΩ 0.75 W each | across the outer and middle fast FETs |
-| R316, R326 | 47 kΩ 0.75 W each | in series across CF2 (C2P to C2N), not connected to SW |
+| R116, R126, R216, R226 | 100 kΩ 0.75 W each | across the outer and middle fast FETs |
+| R316, R326 | 100 kΩ 0.75 W each | in series across CF2 (C2P to C2N), not connected to SW |
 | R1–R3 and C11–C13 | 10 Ω + 20 pF | snubbers, **not fitted** |
 
 ### Bus DC+ to GND
@@ -118,7 +118,8 @@ R165, R166 and R167 (1 MΩ, [M]) hold the three signals from the PFC board at GN
 | Bus ripple at 100 Hz | 8.4 V at 350 W, 13 V at 540 W, peak to peak | P / (2π × 50 Hz × 333 µF × 400 V) |
 | Resonance of L1 with C117 and C66 alone | 27 kHz | 33 µH, 1.05 µF |
 | Resonance of the two chokes with C82 and strays | 29 kHz | 11 mH, 2.7 nF |
-| Time constant of the bus charging through R27 | 16 ms | 47 Ω × 333 µF |
+| Time constant of the bus charging through R27 | 33 ms; 0.30 s to 95 % on the mains | 100 Ω × 333 µF; simulated |
+| Highest inrush current, 253 V | 3.6 A | 358 V / 100 Ω |
 | Discharge of the X capacitors | 0.89 s to 37 % | 330 kΩ × 2.70 µF |
 
 The two resonances lie close together and above the current loop (6 kHz in the simulation).

@@ -41,8 +41,8 @@ Standard assembly on both sides: top 89, bottom 125 parts. No silkscreen, so no 
 ## Parts to arrange before ordering
 
 - **UCC33420RAQR, 5 per board** (PS11 PS21 PS22 PS31 PS32): not in JLC's stock. The BOM line has no JLC number. Get them into your JLC parts library first (their global sourcing, or send your own) and choose them on the BOM page.
-- Stock on 2026-12-28, short for two orders of 5 boards: SI8271GB-IS (C5200239): 58 at JLC, 30 needed for 5 boards; ACS733KLATR-20AB-T (C22383843): 4 at JLC, 5 needed for 5 boards.
-- JLC parts per board about $88 without the UCC33420, inductor, connectors, assembly and part-loading fees (53 of the lines are extended parts).
+- Stock on 2026-12-29, short for two orders of 5 boards: SI8271GB-IS (C5200239): 58 at JLC, 30 needed for 5 boards; ACS733KLATR-20AB-T (C22383843): 4 at JLC, 5 needed for 5 boards.
+- JLC parts per board about $85 without the UCC33420, inductor, connectors, assembly and part-loading fees (53 of the lines are extended parts).
 
 ## Fitted by hand
 

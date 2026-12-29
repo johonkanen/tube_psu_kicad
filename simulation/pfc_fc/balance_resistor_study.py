@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """One equal resistor across each of the six fast-leg FETs (owner's proposal 2026-12-27) instead of the EPC91107 divider.
 
-A start-up with the gates off (ngspice), B balancing while switching without the active trim (fc_pfc.c), C loss."""
+A start-up with the gates off (ngspice), B balancing while switching without the active trim (fc_pfc.c), C loss,
+D the circuit of 2026-12-29: R316 and R326 in series across CF2, with larger precharge and balancing resistors."""
 import sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
@@ -43,5 +44,15 @@ def c():
         print(f"   {r/1e3:5.0f}k: all six {3*w:.2f} W, one part {w/2:.2f} W on average, {w:.2f} W if its FET stays off; time constants with 0.66 uF {r*0.66e-6*1e3:.0f} and {r*0.22e-6*1e3:.0f} ms")
 
 
-for x in sys.argv[1:] or "abc":
+def d():
+    print("== D 253 V, 0.73 uF, R316 + R326 in series: highest FET voltage with 333 uF of bus (both switch-on phases) / with 266 uF; loss at 400 V")
+    r27, rb = (47, 100, 120), (47e3, 68e3, 82e3, 100e3, 120e3, 150e3)
+    cs = [((a, b, k), (), "0.73u", 1, ph, 358.0, 185, b, 1, a, c) for a in r27 for b in rb for k, ph, c in ((0, 0, "333u"), (1, 90, "333u"), (2, 90, "266u"))]
+    with ThreadPoolExecutor(8) as ex:
+        m = {n: v[:, 1:7].max() for n, _, v in ex.map(pre.run, cs)}
+    for b in rb:
+        print(f"   {b/1e3:4.0f}k  {2.5*133.3**2/b:.2f} W " + "".join(f"   R27 {a}: {max(m[a, b, 0], m[a, b, 1]):.0f} / {m[a, b, 2]:.0f} V" for a in r27))
+
+
+for x in sys.argv[1:] or "abcd":
     globals()[x]()

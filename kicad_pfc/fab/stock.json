@@ -1,5 +1,5 @@
 {
-"date": "2026-12-28",
+"date": "2026-12-29",
 "parts": {
 "C105251": {
 "stock": 37497,
@@ -8,49 +8,49 @@
 "mfr": "SN74LVC2G04DCKR"
 },
 "C105871": {
-"stock": 11906079,
-"price": 0.0016,
+"stock": 11875158,
+"price": 0.0029,
 "basic": false,
 "mfr": "RC0402FR-074K7L"
 },
 "C106232": {
-"stock": 14899664,
+"stock": 14862592,
 "price": 0.0022,
 "basic": false,
 "mfr": "RC0402FR-07100RL"
 },
 "C106235": {
-"stock": 4842691,
+"stock": 4837762,
 "price": 0.0038,
 "basic": false,
 "mfr": "RC0402FR-071KL"
 },
 "C107701": {
-"stock": 796211,
+"stock": 784687,
 "price": 0.0024,
 "basic": false,
 "mfr": "RC0603FR-0722RL"
 },
 "C114405": {
-"stock": 283178,
-"price": 0.0024,
+"stock": 282603,
+"price": 0.0034,
 "basic": false,
 "mfr": "CC0402KRX7R9BB153"
 },
 "C114624": {
-"stock": 1169531,
+"stock": 1116886,
 "price": 0.0052,
 "basic": false,
 "mfr": "RC0603FR-0749K9L"
 },
 "C114877": {
-"stock": 240121,
+"stock": 183909,
 "price": 0.0017,
 "basic": false,
 "mfr": "RC0402FR-07470RL"
 },
 "C114943": {
-"stock": 264601,
+"stock": 262165,
 "price": 0.0086,
 "basic": false,
 "mfr": "RC1206FR-0722RL"
@@ -62,19 +62,19 @@
 "mfr": "RT1206BRD07330KL"
 },
 "C137932": {
-"stock": 591662,
+"stock": 569767,
 "price": 0.0041,
 "basic": false,
 "mfr": "RC0402FR-0782KL"
 },
 "C137973": {
-"stock": 2431668,
-"price": 0.0011,
+"stock": 2428049,
+"price": 0.0029,
 "basic": false,
 "mfr": "RC0402FR-0747RL"
 },
 "C138044": {
-"stock": 797160,
+"stock": 786140,
 "price": 0.0027,
 "basic": false,
 "mfr": "RC0402FR-0718KL"
@@ -86,43 +86,43 @@
 "mfr": "RC0402FR-0712K7L"
 },
 "C138066": {
-"stock": 1835358,
+"stock": 1832694,
 "price": 0.0039,
 "basic": false,
 "mfr": "RC0402FR-0710RL"
 },
 "C14675": {
-"stock": 9337664,
+"stock": 9062056,
 "price": 0.0026,
 "basic": false,
 "mfr": "RC0603FR-07100KL"
 },
 "C1518207": {
-"stock": 70814,
+"stock": 70308,
 "price": 0.0315,
 "basic": false,
 "mfr": "GRM1555C1H332JE01D"
 },
 "C15195": {
-"stock": 4035603,
+"stock": 4505921,
 "price": 0.0041,
 "basic": true,
 "mfr": "CL05B103KB5NNNC"
 },
 "C1525": {
-"stock": 41448642,
+"stock": 39947016,
 "price": 0.0043,
 "basic": true,
 "mfr": "CL05B104KO5NNNC"
 },
 "C1591": {
-"stock": 1826866,
+"stock": 1769605,
 "price": 0.0084,
 "basic": false,
 "mfr": "CL10B104KB8NNNC"
 },
 "C16033": {
-"stock": 137340,
+"stock": 134855,
 "price": 0.01,
 "basic": false,
 "mfr": "CL10B222KB8NNNC"
@@ -134,16 +134,10 @@
 "mfr": "GRT31CC71E226ME13L"
 },
 "C206109": {
-"stock": 1498,
-"price": 0.9409,
+"stock": 1475,
+"price": 0.393,
 "basic": false,
 "mfr": "SN74LVC2G00DCUR"
-},
-"C2078731": {
-"stock": 272,
-"price": 0.1379,
-"basic": false,
-"mfr": "CRCW120647K0FKEAHP"
 },
 "C22383843": {
 "stock": 4,
@@ -153,7 +147,7 @@
 },
 "C273709": {
 "stock": 9900,
-"price": 0.0013,
+"price": 0.0021,
 "basic": false,
 "mfr": "RC0402FR-071K18L"
 },
@@ -165,60 +159,66 @@
 },
 "C2881832": {
 "stock": 733,
-"price": 0.6475,
+"price": 0.6406,
 "basic": false,
 "mfr": "X1321WR-2x12J-C40D18"
 },
 "C2959727": {
-"stock": 189664,
+"stock": 181521,
 "price": 0.1187,
 "basic": false,
 "mfr": "GRM188Z71A106KA73D"
 },
 "C307445": {
-"stock": 78876,
+"stock": 78091,
 "price": 0.0065,
 "basic": false,
 "mfr": "CL05C221JB5NNNC"
 },
 "C327251": {
-"stock": 965670,
+"stock": 980904,
 "price": 0.0034,
 "basic": false,
 "mfr": "RC0402FR-072R2L"
 },
 "C342700": {
-"stock": 8221,
-"price": 0.6311,
+"stock": 8186,
+"price": 0.2741,
 "basic": false,
 "mfr": "C3225X7T2W224KT000N"
 },
 "C342750": {
-"stock": 7407,
+"stock": 4403,
 "price": 0.2836,
 "basic": false,
 "mfr": "C3216X7T2E224KT000N"
 },
+"C3960492": {
+"stock": 8513,
+"price": 0.0761,
+"basic": false,
+"mfr": "CRCW1206100KFKEAHP"
+},
 "C398356": {
-"stock": 50242,
-"price": 0.1892,
+"stock": 49733,
+"price": 0.1703,
 "basic": false,
 "mfr": "TLV9062IDGKR"
 },
 "C417145": {
-"stock": 75880,
-"price": 0.1061,
+"stock": 75632,
+"price": 0.0893,
 "basic": false,
 "mfr": "GRM188C81E475KE11D"
 },
 "C42419921": {
 "stock": 8048,
-"price": 0.0179,
+"price": 0.0206,
 "basic": false,
 "mfr": "PZ254R-11-02P-A40"
 },
 "C440164": {
-"stock": 18934,
+"stock": 18782,
 "price": 0.0827,
 "basic": false,
 "mfr": "GRM1555C1H121FA01D"
@@ -248,7 +248,7 @@
 "mfr": "SI8271GB-IS"
 },
 "C528974": {
-"stock": 102360,
+"stock": 94544,
 "price": 0.0866,
 "basic": false,
 "mfr": "GRM155Z71A105KE01D"
@@ -260,7 +260,7 @@
 "mfr": "IPL60R065P7"
 },
 "C57424": {
-"stock": 2374,
+"stock": 2364,
 "price": 0.5967,
 "basic": false,
 "mfr": "TPS73033DBVR"
@@ -272,31 +272,31 @@
 "mfr": "UCC21520DWR"
 },
 "C60490": {
-"stock": 11659999,
+"stock": 11704169,
 "price": 0.0023,
 "basic": false,
 "mfr": "RC0402FR-0710KL"
 },
 "C64915": {
-"stock": 120880,
-"price": 0.0163,
+"stock": 120140,
+"price": 0.0162,
 "basic": false,
 "mfr": "S1M"
 },
 "C70464": {
-"stock": 21458,
+"stock": 79789,
 "price": 0.011,
 "basic": false,
 "mfr": "CL05C220JB5NNNC"
 },
 "C723637": {
-"stock": 86843,
-"price": 0.0358,
+"stock": 84547,
+"price": 0.0321,
 "basic": false,
 "mfr": "RT0603BRD0720KL"
 },
 "C84706": {
-"stock": 87561,
+"stock": 85781,
 "price": 0.0088,
 "basic": false,
 "mfr": "CL05C470JB5NNNC"
@@ -308,14 +308,14 @@
 "mfr": "RT0603BRD0745R3L"
 },
 "C861536": {
-"stock": 12889,
+"stock": 12321,
 "price": 0.0356,
 "basic": false,
 "mfr": "RT0603BRD076K65L"
 },
 "C907991": {
-"stock": 57644,
-"price": 0.3097,
+"stock": 60662,
+"price": 0.372,
 "basic": false,
 "mfr": "GRM21BZ71A226ME15L"
 },
@@ -326,19 +326,19 @@
 "mfr": "BAT54ALT1G"
 },
 "C95204": {
-"stock": 1641679,
+"stock": 1600566,
 "price": 0.033,
 "basic": false,
 "mfr": "RT0603BRD0710KL"
 },
 "C98195": {
-"stock": 165099,
+"stock": 162069,
 "price": 0.0525,
 "basic": false,
 "mfr": "CL21B475KAFNNNE"
 },
 "C98220": {
-"stock": 10302698,
+"stock": 9737982,
 "price": 0.0033,
 "basic": false,
 "mfr": "RC0603FR-0710KL"

@@ -3,6 +3,7 @@
 
 Mains 230 V -> R27 47R -> DB1 -> 328 uF, inductor from line to the leg's switch node, all six GaN FETs off (reverse
 conduction = 1.7 V diode, Coss 160 pF, 10 Mohm). Cases: EPC91107 divider alone, and with TVS clamps across the FETs.
+The other studies may add to a case: resistor across every FET, series=1 (R316 and R326 in series across CF2, not joined to SW), R27, bus capacitance.
 """
 import subprocess, sys, os, tempfile
 import numpy as np
@@ -10,13 +11,13 @@ from concurrent.futures import ThreadPoolExecutor
 
 NETLIST = """* fc pfc precharge {name}
 Vac l0 n SIN(0 {vpk} 50 0 0 {phase})
-R27 l0 l 47
+R27 l0 l {r27}
 Cx l n 1u
 Dp1 l dc dbr
 Dp2 0 l dbr
 Dp3 n dc dbr
 Dp4 0 n dbr
-Cbus dc 0 328u IC=0
+Cbus dc 0 {cbus} IC=0
 Rload dc 0 40k
 Ls l sw 33u
 Rls sw swx 0.05
@@ -54,11 +55,14 @@ def run(case):
             f.append(f"Rm{s} {s} 0 990k")                       # measuring inputs
         if q in clamp:
             f += [f"VT{q} {d} {d}{q} 0", f"DT{q} {s} {d}{q} dtvs"]
+    if len(case) > 8 and case[8]:
+        f = [x for x in f if not x.startswith(("RQ3H", "RQ3L"))] + [f"RQ3H c2p bal3 {rsw}", f"RQ3L bal3 c2n {rsw}"]
+    r27, cbus = case[9:11] if len(case) > 9 else (47, "328u")
     itvs = "i(vtq1l)" if "Q1L" in clamp else "v(dc)*0"
     k = 1e6 if rsw else k
     with tempfile.TemporaryDirectory() as t:
         out = os.path.join(t, "o.txt"); cir = os.path.join(t, "c.cir")
-        open(cir, "w").write(NETLIST.format(name=name, fets="\n".join(f), itvs=itvs, cf=cf, phase=phase, vpk=vpk, bv=bv,
+        open(cir, "w").write(NETLIST.format(name=name, fets="\n".join(f), itvs=itvs, cf=cf, r27=r27, cbus=cbus, phase=phase, vpk=vpk, bv=bv,
                                             r33=32.4e3*k, r30=36e3*k, r31=133e3*k, r32=105e3*k, r36=91e3*k,
                                             tstop=0.8, out=out))
         r = subprocess.run(["ngspice", "-b", cir], capture_output=True, text=True, timeout=55)
