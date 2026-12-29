@@ -12,7 +12,7 @@ does not change, the design values of:
 | L1 / L2 PFC chokes | bought ready-wound (AliExpress sendust toroids); NEXT_REVISION.md 5.2, review 05 A7 |
 
 If a number here disagrees with the design document, the design document is the source; fix this guide.
-Written 2026-12-08; TR2 rewind (3.5) added 2026-12-28. Board pin numbers are those of the 5.2 footprints.
+Written 2026-12-08; TR2 rewind (3.5) added 2026-12-28, TR3 border tape build (2.2 a) 2026-12-29. Board pin numbers are those of the 5.2 footprints.
 
 ---
 
@@ -189,9 +189,9 @@ Simulated values (EEL19_DESIGN.md 14.6–14.8, ICE5AR0680AG):
 ### 2.2 Winding
 
 - Core EC42/15 PC40, two-chamber bobbin (chamber 1 10.4 mm wide, pins 1–8; chamber 2 12.4 mm, pins 9–16;
-  5 mm divider).
+  5 mm divider: two walls with an open groove between them, photo of the owner's bobbin 2026-12-29).
 - **Primary, chamber 1**: 20 T litz 135 × 0.071 (served), 7 turns per layer, 3 layers.
-- **Secondary, chamber 2**: 21 T **reinforced (TIW-jacket) litz** 135 × 0.071, OD ≤ 1.6 mm, ≥ 155 °C, IEC 62368-1
+- **Secondary, chamber 2** (served litz instead: see 2.2 a): 21 T **reinforced (TIW-jacket) litz** 135 × 0.071, OD ≤ 1.6 mm, ≥ 155 °C, IEC 62368-1
   Annex J (e.g. Elektrisola EFOLIT, NEWind, Rubadue TCA3), 7 turns per layer, 3 layers. Above 1.75 mm OD 7 turns
   no longer fit: use 120 × 0.071 strands or a thinner jacket.
 - Both windings in the **same direction, starting at the tube** (the start = dot). Keep each layer tight
@@ -216,6 +216,33 @@ and so is the bare mechanical pin 16, which stands in the secondary copper area 
 ISO_GND planes) and counts as secondary. Measure the path from the core to each of the three; it needs ≥ 11.1 mm creepage and ≥ 4.0 mm clearance, otherwise wrap that end plate in **3 layers of
 polyester tape** or fit an insulating core cap.
 
+### 2.2 a Secondary in served litz with border tape
+
+For a secondary without a triple-insulated jacket. Border tape = dedicated thick transformer margin tape. Turns, pins,
+dots, primary, gap and targets stay as above.
+
+- **Border tape 3 mm wide in chamber 2, against the outer (pin side) flange**, built up to the height of the winding
+  (≈ 4 mm). None at the divider: the groove already makes that path long enough, and tape there would raise the leakage.
+- **Secondary**: 21 T served litz 135 × 0.071 (OD ≤ 1.29 mm), 7 + 7 + 7, tight against the divider. This needs **≥ 9.1 mm
+  free width** between divider and tape: measure before winding. With less, 6 turns per layer in 4 layers still fit.
+- **Cover tape**: ≥ 3 layers of polyester tape over each winding, over the full chamber width and over the border tape.
+- **Sleeve the secondary leads** where they cross the border tape on the way to pins 11 and 13.
+- **Insulate the core (required)**: 3 layers of polyester tape on every core part that faces the secondary or its pins
+  (outer legs, end plate), or an insulating core cap. Then hipot as in 2.1.
+
+| Build (model, `simulation/dab/border_tape.py`) | Build height incl. tape (of 6.1 mm) | Lsc | Phase at 400 W |
+|---|---|---|---|
+| **3 mm tape at the outer flange, 20 : 21** | 4.0 mm | **40 µH** | 23° |
+| 3.5 mm tape at the outer flange (4 layers of 6) | 5.3 mm | 37 µH | 21° |
+| 3 mm tape at the divider, 20 : 21 | 4.0 mm | 49 µH | 30° |
+| TIW secondary (OD 1.55) with 3 mm tape | 6.4 mm, **does not fit** | – | – |
+
+| Path (reinforced: 11.1 mm creepage, 4.0 mm clearance) | Length | |
+|---|---|---|
+| primary ↔ secondary over the divider, down into the groove and up again | ≈ 16 mm (groove depth ≈ 3.5 mm at its ribs, read from a photo: **measure**) | passes |
+| secondary ↔ core over the outer flange | ≈ 3 + 2 + 1 = 6 mm | too short: core insulation |
+| secondary ↔ outer leg of the core, through air | ≈ 2.3 mm | too short: core insulation |
+
 ### 2.3 Measure and tune before gapping
 
 1. Lm (ungapped): ≈ 1.55 mH, wide tolerance (PC40 µi, lapped faces). Only a sanity check.
@@ -225,7 +252,7 @@ polyester tape** or fit an insulating core cap.
 |---|---|
 | in 37–53 µH | keep |
 | outside, by more than ≈ 8 % per turn pair | turns: N′ = N · √(L_target / L_measured), then Ns = round(1.04…1.05 · N′); one turn pair ≈ 8 % |
-| a little low | move both windings to the flanges (+18–21 %), spread the turns over the chamber width (+7 %), or a tape spacer of a few mm at the divider side of each chamber |
+| a little low | move both windings to the flanges (+18–21 %), spread the turns over the chamber width (+7 %), or a tape spacer of a few mm at the divider side of each chamber (2.2 a: only this one, 3 mm at the secondary gives ≈ +9 µH if the turns still fit) |
 | a little high | the reverse: windings tight against the divider, layers compact |
 
 ### 2.4 Gap and on-board tuning

@@ -485,6 +485,20 @@ than the 6.1 mm available). In that case use 120 × 0.071 strands or a thinner t
    the first samples (extinction ≥ 1.5 × 778 V ≈ 1.2 kVpk). Extruded TIW litz is typically
    PD-free well above that; taped constructions should state it.
 
+### 8.0 Served litz with border tape (added 2026-12-29)
+
+The owner's bobbin has **two divider walls with an open groove between them**, not the solid 5 mm divider assumed
+above. The creepage path runs down into the groove (≈ 3.5 mm deep at its ribs, read from a photo, to be measured):
+2.1 + 5.0 + 2.1 + 2 × 3.5 ≈ **16 mm**, so the first row of the table above passes 11.1 mm with served litz. The two rows to
+the core still fail: with 3 mm border tape at the outer flange of chamber 2 the path over that flange is ≈ 6 mm, and the air
+gap to the outer leg stays ≈ 2.3 mm. **Served litz on both windings is therefore possible only with an insulated core** (3
+layers of polyester tape on the parts facing the secondary and its pins, or a core cap). The TIW litz stays the alternative
+that needs no border tape.
+
+Model (`python3 border_tape.py`), 20 : 21, 135 × 0.071: tape at the outer flange 39.5 µH, 22.8° at 400 W,
+i.e. unchanged; tape at the divider 48.9 µH, 29.5° (19 : 20: 43.8 µH). 3.5 mm of tape leaves 6 turns per layer: 4 layers, 5.3 mm,
+37.3 µH. TIW litz of 1.55 mm OD does not fit beside 3 mm of tape. Winding instructions: `kicad_next/WINDING_GUIDE.md` 2.2 a.
+
 ### 8.1 Vacuum impregnation (optional add-on)
 
 Vacuum (or vacuum-pressure) impregnation with a transformer varnish or resin, such as a polyester
@@ -512,5 +526,6 @@ while the leakage does not change.
 | `fd_leakage.py` | axisymmetric FD leakage, pot / rod / ER combination (`python3 fd_leakage.py` runs a grid-convergence self-test) |
 | `dab_wave.py` | exact steady-state DAB waveforms, phase for P, ZVS edge currents (`python3 dab_wave.py` runs a check against the textbook power formula) |
 | `run_dab.py` | sweep, knobs, recommended options with gap / ZVS, baseline, MAS export; `--tiw`: option B with the TIW-litz secondary (section 8) |
+| `border_tape.py` | option B with border tape in the 12.4 mm chamber: fit, leakage, phase (section 8.0) |
 | `dab_spice.py`, `DAB_SIMULATION.md` | ngspice switching model of the whole DAB with this transformer: ZVS, dead time, gap / Lm, shunt, start-up. **It recommends Lm ≈ 200 µH (≈ 0.68 mm centre gap) rather than the 300 µH of section 4, for tolerance against bus-voltage mismatch at light load** |
 | `mas/tr3_dab_*.json` | MAS of the recommended options (and `tr3_dab_B_42uH_TIW.json`, section 8), gapped (inputs: 400 W operating point; magnetic; outputs: L matrix, losses) |
