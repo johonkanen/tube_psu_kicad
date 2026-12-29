@@ -3,7 +3,7 @@
 
     python3 tools/pfc/gen_symbols.py [--check]
 
-Pin numbers are from the data sheets: UCC33420 SLUSFK1E table 5-1, Si8271 table 1, ACS733 terminal list, EPC2019 land pattern
+Pin numbers are from the data sheets: UCC33420 SLUSFK1E table 5-1, Si8271 table 1, ACS733 terminal list (ACS37035 is the same), EPC2019 land pattern
 (1 gate, 3 5 drain, 2 4 6 source, 7 substrate = source), IPL60R065P7 (1 gate, 2 driver source, 3 4 source, 5 drain).
 Ground pins of floating driver outputs are passive, so that ERC does not ask for GND there."""
 import os
@@ -74,7 +74,7 @@ def build():
              (10, "OUTB", OUT), (9, "VSSB", PI)], desc="Isolated dual gate driver, SOIC-16W"),
         stack(stack(stack(stack(box("ACS733", "U", [(1, "IP+", PAS), None, None, (5, "IP-", PAS)],
                                     [(16, "VCC", PI), (12, "VIOUT", OUT), (14, "VOC", IN), (13, "FAULT", OC), (11, "PROG", PAS), (9, "GND", PI)],
-                                    desc="Isolated current sensor 66 mV/A, 1 MHz, SOIC-16W"),
+                                    desc="Isolated current sensor 66 mV/A, 1 MHz, SOIC-16W; or ACS37035 with the same pins"),
                                 1, [2, 3, 4]), 5, [6, 7, 8]), 16, [15]), 9, [10]),
     ]
     left, right = header(range(1, 25))

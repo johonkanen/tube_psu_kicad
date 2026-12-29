@@ -939,6 +939,14 @@
       },
       {
         "netclass": "sig",
+        "pattern": "VIOUT"
+      },
+      {
+        "netclass": "sig",
+        "pattern": "VSENS"
+      },
+      {
+        "netclass": "sig",
         "pattern": "VTH"
       },
       {

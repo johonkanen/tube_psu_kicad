@@ -25,6 +25,8 @@ sys.dont_write_bytecode = True
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "tools", "next"))
 import jlc_fab as J  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "tools", "pfc"))
+from parts import SENSOR_5V  # noqa: E402
 
 NAME = "pfc_plugin"
 PCB = os.path.join(ROOT, "kicad_pfc", NAME + ".kicad_pcb")
@@ -34,9 +36,10 @@ OUT = os.path.join(ROOT, "kicad_pfc", "fab")
 STOCK = os.path.join(OUT, "stock.json")
 BOARDS = 5
 BY_HAND = {"J1", "J2", "J3", "J4", "J5", "L1"}
-UNFITTED = {"D1", "D2", "R1", "R2", "R3", "C11", "C12", "C13"}
+UNFITTED = {"D1", "D2", "R1", "R2", "R3", "C11", "C12", "C13", "R8", "R10"}
 BOARD_ONLY = {"H1", "H2"}
 SUPPLIED = {"PS11": "UCC33420RAQR", "PS21": "UCC33420RAQR", "PS22": "UCC33420RAQR", "PS31": "UCC33420RAQR", "PS32": "UCC33420RAQR"}
+SENSOR_NAME = SENSOR_5V["U1"][2]
 
 # Rotation corrections missing in the 5.2 table (its generic entries come second). Source: the same cpl_rotations_db.csv
 # of JLCKicadTools; "none" = not in the table, nothing known.
@@ -250,10 +253,12 @@ def generate(out, stock):
             if len(fl) != 2 or math.hypot(sum(q[0] for q in fl) / 2 - float(x), sum(q[1] for q in fl) / 2 - float(y)) > 0.002:
                 bad.append(f"{ref}: CPL position is not on its Gerber pads")
             chips += 1
-    with open(os.path.join(out, NAME + "_cpl.csv"), "w", newline="") as fh:
-        w = csv.writer(fh)
-        w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
-        w.writerows(cpl)
+    def write_cpl(name, rows):
+        with open(os.path.join(out, NAME + name), "w", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
+            w.writerows(rows)
+    write_cpl("_cpl.csv", cpl)
     lines = collections.defaultdict(list)
     for ref in place:
         lines[parts[ref]["lcsc"] or SUPPLIED[ref]].append(ref)
@@ -264,6 +269,27 @@ def generate(out, stock):
             if len({(parts[r]["mpn"], parts[r]["footprint"]) for r in refs}) != 1:
                 bad.append(f"{key}: different part or footprint within one line: {refs}")
             w.writerow([parts[refs[0]]["mpn"], ",".join(refs), parts[refs[0]]["footprint"].split(":")[1], parts[refs[0]]["lcsc"]])
+    # the same board with the 5 V sensor
+    p5 = {r: (parts[r]["mpn"], parts[r]["footprint"].split(":")[1], parts[r]["lcsc"]) for r in place}
+    c5 = {c[0]: c for c in cpl}
+    for ref, new in SENSOR_5V.items():
+        if new is None:
+            del p5[ref], c5[ref]
+            continue
+        p5[ref] = (new[2], parts[ref]["footprint"].split(":")[1], new[1])
+        if ref not in c5:
+            f = fps[ref]
+            c5[ref] = (ref, J.fmt(f["x"]), J.fmt(-f["y"]), "Bottom" if f["bottom"] else "Top", J.fmt(J.cpl_rotation(f["rot"], f["bottom"], rotation(f["fpid"], new[1])[0]) % 360))
+    lines5 = collections.defaultdict(list)
+    for ref in sorted(p5, key=J.refkey):
+        lines5[p5[ref]].append(ref)
+    with open(os.path.join(out, NAME + "_bom_5V_sensor.csv"), "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["Comment", "Designator", "Footprint", "LCSC Part #"])
+        w.writerows([m, ",".join(refs), f, l] for (m, f, l), refs in lines5.items())
+    write_cpl("_cpl_5V_sensor.csv", [c5[r] for r in sorted(c5, key=J.refkey)])
+    if set(p5) != set(c5) or len(p5) != len(place) + 1:
+        bad.append("5 V sensor: BOM and CPL differ")
 
     # ---- rotation check list
     rows, small = [], 0
@@ -343,6 +369,8 @@ Written by `python3 tools/pfc/fab.py` from `kicad_pfc/pfc_plugin.kicad_pcb` and 
 | Assembly, BOM | `{NAME}_bom.csv` ({len(lines)} lines) |
 | Assembly, placement | `{NAME}_cpl.csv` ({len(cpl)} parts: top {n_side['Top']}, bottom {n_side['Bottom']}) |
 
+**With the 5 V current sensor** upload `{NAME}_bom_5V_sensor.csv` and `{NAME}_cpl_5V_sensor.csv` instead, always both, and take the text "Do not place" from the section on the sensor below. The Gerbers are the same.
+
 Then go through `ROTATION_CHECK.md` in the preview. The drawings `{NAME}-assembly_top.pdf` and `-assembly_bottom.pdf` show where each part is.
 
 ## Choose on the order page
@@ -374,10 +402,20 @@ Remark for the assembly:
 ## Parts to arrange before ordering
 
 - **UCC33420RAQR, {len(SUPPLIED)} per board** (PS11 PS21 PS22 PS31 PS32): not in JLC's stock. The BOM line has no JLC number. Get them into your JLC parts library first (their global sourcing, or send your own) and choose them on the BOM page.
+- **Current sensor U1, 1 per board:** ACS733KLATR-20AB-T (C22383843, 3.3 V, the files without a suffix) or, if that cannot be had, {SENSOR_NAME} (5 V, the files `_5V_sensor`). See the next section.
 """
     if stock:
         readme += f"- Stock on {stock['date']}, short for two orders of {BOARDS} boards: " + ("; ".join(short) if short else "nothing") + ".\n"
         readme += f"- JLC parts per board about ${cost:.0f} without the UCC33420, inductor, connectors, assembly and part-loading fees ({n_ext} of the lines are extended parts).\n"
+    readme += f"""
+## The two current sensors
+
+{J.md_table(['Part', 'ACS733KLATR-20AB-T (3.3 V)', SENSOR_NAME + ' (5 V)'], [(r, parts[r]['value'] if parts[r]['status'] != 'dnp' else 'not fitted', x[0] if x else 'not fitted') for r, x in SENSOR_5V.items()])}
+
+- **Never fit R7 and R8 together:** they would connect 5 V to 3.3 V.
+- With the 5 V sensor the remark for the assembly must say: "Do not place: {' '.join(sorted(BY_HAND | (UNFITTED - set(SENSOR_5V)) | {'R7'}, key=J.refkey))}."
+- The scale is the same (66 mV/A, 1.65 V at 0 A). The current limit is 6 A instead of 7 A, because the 5 V sensor answers later (0.45 µs instead of 0.2 µs).
+"""
     readme += f"""
 ## Fitted by hand
 

@@ -1260,7 +1260,7 @@
 					)
 				)
 			)
-			(property "Description" "Isolated current sensor 66 mV/A, 1 MHz, SOIC-16W"
+			(property "Description" "Isolated current sensor 66 mV/A, 1 MHz, SOIC-16W; or ACS37035 with the same pins"
 				(at 0 0 0)
 				(hide yes)
 				(effects
@@ -1870,6 +1870,145 @@
 				)
 			)
 			(symbol "+3V3_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "pfc_plugin:5V"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "5V"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol for net \"5V\" (IPC net name)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "5V_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "5V_1_1"
 				(pin power_in line
 					(at 0 0 90)
 					(length 0)
@@ -6286,7 +6425,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Isolated current sensor 66 mV/A, 1 MHz, SOIC-16W"
+		(property "Description" "Isolated current sensor 66 mV/A, 1 MHz, SOIC-16W; or ACS37035 with the same pins"
 			(at 88.9 119.38 0)
 			(effects
 				(font
@@ -6605,68 +6744,25 @@
 		)
 		(uuid "b1920ea6-3310-551b-bae4-66c72c9659eb")
 	)
-	(symbol
-		(lib_id "pfc_plugin:+3V3")
-		(at 106.68 101.6 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "29e7dfcf-4571-54e2-b89b-3873199bc380")
-		(property "Reference" "#PWR004"
-			(at 106.68 105.41 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
+	(global_label "VSENS"
+		(shape passive)
+		(at 106.68 101.6 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left)
 		)
-		(property "Value" "+3V3"
-			(at 106.68 98.044 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
+		(uuid "24ca11cf-7322-5a8e-b2e2-136261764507")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 106.68 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 106.68 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol for net \"+3V3\" (IPC net name)"
-			(at 106.68 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "27b4ee3a-3f88-5d95-bedf-3124ae5e90d1")
-		)
-		(instances
-			(project "pfc_plugin"
-				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/ea21fa3f-4daf-531c-bb82-66665d9a9d5b"
-					(reference "#PWR004")
-					(unit 1)
-				)
 			)
 		)
 	)
@@ -6678,7 +6774,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "24ca11cf-7322-5a8e-b2e2-136261764507")
+		(uuid "caebb584-159c-5a3f-ae60-3d97e9e81547")
 	)
 	(symbol
 		(lib_id "pfc_plugin:C")
@@ -6773,8 +6869,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "eee19b22-8701-5489-98b2-e243fbf97ee6")
-		(property "Reference" "#PWR005"
+		(uuid "29e7dfcf-4571-54e2-b89b-3873199bc380")
+		(property "Reference" "#PWR004"
 			(at 116.84 115.57 0)
 			(effects
 				(font
@@ -6819,12 +6915,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "045f391f-b459-57e6-a795-f341c3c307b4")
+			(uuid "27b4ee3a-3f88-5d95-bedf-3124ae5e90d1")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/ea21fa3f-4daf-531c-bb82-66665d9a9d5b"
-					(reference "#PWR005")
+					(reference "#PWR004")
 					(unit 1)
 				)
 			)
@@ -6834,7 +6930,7 @@
 		(at 106.68 101.6)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "caebb584-159c-5a3f-ae60-3d97e9e81547")
+		(uuid "0b51bbd1-3f86-55b1-9897-a972e07b584d")
 	)
 	(wire
 		(pts
@@ -6844,9 +6940,9 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0b51bbd1-3f86-55b1-9897-a972e07b584d")
+		(uuid "ea348152-eb54-55c2-80d2-c8bc8e3890cb")
 	)
-	(global_label "IL_S"
+	(global_label "VIOUT"
 		(shape passive)
 		(at 102.87 114.3 0)
 		(fields_autoplaced yes)
@@ -6856,7 +6952,7 @@
 			)
 			(justify left)
 		)
-		(uuid "ea348152-eb54-55c2-80d2-c8bc8e3890cb")
+		(uuid "feb8b8e1-cb98-5a42-8aeb-cca23302d52a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 102.87 114.3 0)
 			(effects
@@ -6953,68 +7049,25 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "pfc_plugin:+3V3")
-		(at 137.16 106.68 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "dc00d26e-0702-5c1e-981a-0c22f62b1902")
-		(property "Reference" "#PWR006"
-			(at 137.16 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
+	(global_label "VSENS"
+		(shape passive)
+		(at 137.16 106.68 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left)
 		)
-		(property "Value" "+3V3"
-			(at 137.16 103.124 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
+		(uuid "fd7c4ba7-7dda-50c6-856b-9b29ba77cde9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 137.16 106.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 137.16 106.68 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol for net \"+3V3\" (IPC net name)"
-			(at 137.16 106.68 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "80f17f0a-0eb2-5d68-82b1-12169e5563fa")
-		)
-		(instances
-			(project "pfc_plugin"
-				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/ea21fa3f-4daf-531c-bb82-66665d9a9d5b"
-					(reference "#PWR006")
-					(unit 1)
-				)
 			)
 		)
 	)
@@ -7026,7 +7079,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "feb8b8e1-cb98-5a42-8aeb-cca23302d52a")
+		(uuid "7f51e97e-9cc1-59df-a4ff-2d458c794cfb")
 	)
 	(wire
 		(pts
@@ -7036,7 +7089,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fd7c4ba7-7dda-50c6-856b-9b29ba77cde9")
+		(uuid "a431e88e-06c3-5ad9-ae06-cf2d25afc5bd")
 	)
 	(symbol
 		(lib_id "pfc_plugin:R")
@@ -7131,8 +7184,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "aad07e66-a14c-549e-88fd-9e9ed183df6d")
-		(property "Reference" "#PWR007"
+		(uuid "eee19b22-8701-5489-98b2-e243fbf97ee6")
+		(property "Reference" "#PWR005"
 			(at 137.16 130.81 0)
 			(effects
 				(font
@@ -7177,12 +7230,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "4be415ef-e72b-55fe-a70b-d391dfb3325f")
+			(uuid "045f391f-b459-57e6-a795-f341c3c307b4")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/ea21fa3f-4daf-531c-bb82-66665d9a9d5b"
-					(reference "#PWR007")
+					(reference "#PWR005")
 					(unit 1)
 				)
 			)
@@ -7192,7 +7245,7 @@
 		(at 137.16 116.84)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "7f51e97e-9cc1-59df-a4ff-2d458c794cfb")
+		(uuid "3f5d8850-a2cb-535e-bf45-bfddf25c4474")
 	)
 	(wire
 		(pts
@@ -7202,7 +7255,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a431e88e-06c3-5ad9-ae06-cf2d25afc5bd")
+		(uuid "f64819cb-428e-5b15-a87f-edf7429175ab")
 	)
 	(global_label "nFAULT"
 		(shape passive)
@@ -7214,7 +7267,7 @@
 			)
 			(justify left)
 		)
-		(uuid "3f5d8850-a2cb-535e-bf45-bfddf25c4474")
+		(uuid "abf5e48e-9da6-5f76-999a-de1e4db3d80c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 102.87 119.38 0)
 			(effects
@@ -7234,7 +7287,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f64819cb-428e-5b15-a87f-edf7429175ab")
+		(uuid "8ad70572-9cdd-5dc1-9ce4-1253099de4ed")
 	)
 	(wire
 		(pts
@@ -7244,7 +7297,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "abf5e48e-9da6-5f76-999a-de1e4db3d80c")
+		(uuid "9062e593-dcfd-57a4-bfd0-87b1aee4d449")
 	)
 	(wire
 		(pts
@@ -7254,13 +7307,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8ad70572-9cdd-5dc1-9ce4-1253099de4ed")
+		(uuid "68add0e7-8265-574c-ad43-1caa455e95e3")
 	)
 	(junction
 		(at 101.6 124.46)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "9062e593-dcfd-57a4-bfd0-87b1aee4d449")
+		(uuid "eb0758b2-08dc-53a8-8f5d-4e4263bf53e9")
 	)
 	(symbol
 		(lib_id "pfc_plugin:GND")
@@ -7270,8 +7323,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "2b8626d6-7614-54cc-ba06-fa1242e67a81")
-		(property "Reference" "#PWR008"
+		(uuid "dc00d26e-0702-5c1e-981a-0c22f62b1902")
+		(property "Reference" "#PWR006"
 			(at 101.6 130.81 0)
 			(effects
 				(font
@@ -7316,14 +7369,131 @@
 			)
 		)
 		(pin "1"
-			(uuid "3b1b4229-ce1f-58c3-948e-8493462742e2")
+			(uuid "80f17f0a-0eb2-5d68-82b1-12169e5563fa")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/ea21fa3f-4daf-531c-bb82-66665d9a9d5b"
-					(reference "#PWR008")
+					(reference "#PWR006")
 					(unit 1)
 				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "pfc_plugin:R")
+		(at 40.64 172.72 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "70a6dfd6-d042-51d8-a88c-51e61a5816f7")
+		(property "Reference" "R9"
+			(at 40.64 168.91 270)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0R"
+			(at 40.64 170.69 270)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 40.64 174.498 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 40.64 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 40.64 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0402JR-070RL"
+			(at 40.64 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C60485"
+			(at 40.64 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5a496cdd-05ec-5f4e-bc56-94898d435787")
+		)
+		(pin "2"
+			(uuid "093db132-b467-5bf7-96e6-1fb2b6f13465")
+		)
+		(instances
+			(project "pfc_plugin"
+				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/ea21fa3f-4daf-531c-bb82-66665d9a9d5b"
+					(reference "R9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 30.48 172.72) (xy 36.83 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3c5de058-49f2-5a03-9d29-2a940c12ce70")
+	)
+	(global_label "VIOUT"
+		(shape passive)
+		(at 30.48 172.72 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "042dfcc6-fde8-5612-b932-b0441b01de47")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 30.48 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
 			)
 		)
 	)
@@ -7414,32 +7584,195 @@
 	)
 	(wire
 		(pts
-			(xy 60.96 172.72) (xy 72.39 172.72)
+			(xy 44.45 172.72) (xy 72.39 172.72)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "68add0e7-8265-574c-ad43-1caa455e95e3")
+		(uuid "5adc3564-65fa-5559-8354-1f3250a902c3")
+	)
+	(symbol
+		(lib_id "pfc_plugin:R")
+		(at 53.34 176.53 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp yes)
+		(uuid "cbc1288c-8887-5cf9-9bbd-7de580516422")
+		(property "Reference" "R10"
+			(at 57.53 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "6.81k"
+			(at 58.63 177.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 51.562 176.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 53.34 176.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 53.34 176.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0402FR-076K81L"
+			(at 53.34 176.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C137945"
+			(at 53.34 176.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3f43fdab-e1f9-59bd-9c0b-a59acd25e087")
+		)
+		(pin "2"
+			(uuid "9231184b-e09f-5745-8d0f-8ed7f7481d1e")
+		)
+		(instances
+			(project "pfc_plugin"
+				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/ea21fa3f-4daf-531c-bb82-66665d9a9d5b"
+					(reference "R10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "pfc_plugin:GND")
+		(at 53.34 180.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "aad07e66-a14c-549e-88fd-9e9ed183df6d")
+		(property "Reference" "#PWR007"
+			(at 53.34 186.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 53.34 184.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 53.34 180.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 53.34 180.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol for net \"GND\" (IPC net name)"
+			(at 53.34 180.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "4be415ef-e72b-55fe-a70b-d391dfb3325f")
+		)
+		(instances
+			(project "pfc_plugin"
+				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/ea21fa3f-4daf-531c-bb82-66665d9a9d5b"
+					(reference "#PWR007")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 53.34 172.72)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "fabc08de-c5b6-5fab-96f3-909c5e35581c")
+	)
+	(junction
+		(at 63.5 172.72)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0ca8f360-85ae-5450-a92b-ec8e18254588")
 	)
 	(global_label "IL_S"
 		(shape passive)
-		(at 60.96 172.72 180)
+		(at 63.5 172.72 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
-		(uuid "eb0758b2-08dc-53a8-8f5d-4e4263bf53e9")
+		(uuid "92f7a33c-6f87-5476-8acb-a31d04a78e77")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 60.96 172.72 0)
+			(at 63.5 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 				(hide yes)
 			)
 		)
@@ -7452,7 +7785,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3c5de058-49f2-5a03-9d29-2a940c12ce70")
+		(uuid "6cff0c9c-8360-5bfc-9356-e380e685ecc9")
 	)
 	(global_label "PFC_IL_MEAS"
 		(shape passive)
@@ -7464,7 +7797,7 @@
 			)
 			(justify left)
 		)
-		(uuid "042dfcc6-fde8-5612-b932-b0441b01de47")
+		(uuid "06e2dcdb-2ad5-5b42-a671-e3aaf3a61fce")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 101.6 172.72 0)
 			(effects
@@ -7569,8 +7902,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "29005417-ce59-54fa-9d06-20644544a049")
-		(property "Reference" "#PWR009"
+		(uuid "2b8626d6-7614-54cc-ba06-fa1242e67a81")
+		(property "Reference" "#PWR008"
 			(at 88.9 186.69 0)
 			(effects
 				(font
@@ -7615,6 +7948,172 @@
 			)
 		)
 		(pin "1"
+			(uuid "3b1b4229-ce1f-58c3-948e-8493462742e2")
+		)
+		(instances
+			(project "pfc_plugin"
+				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/ea21fa3f-4daf-531c-bb82-66665d9a9d5b"
+					(reference "#PWR008")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 88.9 172.72)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "570c291d-66e4-50e3-9c41-e2c037269c63")
+	)
+	(symbol
+		(lib_id "pfc_plugin:R")
+		(at 134.62 165.1 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ba64d533-4b68-5de5-959f-b8fd3cc10e36")
+		(property "Reference" "R7"
+			(at 134.62 161.29 270)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0R"
+			(at 134.62 163.07 270)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 134.62 166.878 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 134.62 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0402JR-070RL"
+			(at 134.62 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C60485"
+			(at 134.62 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e4cc03e7-fc5b-5aaf-91b8-dfa5065cf28c")
+		)
+		(pin "2"
+			(uuid "71fcd414-dec9-5ee8-893c-3935658269d9")
+		)
+		(instances
+			(project "pfc_plugin"
+				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/ea21fa3f-4daf-531c-bb82-66665d9a9d5b"
+					(reference "R7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 124.46 165.1) (xy 130.81 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "81e9d801-6142-5712-9374-dae4591be779")
+	)
+	(symbol
+		(lib_id "pfc_plugin:+3V3")
+		(at 124.46 165.1 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "29005417-ce59-54fa-9d06-20644544a049")
+		(property "Reference" "#PWR009"
+			(at 124.46 168.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 124.46 161.544 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 124.46 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 124.46 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol for net \"+3V3\" (IPC net name)"
+			(at 124.46 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
 			(uuid "17f4b6dd-01c0-5757-9f80-c83a28d3ae90")
 		)
 		(instances
@@ -7626,11 +8125,299 @@
 			)
 		)
 	)
+	(wire
+		(pts
+			(xy 138.43 165.1) (xy 147.32 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "05485654-327b-5a94-8d09-5b2fff9d6080")
+	)
+	(symbol
+		(lib_id "pfc_plugin:R")
+		(at 134.62 180.34 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp yes)
+		(uuid "721c9c0a-0895-5586-9db2-67309827bfc5")
+		(property "Reference" "R8"
+			(at 134.62 176.53 270)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0R"
+			(at 134.62 178.31 270)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 134.62 182.118 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 180.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 134.62 180.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0402JR-070RL"
+			(at 134.62 180.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C60485"
+			(at 134.62 180.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5386c2f1-e2db-56ba-a36c-e4de5e34fecb")
+		)
+		(pin "2"
+			(uuid "b68f34ca-73b7-5990-8cc8-f5a430a07b9e")
+		)
+		(instances
+			(project "pfc_plugin"
+				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/ea21fa3f-4daf-531c-bb82-66665d9a9d5b"
+					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 124.46 180.34) (xy 130.81 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e5e3429c-8329-5ae7-b98c-d718b0cfcf90")
+	)
+	(symbol
+		(lib_id "pfc_plugin:5V")
+		(at 124.46 180.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "27a3b08d-1f84-573a-a2c3-e35a1385e3b7")
+		(property "Reference" "#PWR010"
+			(at 124.46 184.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "5V"
+			(at 124.46 176.784 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 124.46 180.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 124.46 180.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol for net \"5V\" (IPC net name)"
+			(at 124.46 180.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "fd5e7325-a636-5858-921b-5e021570a361")
+		)
+		(instances
+			(project "pfc_plugin"
+				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/ea21fa3f-4daf-531c-bb82-66665d9a9d5b"
+					(reference "#PWR010")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 138.43 180.34) (xy 147.32 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b5c40ee8-6ba7-588d-bbcf-5bad120d034a")
+	)
+	(wire
+		(pts
+			(xy 147.32 165.1) (xy 147.32 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "36ccab8d-cfd9-5412-b4ed-7b8ac3b44d1b")
+	)
+	(wire
+		(pts
+			(xy 147.32 172.72) (xy 154.94 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3a3746d2-c0f8-530c-8f4d-ce961f6020b8")
+	)
 	(junction
-		(at 88.9 172.72)
+		(at 147.32 172.72)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "5adc3564-65fa-5559-8354-1f3250a902c3")
+		(uuid "afeec322-3dd6-52a1-ae0f-0c51b813abe9")
+	)
+	(global_label "VSENS"
+		(shape passive)
+		(at 154.94 172.72 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1fc437ef-4142-52d0-a37f-d0e89be2900f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 154.94 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "pfc_plugin:PWR_FLAG")
+		(at 147.32 165.1 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d2d6fc1d-c3f7-539a-8204-bcec8f7c7654")
+		(property "Reference" "#FLG011"
+			(at 147.32 163.195 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 147.32 161.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 147.32 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 147.32 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 147.32 165.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5a75fc31-26d9-5409-bd1c-6d29315191d5")
+		)
+		(instances
+			(project "pfc_plugin"
+				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/ea21fa3f-4daf-531c-bb82-66665d9a9d5b"
+					(reference "#FLG011")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "pfc_plugin:IPL60R065P7")
@@ -7736,7 +8523,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fabc08de-c5b6-5fab-96f3-909c5e35581c")
+		(uuid "f0ded212-2971-58c1-8346-a26648d8cb8f")
 	)
 	(wire
 		(pts
@@ -7746,7 +8533,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0ca8f360-85ae-5450-a92b-ec8e18254588")
+		(uuid "e30b3e67-575b-5572-ae5b-4e3c82429042")
 	)
 	(wire
 		(pts
@@ -7756,7 +8543,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "92f7a33c-6f87-5476-8acb-a31d04a78e77")
+		(uuid "e7895612-dbf8-5047-9c0d-2cf8131ca180")
 	)
 	(global_label "G41"
 		(shape passive)
@@ -7768,7 +8555,7 @@
 			)
 			(justify right)
 		)
-		(uuid "6cff0c9c-8360-5bfc-9356-e380e685ecc9")
+		(uuid "6dcb7189-cc65-53de-8557-cbe942fcc33e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 66.04 41.91 0)
 			(effects
@@ -7788,7 +8575,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "06e2dcdb-2ad5-5b42-a671-e3aaf3a61fce")
+		(uuid "8c305e19-a71a-567d-98be-1c4d8f77efb8")
 	)
 	(wire
 		(pts
@@ -7798,13 +8585,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "570c291d-66e4-50e3-9c41-e2c037269c63")
+		(uuid "bae7bd01-04fb-5341-9c21-c554418fe29f")
 	)
 	(junction
 		(at 78.74 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "81e9d801-6142-5712-9374-dae4591be779")
+		(uuid "100055a1-a0b0-53dd-9a36-8fbe9f771fdc")
 	)
 	(symbol
 		(lib_id "pfc_plugin:IPL60R065P7")
@@ -7910,7 +8697,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "05485654-327b-5a94-8d09-5b2fff9d6080")
+		(uuid "ed12839e-c768-554b-9405-53d35bcc8039")
 	)
 	(wire
 		(pts
@@ -7920,7 +8707,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e5e3429c-8329-5ae7-b98c-d718b0cfcf90")
+		(uuid "f546958b-8661-5d93-99d7-f188a7547433")
 	)
 	(wire
 		(pts
@@ -7930,7 +8717,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b5c40ee8-6ba7-588d-bbcf-5bad120d034a")
+		(uuid "f643c2e6-115b-50cf-8a83-aa5d62056f25")
 	)
 	(global_label "G42"
 		(shape passive)
@@ -7942,7 +8729,7 @@
 			)
 			(justify right)
 		)
-		(uuid "36ccab8d-cfd9-5412-b4ed-7b8ac3b44d1b")
+		(uuid "961ce42c-3cb5-5719-9c8c-454ad73e6354")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 66.04 69.85 0)
 			(effects
@@ -7962,7 +8749,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3a3746d2-c0f8-530c-8f4d-ce961f6020b8")
+		(uuid "7e4a8200-4a2d-5ea8-8702-c3f5e37a33f5")
 	)
 	(wire
 		(pts
@@ -7972,13 +8759,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "afeec322-3dd6-52a1-ae0f-0c51b813abe9")
+		(uuid "4726c117-6a6d-578e-a6e2-65e4e7b0ad4d")
 	)
 	(junction
 		(at 78.74 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "1fc437ef-4142-52d0-a37f-d0e89be2900f")
+		(uuid "a9fc39f5-9a74-5daa-9168-e46fcd41b5f9")
 	)
 	(symbol
 		(lib_id "pfc_plugin:DC+")
@@ -7988,8 +8775,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "27a3b08d-1f84-573a-a2c3-e35a1385e3b7")
-		(property "Reference" "#PWR010"
+		(uuid "65655cde-caeb-593d-bba2-98924e2311fe")
+		(property "Reference" "#PWR012"
 			(at 78.74 31.75 0)
 			(effects
 				(font
@@ -8034,12 +8821,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "fd5e7325-a636-5858-921b-5e021570a361")
+			(uuid "eebe59e6-546b-5359-856c-93213d89ea2c")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/ea21fa3f-4daf-531c-bb82-66665d9a9d5b"
-					(reference "#PWR010")
+					(reference "#PWR012")
 					(unit 1)
 				)
 			)
@@ -8053,8 +8840,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0cdf0b0f-7814-5ffe-8a27-82f0ec097c94")
-		(property "Reference" "#PWR011"
+		(uuid "bdca8363-2be7-51f9-a1ae-afe9e593a6f6")
+		(property "Reference" "#PWR013"
 			(at 78.74 90.17 0)
 			(effects
 				(font
@@ -8099,12 +8886,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "62e48b63-faba-56d2-8166-ea7b263e8aa1")
+			(uuid "14070bd7-09f4-5559-9837-e9874d98bc57")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/ea21fa3f-4daf-531c-bb82-66665d9a9d5b"
-					(reference "#PWR011")
+					(reference "#PWR013")
 					(unit 1)
 				)
 			)
@@ -8118,13 +8905,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f0ded212-2971-58c1-8346-a26648d8cb8f")
+		(uuid "9811db03-8982-598e-a7c7-8271a9fca4dd")
 	)
 	(junction
 		(at 78.74 55.88)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "e30b3e67-575b-5572-ae5b-4e3c82429042")
+		(uuid "6250789e-a68b-5ebd-a4c3-731369b75b53")
 	)
 	(global_label "AC2"
 		(shape passive)
@@ -8136,7 +8923,7 @@
 			)
 			(justify left)
 		)
-		(uuid "e7895612-dbf8-5047-9c0d-2cf8131ca180")
+		(uuid "b1e95bc5-750d-5855-97b6-c2468339afaf")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 91.44 55.88 0)
 			(effects
@@ -8157,7 +8944,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6dcb7189-cc65-53de-8557-cbe942fcc33e")
+		(uuid "829b6320-b0af-5ead-921c-039a01f1d0cf")
 	)
 	(text "Flying capacitors 3 x 220 nF each: about 11.5 V pp ripple at 300 kHz, 540 W. D1, D2 and the snubbers R1-R3 / C11-C13 are places only (not fitted)."
 		(exclude_from_sim no)
@@ -8168,9 +8955,9 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8c305e19-a71a-567d-98be-1c4d8f77efb8")
+		(uuid "845be1e9-a0cd-5a6d-8bc9-a6e005ddd93e")
 	)
-	(text "R116-R326: 47k across every FET. With the gates off they charge CF1 and CF2 to 2/3 and 1/3 of DC+ (needed at power-up: 161 V highest FET voltage)."
+	(text "R116-R326: 100k across every FET. With the gates off they charge CF1 and CF2 to 2/3 and 1/3 of DC+ (needed at power-up: 168 V highest FET voltage)."
 		(exclude_from_sim no)
 		(at 30.48 218.44 0)
 		(effects
@@ -8179,7 +8966,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "bae7bd01-04fb-5341-9c21-c554418fe29f")
+		(uuid "702678c0-8d50-5c53-91d2-3263a961eedd")
 	)
 	(text "While switching they balance only slowly (30 ms); the duty trim from VCF1 / VCF2 stays necessary."
 		(exclude_from_sim no)
@@ -8190,7 +8977,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "100055a1-a0b0-53dd-9a36-8fbe9f771fdc")
+		(uuid "f916d523-9396-507f-a5e7-621050c41764")
 	)
 	(text "U1 sees +66 mV/A for current from AC1 to the switch node, zero at 1.65 V. Its own fault level is 10.8 A (VOC / VCC = 0.108); the 7 A limit is on sheet 7."
 		(exclude_from_sim no)
@@ -8201,7 +8988,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ed12839e-c768-554b-9405-53d35bcc8039")
+		(uuid "b910955e-33e4-5eb7-9456-03e88321d427")
 	)
 	(text "R6 / C16: the sensor allows at most 220 pF at its output and at least 50k."
 		(exclude_from_sim no)
@@ -8212,7 +8999,18 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f546958b-8661-5d93-99d7-f188a7547433")
+		(uuid "82ccea15-13cb-523c-a38e-4b6dcb19058e")
+	)
+	(text "5 V sensor ACS37035KLACTR-020B5 instead: R7 out, R8 0R, R9 3.48k, R10 6.81k, C16 47p, R601 30.1k, R602 8.06k. Never fit R7 and R8 together."
+		(exclude_from_sim no)
+		(at 30.48 233.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6aac615c-4284-5933-9bdf-6c23f30b4118")
 	)
 	(embedded_fonts no)
 )

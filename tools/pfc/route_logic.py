@@ -16,7 +16,7 @@ WIDTHS = [0.15, 0.25, 0.12]                                  # signals, supplies
 NARROW = {("U62", "2"), ("U62", "3")}
 POWER = ("+3V3", "15V", "5V", "GND")
 LAYER_COST = [1.0, 1.3, 1.6, 1.3, 1.6, 1.0]                  # F In1 In2 In3 In4 B
-SENSITIVE = {("U51", "3"), ("U51", "2"), ("U51", "5"), ("U51", "6"), ("U52", "3"), ("U1", "12")}          # inputs of the measuring amplifiers, current sensor
+SENSITIVE = {("U51", "3"), ("U51", "2"), ("U51", "5"), ("U51", "6"), ("U52", "3"), ("U1", "12"), ("R6", "1")}          # inputs of the measuring amplifiers, current sensor
 SENSITIVE_COST = [2.0, 4.0, 4.0, 1.0, 4.0, 2.0]              # on In3 they lie between the 5 V / 3.3 V plane (In2) and GND (In4)
 VIA_COST, ITERATIONS, STARTS = 1.2, 36, 12
 if os.environ.get("PFC_QUICK"):                               # trial runs; never used by build_board.sh
@@ -26,6 +26,7 @@ KEEPOUT = [  # (layers, u0, v0, u1, v1): switching cells with their gate circuit
     ("F", 24.2, 10.2, 29.0, 15.6), ("F", 31.4, 10.2, 36.2, 15.6),          # under the isolated supplies PS22 and PS32
     ("F In1 B", 36.3, 24.5, 39.0, 36.2),                      # the switch node leaves the cell here: only In3 between the planes
     ("F In1", 19.7, 7.6, 21.3, 10.7), ("F In1", 19.2, 8.5, 22.2, 9.7),            # thermal spokes of J3 pin 2 (GND): no vias
+    ("F In1", 17.2, 7.7, 18.65, 10.6), ("F In1", 16.6, 8.5, 19.2, 9.7),           # the same for pin 1
     ("In1 In3", 39.3, 5.7, 45.6, 12.9), ("In1 In3", 39.3, 12.9, 43.4, 27.2), ("In1 In3", 43.4, 18.6, 45.9, 27.2)]         # mains and sensor
 
 
@@ -53,7 +54,7 @@ def by_hand(m):
     track("GND", B, .25, (40.2, 32.5), (41.15, 32.5), (41.35, 32.3), (41.35, 31.05), (41.1, 30.8), (40.4, 30.8), (40.01, 30.4))
     m.via("GND", (40.6, 28.7), **small)
     track("GND", B, .3, (40.6, 28.7), (40.01, 29.29), (40.01, 30.06))
-    zone(m.net("U67", "5"), I2, [(15.4, .9), (15.4, 8.0), (22.5, 8.0), (22.5, 5.3), (46.2, 5.3), (46.2, 29.8), (44.5, 29.8), (44.5, 31.3), (51.2, 31.3), (51.2, 29.8),
+    zone(m.net("U67", "5"), I2, [(15.4, .9), (15.4, 8.0), (22.5, 8.0), (22.5, 5.3), (46.2, 5.3), (46.2, 28.7), (44.5, 28.7), (44.5, 31.3), (51.2, 31.3), (51.2, 29.8),
                                 (53.8, 29.8), (53.8, 10.8), (49.6, 10.8), (49.6, .9)], 0, "3.3 V")
     zone("GND", I2, [(39.7, 30.5), (44.1, 30.5), (44.1, 31.7), (51.6, 31.7), (51.6, 30.2), (53.8, 30.2), (53.8, 43.0), (39.7, 43.0)], 0, "GND shield under the switch node")
 

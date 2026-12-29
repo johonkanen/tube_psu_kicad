@@ -125,16 +125,16 @@ def power_stage():
     sh.junction(*P(130, 88))
     vcc = u.pin(16)
     sh.wire(vcc, (g(84), vcc[1]), P(84, 80))
-    power_at(sh, "+3V3", P(84, 80), "up")
+    sh.glabel("VSENS", *P(84, 80), 90)
     sh.wire(P(84, 80), P(92, 80))
     a, b = vert(sh, "C", "C14", 92, 80)
     power_at(sh, "GND", b, "down")
     sh.junction(*P(84, 80))
     v = u.pin(12)
     sh.wire(v, (v[0] + g(3), v[1]))
-    sh.glabel("IL_S", v[0] + g(3), v[1], 0)
+    sh.glabel("VIOUT", v[0] + g(3), v[1], 0)
     a, b = vert(sh, "R", "R4", 108, 84)
-    power_at(sh, "+3V3", a, "up")
+    sh.glabel("VSENS", *a, 90)
     o = u.pin(14)
     sh.wire(b, (b[0], o[1]))
     sh.wire(o, (b[0], o[1]))
@@ -148,12 +148,29 @@ def power_stage():
     sh.junction(gn[0] + g(2), gn[1])
     power_at(sh, "GND", (gn[0] + g(2), gn[1]), "down")
     # current signal towards the ADC
-    a, b = horiz(sh, "R", "R6", 60, 136)
-    sh.wire(P(48, 136), a)
-    sh.glabel("IL_S", *P(48, 136), 180)
+    a, b = horiz(sh, "R", "R9", 32, 136)
+    sh.wire(P(24, 136), a)
+    sh.glabel("VIOUT", *P(24, 136), 180)
+    a, c = horiz(sh, "R", "R6", 60, 136)
+    sh.wire(b, a)
+    to_gnd(sh, "R", "R10", 42, 136)
+    sh.junction(*P(50, 136))
+    sh.glabel("IL_S", *P(50, 136), 90)
+    b = c
     sh.wire(b, P(80, 136))
     sh.glabel("PFC_IL_MEAS", *P(80, 136), 0)
     to_gnd(sh, "C", "C16", 70, 136)
+    # supply of the sensor and of its limits: 3.3 V or 5 V
+    for r, rail, yy in (("R7", "+3V3", 130), ("R8", "5V", 142)):
+        a, b = horiz(sh, "R", r, 106, yy)
+        sh.wire(P(98, yy), a)
+        power_at(sh, rail, P(98, yy), "up")
+        sh.wire(b, P(116, yy))
+    sh.wire(P(116, 130), P(116, 142))
+    sh.wire(P(116, 136), P(122, 136))
+    sh.junction(*P(116, 136))
+    sh.glabel("VSENS", *P(122, 136), 0)
+    sh.pwr_flag(*P(116, 130), 0)
     # slow leg
     for c, yq, top, bot in (("41", 33, 22, 44), ("42", 55, 44, 66)):
         q = ic(sh, "IPL60R065P7", f"Q{c}", 60, yq)
@@ -172,10 +189,11 @@ def power_stage():
     sh.glabel("AC2", *P(72, 44), 0)
     note(sh, 24, 166, "Fast leg: cell 1 = Q11 / Q12 (outer), cell 2 = Q21 / Q22, cell 3 = Q31 / Q32 (inner). CF1 = C1P - C1N (267 V), CF2 = C2P - C2N (133 V).",
          "Flying capacitors 3 x 220 nF each: about 11.5 V pp ripple at 300 kHz, 540 W. D1, D2 and the snubbers R1-R3 / C11-C13 are places only (not fitted).",
-         "R116-R326: 47k across every FET. With the gates off they charge CF1 and CF2 to 2/3 and 1/3 of DC+ (needed at power-up: 161 V highest FET voltage).",
+         "R116-R326: 100k across every FET. With the gates off they charge CF1 and CF2 to 2/3 and 1/3 of DC+ (needed at power-up: 168 V highest FET voltage).",
          "While switching they balance only slowly (30 ms); the duty trim from VCF1 / VCF2 stays necessary.",
          "U1 sees +66 mV/A for current from AC1 to the switch node, zero at 1.65 V. Its own fault level is 10.8 A (VOC / VCC = 0.108); the 7 A limit is on sheet 7.",
-         "R6 / C16: the sensor allows at most 220 pF at its output and at least 50k.")
+         "R6 / C16: the sensor allows at most 220 pF at its output and at least 50k.",
+         "5 V sensor ACS37035KLACTR-020B5 instead: R7 out, R8 0R, R9 3.48k, R10 6.81k, C16 47p, R601 30.1k, R602 8.06k. Never fit R7 and R8 together.")
     sh.save()
 
 
@@ -461,7 +479,7 @@ def protection():
         sh.glabel(name, g(x), p[1], 180)
     # line current: window +-7 A
     a, b = vert(sh, "R", "R601", 30, 20)
-    power_at(sh, "+3V3", a, "up")
+    sh.glabel("VSENS", *a, 90)
     c, d = vert(sh, "R", "R602", 30, 42)
     sh.wire(b, P(30, 28), c)
     e, f = vert(sh, "R", "R603", 30, 64)

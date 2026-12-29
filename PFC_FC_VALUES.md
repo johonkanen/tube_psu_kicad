@@ -80,7 +80,7 @@ Main board [M]: R69, R71 10 kΩ on the slow-leg inputs, R164 4.7 kΩ on PFC_OK, 
 
 | Signal | Parts | Scale | Filter |
 |---|---|---|---|
-| Line current [P] | ACS733-20AB, R6 470 Ω, C16 220 pF | 66 mV/A, 1.65 V at 0 A | sensor 1 MHz; RC 1.5 MHz |
+| Line current [P] | ACS733-20AB, R7 0 Ω (supply 3.3 V), R9 0 Ω, R6 470 Ω, C16 220 pF; R8 and R10 not fitted | 66 mV/A, 1.65 V at 0 A | sensor 1 MHz; RC 1.5 MHz |
 | VCF1 [P] | R501–R506 6 × 330 kΩ, R507 R508 6.65 kΩ, C501 C502 120 pF, R509 1 kΩ, C503 3.3 nF | 6.72 mV/V | 199 kHz, then 48 kHz |
 | VCF2 [P] | R511–R516 6 × 330 kΩ, R517 R518 6.65 kΩ, C511 C512 120 pF, R519 1 kΩ, C513 3.3 nF | 6.72 mV/V | 199 kHz, then 48 kHz |
 | Bus, for the trips [P] | R521–R523 3 × 330 kΩ, R524 6.65 kΩ, R525 45.3 Ω, C521 120 pF | 6.72 mV/V | about 200 kHz |
@@ -89,11 +89,26 @@ Main board [M]: R69, R71 10 kΩ on the slow-leg inputs, R164 4.7 kΩ on PFC_OK, 
 
 R165, R166 and R167 (1 MΩ, [M]) hold the three signals from the PFC board at GND when that board is missing.
 
+**With the 5 V current sensor** ACS37035KLACTR-020B5 instead of the ACS733 (assembly files `_5V_sensor` in `kicad_pfc/fab/`):
+
+| Part | ACS733 (3.3 V) | ACS37035-020B5 (5 V) | Purpose |
+|---|---|---|---|
+| R7 | 0 Ω | **not fitted** | sensor supply from 3.3 V |
+| R8 | not fitted | 0 Ω | sensor supply from 5 V |
+| R9 | 0 Ω | 3.48 kΩ | output divider, series |
+| R10 | not fitted | 6.81 kΩ | output divider, to GND |
+| C16 | 220 pF | 47 pF | filter at the ADC line |
+| R601 | 12.7 kΩ | 30.1 kΩ | current limits |
+| R602 | 10 kΩ | 8.06 kΩ | current limits |
+| Result | 66 mV/A, 1.65 V, ± 7.06 A | 66.2 mV/A, 1.655 V, −6.1 / +5.8 A | |
+
+Never fit R7 and R8 together: they would connect 5 V to 3.3 V.
+
 ## 5. Trip levels [P]
 
 | Limit | Parts | Level |
 |---|---|---|
-| Line current | R601 12.7 kΩ, R602 10 kΩ, R603 12.7 kΩ | ± 7.06 A |
+| Line current | R601 12.7 kΩ, R602 10 kΩ, R603 12.7 kΩ | ± 7.06 A (− 6.1 / + 5.8 A with the 5 V sensor) |
 | Sensor fault output | R4 82 kΩ, R5 10 kΩ | 10.8 A |
 | Cell voltage | R604 20 kΩ, R605 10 kΩ, R610–R617 10 kΩ | 163.8 V |
 | Bus voltage | R606 1.18 kΩ, R607 10 kΩ | 439 V |

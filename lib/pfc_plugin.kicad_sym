@@ -4512,7 +4512,7 @@
 				)
 			)
 		)
-		(property "Description" "Isolated current sensor 66 mV/A, 1 MHz, SOIC-16W"
+		(property "Description" "Isolated current sensor 66 mV/A, 1 MHz, SOIC-16W; or ACS37035 with the same pins"
 			(at 0 0 0)
 			(hide yes)
 			(effects

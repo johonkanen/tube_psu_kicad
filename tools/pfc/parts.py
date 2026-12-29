@@ -41,12 +41,16 @@ TABLE = [
     (["R1", "R2", "R3"], "10R", R06, "", "", "dnp", "snubber place for tests: 0.1 W, 20 pF at 300 kHz"),
     (["C11", "C12", "C13"], "20p/250V", C06, "", "", "dnp", "snubber place for tests"),
     (["L1"], "33u", "pfc_plugin:L_Coilcraft_AGP2923", "", "AGP2923-333KL", "consigned", "Coilcraft; through-hole"),
-    (["U1"], "ACS733-20AB", SO16W, "C22383843", "ACS733KLATR-20AB-T", "consigned", "4 pcs at JLC on 2026-12-27; with the -40AB the scale and both current limits change"),
+    (["U1"], "ACS733-20AB", SO16W, "C22383843", "ACS733KLATR-20AB-T", "consigned", "4 pcs at JLC on 2026-12-29; the 5 V ACS37035KLACTR-020B5 fits with the values of SENSOR_5V"),
     (["C14"], "100n", C04, "C1525", "CL05B104KO5NNNC", "jlc", ""),
     (["R4"], "82k", R04, "C137932", "RC0402FR-0782KL", "jlc", "sensor fault level 10.8 A"),
     (["R5"], "10k", R04, "C60490", "RC0402FR-0710KL", "jlc", ""),
     (["R6"], "470R", R04, "C114877", "RC0402FR-07470RL", "jlc", "sensor output takes 220 pF at most"),
     (["C16"], "220p", C04, "C307445", "CL05C221JB5NNNC", "jlc", "C0G"),
+    (["R7"], "0R", R04, "C60485", "RC0402JR-070RL", "jlc", "sensor supply from 3.3 V"),
+    (["R8"], "0R", R04, "C60485", "RC0402JR-070RL", "dnp", "sensor supply from 5 V, only with the 5 V sensor"),
+    (["R9"], "0R", R04, "C60485", "RC0402JR-070RL", "jlc", "sensor output divider, 3.48k with the 5 V sensor"),
+    (["R10"], "6.81k", R04, "C137945", "RC0402FR-076K81L", "dnp", "sensor output divider, only with the 5 V sensor"),
     (["C17", "C18"], "10u/10V", C06, "C2959727", "GRM188Z71A106KA73D", "jlc", "5 V at the connector"),
     (["C19"], "4.7u/25V", C06, "C417145", "GRM188C81E475KE11D", "jlc", "15 V at the connector"),
     # fast-leg cells
@@ -111,6 +115,19 @@ for refs, *rest in TABLE:
     for r in refs:
         assert r not in PARTS, r
         PARTS[r] = dict(zip(("value", "footprint", "lcsc", "mpn", "status", "note"), rest))
+
+# The other sensor: 5 V, 100 mV/A. Divided by 0.662 it looks like the 3.3 V one (66.2 mV/A, 1.655 V at 0 A). It answers in 0.45 us
+# instead of 0.2 us, so the current limit is 6 A instead of 7 A. ref: None = leave out, else (value, LCSC, MPN)
+SENSOR_5V = {
+    "U1": ("ACS37035-020B5", "", "ACS37035KLACTR-020B5"),
+    "R7": None,
+    "R8": ("0R", "C60485", "RC0402JR-070RL"),
+    "R9": ("3.48k", "C185418", "RC0402FR-073K48L"),
+    "R10": ("6.81k", "C137945", "RC0402FR-076K81L"),
+    "R601": ("30.1k", "C138009", "RC0402FR-0730K1L"),
+    "R602": ("8.06k", "C276278", "RC0402FR-078K06L"),
+    "C16": ("47p", "C84706", "CL05C470JB5NNNC"),
+}
 
 
 def bom():

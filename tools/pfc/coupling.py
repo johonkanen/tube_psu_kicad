@@ -31,7 +31,7 @@ for n, pins in sys_nets.items():                               # gate circuits a
         STEP.setdefault(short(n), 133.0)
     if "PFC_PWM" in n:
         STEP[short(n)] = 3.3
-IN = {("U51", "3"): ("VCF1 +", 120), ("U51", "2"): ("VCF1 -", 120), ("U51", "5"): ("VCF2 +", 120), ("U51", "6"): ("VCF2 -", 120), ("U52", "3"): ("DC+", 120), ("U1", "12"): ("current sensor", 220),
+IN = {("U51", "3"): ("VCF1 +", 120), ("U51", "2"): ("VCF1 -", 120), ("U51", "5"): ("VCF2 +", 120), ("U51", "6"): ("VCF2 -", 120), ("U52", "3"): ("DC+", 120), ("U1", "12"): ("current sensor", 15), ("R6", "1"): ("sensor after R9", 15),
       ("U62", "2"): ("U62 cell 1 -", 24), ("U62", "3"): ("U62 cell 1 +", 24), ("U62", "5"): ("U62 cell 2 +", 24), ("U62", "6"): ("U62 cell 2 -", 24),
       ("U64", "6"): ("nFAULT", 20), ("U64", "1"): ("SUP_EN", 25), ("U64", "3"): ("HOLD_N", 8), ("U64", "4"): ("TRIP", 8)}          # logic: pin and track capacitance only
 LIMIT = {"nFAULT": 500.0, "SUP_EN": 500.0, "HOLD_N": 500.0, "TRIP": 500.0}                     # mV; amplifiers and comparators below

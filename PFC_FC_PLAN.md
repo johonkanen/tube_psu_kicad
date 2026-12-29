@@ -31,7 +31,7 @@ through R138 88.7k / R139 49.9k, 0.1 %: 4.88–5.12 V with the 1.76–1.84 V ref
 
 **Files for JLCPCB written 2026-12-28**, not ordered: `kicad_pfc/fab/` from `tools/pfc/fab.py` (`--check` tells whether they fit the board). Start with `README.md` there. Before ordering:
 - Rotations: no correction is known for EPC2019, ThinPAK and UCC33420. Compare with `ROTATION_CHECK.md` and the drawings (pin 1 in red) in JLC's preview.
-- UCC33420RAQR, 5 per board, must be in the JLC parts library. The current sensor ACS733-20AB had 4 pieces left, one per board.
+- UCC33420RAQR, 5 per board, must be in the JLC parts library. Current sensor: ACS733KLATR-20AB-T, 1 per board, 4 at JLC on 2026-12-29. If it cannot be had when the board is ordered, fit the 5 V ACS37035KLACTR-020B5 (Digi-Key, more than 700 on 2026-12-29, owner) and upload the assembly files `_5V_sensor` (section 5).
 - Order after 5.2 has been measured, so that findings from it can still go into this board.
 
 **Screws: M3 x 10 cheese head, PEEK** (decided 2026-12-28), Essentra 20834456, DigiKey 145-20834456-ND, two per board.
@@ -63,7 +63,7 @@ Losses without the inductors (`simulation/pfc_fc/compare_dual_boost.py`; rough, 
 
 | Better with the FC board | Price |
 |---|---|
-| one 33 µH inductor instead of two toroids of about 200 µH | 240 parts, $88 at JLC plus consigned parts and assembly |
+| one 33 µH inductor instead of two toroids of about 200 µH | 244 parts, $87 at JLC plus consigned parts and assembly |
 | ripple current 1.1 A at 900 kHz instead of 2.0–3.6 A at 140 kHz | firmware: balancing, dead-time correction, more protection; more ways to fail |
 | switching steps of 133 V instead of 400 V; unbalanced capacitors put some of the ripple at 300 kHz | primary to 420V 820 Vpk instead of 778: TR3 cover, 13.0 mm |
 | continuous current down to no load; the dual boost is discontinuous at light load | cooling plate 88 × 90 mm, 95 mm high |
@@ -168,7 +168,7 @@ EPC91107 divider values:
 
 ## 5. Circuit blocks on the plug-in board
 
-**Schematic V1 draft: 2026-12-27, `kicad_pfc/pfc_plugin.kicad_sch`**, 7 sheets, 240 parts, order numbers in `kicad_pfc/BOM.csv`.
+**Schematic V1 draft: 2026-12-27, `kicad_pfc/pfc_plugin.kicad_sch`**, 7 sheets, 244 parts, order numbers in `kicad_pfc/BOM.csv`.
 Written by `tools/pfc/` (`gen_symbols.py`, `parts.py`, `gen_schematic.py`); `tools/pfc/check_schematic.py` compares every net with a
 table written from this plan and the data sheets, runs ERC and recalculates the limits. What the schematic adds to the table below:
 
@@ -188,12 +188,23 @@ table written from this plan and the data sheets, runs ERC and recalculates the 
 | Slow leg | 2 × IPL60R065P7 (C537016, 3000 pcs) | 600 V class, about 0.5 W. Needs the soft zero-crossing sequence: no hard commutation of the body diode |
 | Slow-leg driver | UCC21520DWR, 15 V, 22 µF bootstrap | already used on 5.2. Both inputs active high, unlike EPC's IRS2183. The bootstrap must hold for 10 ms |
 | Inductor | **AGP2923-333KL**, 33 µH ± 10 %, 2.3 mΩ, inductance −20 % at 9.2 A and −30 % at 10.3 A | *chosen 2026-12-27.* Ferrite with flat wire, through-hole, 27.4 × 17.0 mm, 23.8 mm high, 37 g, four extra mounting pins, 140 °C ambient. Not at JLC: buy from a distributor and consign or hand-solder. See below |
-| Current limit | 2 comparators at **± 7 A** on the sensor output | the sensor's own fault output cannot be set below 10 A; it stays as the second limit. Section 9 |
-| Current sensor | ACS733-20AB in series with the inductor | 66 mV/A, 1 MHz (below the 1.5 MHz ripple at 500 kHz: it reads the average, not the ripple), overcurrent output. 4 pcs at JLC: consign, or the -40AB (406 pcs) at half the gain |
+| Current limit | 2 comparators at **± 7 A** on the sensor output (6 A with an ACS37035) | the sensor's own fault output cannot be set below 10 A; it stays as the second limit. Section 9 |
+| Current sensor | ACS733-20AB in series with the inductor; the 5 V ACS37035-020B5 fits as well | 66 mV/A, 1 MHz (below the 1.5 MHz ripple at 500 kHz: it reads the average, not the ripple), overcurrent output. See "Two current sensors" below |
 | VCF1 / VCF2 | 2 op-amp difference amplifiers, **50 kHz**, 3.3 V supply, rail-to-rail (TLV9062) | **6.72 mV/V both** (495 V range): 3 × 330k and 6.65k, 0.1 %, 120 pF C0G across both 6.65k (200 kHz), then 1k / 3.3 nF (48 kHz) to the ADC. See section 9 |
 | Cell overvoltage | 3 comparators at 165 V: VCF2, VCF1 − VCF2, DC+ − VCF1, **200 kHz pole, ≤ 0.5 µs to gates off** | small capacitors charge quickly, so the comparators need their own faster path: op amps with about 200 kHz, then 50 kHz filters only towards the ADC. The third needs a DC+ divider with the same scale and filter on this board |
 | Protection | overcurrent, flying-capacitor overvoltage and supply faults combined into PFC_OK | PFC_OK low also blocks the drivers on the plug-in board itself, without the FPGA |
 | Fuse | external slow-blow mains fuse, as on 5.1 and 5.2 | the board itself has none |
+
+**Two current sensors** (2026-12-29, owner: ACS733 first, the board must also take the 5 V part). Allegro marks the ACS733 "not for new design" since 2025-03-28 and names the ACS37035 as successor:
+same pins and package. Of that one only the 5 V version -020B5 was in stock; it gives 100 mV/A around 2.5 V. For it the board has:
+- R7 / R8: supply `VSENS` of the sensor, of its fault divider R4 / R5 and of the limit divider R601–R603 from 3.3 V **or** 5 V. Never both. All three follow the same supply, so the limits do not move with it.
+- R9 / R10: divider 0.662 at the output, so ADC and comparators see 66.2 mV/A and 1.655 V. At most 3.39 V at the ADC line; R6 limits the current into the card.
+- Fitted with the ACS733: R7 and R9 as 0 Ω, R8 and R10 empty. The values for the 5 V part are `SENSOR_5V` in `tools/pfc/parts.py` (also in `PFC_FC_VALUES.md`); `check_schematic.py` checks them.
+- **Current limit 6 A instead of 7 A with any ACS37035.** It answers in 0.45 µs typical and 1 µs at most (ACS733: 0.2 µs typical), and the divider adds about 0.15 µs (0.13 µs with R6 and C16, the rest from the 40 mm track; estimate). In a mains dip the core saturates during this
+  time. Simulated, 7 A and 0.7 µs: 12.7 A (25 °C) / 19.3 A (hot). With the slower sensor at about 1.1 µs: 17.4 / 32.1 A at 7 A, but 13.7 / 22.4 A at 6 A. At 1.35 µs and 6 A: 16.6 / 30.5 A, cell 162 V;
+  at 7 A it would be 188 V (`switching_study.py 12`). The largest normal peak is 5.4 A (load step at 207 V), so 6 A does not trip in operation.
+- The -020B3 (3.3 V) needs only R602 8.06k. Not the ACS37002: other pins.
+- Firmware: measure the zero before every start. With the 5 V part it moves with 5 V: 2.4 % is 0.6 A, a load step of 0.03 V 0.15 A.
 
 **Why this inductor.** The switch node puts steps of about 133 V across it.
 - The usual moulded metal-powder parts are not made for that: Coilcraft states 60 V for the XAL1510, Vishay 100 V for the
@@ -460,7 +471,7 @@ Signal pins (*proposed*):
    DC+ takes about 0.45 s with R27 = 100 Ω. **Open RL1 when the bus falls below 260 V** and go through the start order again: with the relay closed a returning mains charges the bus at once, and
    the outer FETs together then block 358 V minus VCF1; above 260 V VCF1 is still high enough (0.66 × the bus) to keep that at 186 V or less.
    At every restart preload the duty from VAC / DC link: one period with an old duty gives more than 10 A.
-7. Trip limits: overcurrent **± 7 A** (own comparators, 10 A sensor fault as second limit), bus 440 V, any cell above 165 V (comparator).
+7. Trip limits: overcurrent **± 7 A** (6 A with an ACS37035; own comparators, 10 A sensor fault as second limit), bus 440 V, any cell above 165 V (comparator).
 8. Mains dip: stop the gates, **drop the load**, restart only with the bus above the mains peak and the cells in window.
 
 ## 9. Switching simulation and the flying-capacitor measurement
@@ -577,7 +588,7 @@ threshold to gates off). "Hot" assumes saturation at 20 % lower current:
 | mains dip, hot | **19.3 A** | **31.1 A** |
 
 The current rises on during the 0.7 µs and the core saturates, so the trip level counts more than the saturation current. EPC2019 allows
-45 A pulsed at 25 °C. Hence the 7 A comparators; no cell exceeds 150 V with them.
+45 A pulsed at 25 °C. Hence the 7 A comparators; no cell exceeds 150 V with them. Longer delays: section 12 of the script and "Two current sensors" in section 5.
 
 Limits: ideal switching (no ringing), a bus loop and mains filter of my own choice, constant capacitance.
 

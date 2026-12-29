@@ -41,4 +41,4 @@ Written by `tools/pfc/fab.py`. Tick every row before paying. Positions are as se
 | U66 | SN74LVC2G04DCKR | Bottom | 0 | pin 1: **bottom right** | table ^SOT-363 |  | [ ] |
 | U67 | TPS73033DBVR | Bottom | 0 | pin 1: **bottom right** | table ^SOT-23, -90 from the 5.2 preview | yes | [ ] |
 
-The other 180 parts are resistors and ceramic capacitors without polarity.
+The other 182 parts are resistors and ceramic capacitors without polarity.

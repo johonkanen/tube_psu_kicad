@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path[:0] = [HERE, os.path.join(ROOT, "tools", "p2k")]
 from p2k.sexpr import find, find_all, parse  # noqa: E402
-from parts import PARTS  # noqa: E402
+from parts import PARTS, SENSOR_5V  # noqa: E402
 
 CLI, SCH = os.path.join(ROOT, "tools", "p2k", "bin", "kicad-cli"), os.path.join(ROOT, "kicad_pfc", "pfc_plugin.kicad_sch")
 bad = []
@@ -71,11 +71,14 @@ put("C2P", "C8.* C9.* C10.* R511.*")
 put("C2N", "C8.* C9.* C10.* R514.* R2.* C13.*")
 for n, p in (("s1", "R1.* C11.*"), ("s2", "R2.* C12.*"), ("s3", "R3.* C13.*")):
     put(n, p)
-# current sensor (ACS733: 9 10 GND, 11 program to GND, 12 VIOUT, 13 FAULT, 14 VOC, 15 16 VCC)
-put("+3V3", "U1.15 U1.16 C14.* R4.*")
-put("GND", "U1.9 U1.10 U1.11 C14.* R5.* C16.*")
+# current sensor (ACS733, ACS37035: 9 10 GND, 11 program to GND, 12 VIOUT, 13 FAULT, 14 VOC, 15 16 VCC)
+put("VSENS", "U1.15 U1.16 C14.* R4.* R7.* R8.* R601.*")
+put("+3V3", "R7.*")
+put("5V", "R8.*")
+put("GND", "U1.9 U1.10 U1.11 C14.* R5.* R10.* C16.*")
 put("VOC", "U1.14 R4.* R5.*")
-put("IL_S", "U1.12 R6.* U61.2 U61.5")
+put("VIOUT", "U1.12 R9.*")
+put("IL_S", "R9.* R10.* R6.* U61.2 U61.5")
 put("nFAULT", "U1.13 D61.3 D62.3 D63.3 R621.* U64.6")
 put("PFC_IL_MEAS", "R6.* C16.*")
 # slow leg (UCC21520: 1 INA 2 INB 3 8 VCCI 4 GND 5 DIS 6 DT 9 VSSB 10 OUTB 11 VDDB 14 VSSA 15 OUTA 16 VDDA)
@@ -112,7 +115,7 @@ put("VBUS_S", "U52.1 U52.2 R612.* U63.6")
 put("vt", "R604.* R605.* C603.* U52.5")
 put("VTH", "U52.6 U52.7 R611.* R615.* U63.3")
 # comparators: output low = fault
-put("+3V3", "R601.* R606.* R621.* U61.8 U62.8 U63.8 U64.5 U65.8 U66.5 U67.5 C611.* " + " ".join(f"C{n}.*" for n in range(604, 610)))
+put("+3V3", "R606.* R621.* U61.8 U62.8 U63.8 U64.5 U65.8 U66.5 U67.5 C611.* " + " ".join(f"C{n}.*" for n in range(604, 610)))
 put("GND", "R603.* R607.* R613.* R617.* R623.* R626.* C601.* C602.* U61.4 U62.4 U63.4 U64.2 U65.4 U66.2 " + " ".join(f"C{n}.*" for n in range(604, 610)))
 put("ihi", "R601.* R602.* C601.* U61.3")
 put("ilo", "R602.* R603.* C602.* U61.6")
@@ -196,7 +199,11 @@ expect(not named, f"net names as in the plan {named or ''}")
 
 
 def val(ref):
-    v = PARTS[ref]["value"].split()[0].split("/")[0]
+    return num(PARTS[ref]["value"])
+
+
+def num(value):
+    v = value.split()[0].split("/")[0]
     return float(v.rstrip("RkMpnu")) * {"R": 1, "k": 1e3, "M": 1e6, "p": 1e-12, "n": 1e-9, "u": 1e-6}[v[-1]]
 
 
@@ -216,6 +223,15 @@ f200 = 1 / (6.2832 * val("R507") * val("C501"))
 expect(180e3 < f200 < 220e3, f"fast pole {f200 / 1e3:.0f} kHz (plan 200 kHz)")
 en = 5 - 5 * 10e-6 * val("R622")                               # five inputs of 10 uA
 expect(val("R622") >= 18e3 and en > 2.1 * 1.2, f"SUP_EN {en:.2f} V with five UCC33420 (threshold 2.1 V)")
+new = {r: num(x[0]) for r, x in SENSOR_5V.items() if x and r != "U1"}
+g5 = new["R10"] / (new["R9"] + new["R10"])
+top5, all5 = new["R602"] + val("R603"), new["R601"] + new["R602"] + val("R603")
+i5 = [(5 * x / all5 - 2.5 * g5) / (0.1 * g5) for x in (top5, val("R603"))]
+tau = (1 / (1 / new["R9"] + 1 / new["R10"]) + val("R6")) * new["C16"]
+expect(abs(100 * g5 - 66) < 0.5 and abs(2.5 * g5 - 1.65) < 0.01 and 5.12 * g5 < 3.5, f"5 V sensor: {100 * g5:.1f} mV/A, {2.5 * g5:.3f} V at 0 A, at most {5.12 * g5:.2f} V")
+expect(5.7 < min(i5[0], -i5[1]) and max(i5[0], -i5[1]) < 6.3, f"5 V sensor: line current limit {i5[1]:.2f} / {i5[0]:.2f} A (plan 6 A)")
+expect(new["R9"] + new["R10"] >= 10e3 and tau < 0.15e-6, f"5 V sensor: load {(new['R9'] + new['R10']) / 1e3:.1f}k (at least 10k), delay of the divider {tau * 1e6:.2f} us")
+expect(SENSOR_5V["R7"] is None and PARTS["R7"]["status"] == "jlc" and PARTS["R8"]["status"] == PARTS["R10"]["status"] == "dnp", "either R7 (3.3 V) or R8 (5 V) is fitted, never both")
 expect(val("R4") / val("R5") < 9, f"sensor VOC {val('R5') / (val('R4') + val('R5')):.3f} x VCC (range 0.1-0.4)")
 rbal = [val(f"R{c}6") for c in gate_src]
 expect(len(set(rbal)) == 1 and 33e3 <= rbal[0] <= 100e3, f"balancing resistors all {rbal[0] / 1e3:.0f}k (balance_resistor_study.py d: 100k is the limit with 100 ohm in the main board)")

@@ -154,7 +154,16 @@ def section11():
     for n, (w, r) in zip(nm, pmap(ks)):
         print(f"   {n:42s} i peak {r['ipk']:.1f} A, cells max {max(r['c1'], r['c2'], r['c3']):.0f} V, " + ("no trip" if r["ttrip"] < 0 else f"last trip {r['ttrip']*1e3:.2f} ms") + (", running at the end" if w["trip"][-1] == 0 else ", OFF at the end"))
 
+def section12():
+    print("\n== 12 delay from the current limit to gates off, mains dip as in 11, 25 C / hot core: peak current, highest cell voltage")
+    b = dict(fsw=300e3, C1=0.33e-6, C2=0.33e-6, fsens=50e3, tadc=16e-6, cm=0.004, fci=6e3, Lg=30e-6, vtrip=165.0, ftrip=200e3, tend=0.2, tdip0=0.065, tdip1=0.085, tstep=0.065, pload1=100.0, **WORST)
+    ks = [{**b, "itrip": it, "tdel": t, "Isat": s} for it in (7.0, 6.0) for t in (0.5e-6, 0.7e-6, 0.8e-6, 0.9e-6, 1.1e-6, 1.35e-6) for s in (11.8, 9.45)]
+    res = [r for _, r in pmap(ks)]
+    for k, cold, hot in zip(ks[::2], res[::2], res[1::2]):
+        cell = [max(r["c1"], r["c2"], r["c3"]) for r in (cold, hot)]
+        print(f"   limit {k['itrip']:.0f} A, {k['tdel']*1e6:.2f} us: {cold['ipk']:4.1f} / {hot['ipk']:4.1f} A, {cell[0]:.0f} / {cell[1]:.0f} V")
+
 if __name__ == "__main__":
     # sections as arguments (default all), so they can run as separate processes
-    for a in (sys.argv[1:] or [str(n) for n in range(1, 12)]):
+    for a in (sys.argv[1:] or [str(n) for n in range(1, 13)]):
         globals()["section" + a]()

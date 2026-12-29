@@ -783,145 +783,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "pfc_plugin:+3V3"
-			(power global)
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "#PWR"
-				(at 0 -3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "+3V3"
-				(at 0 3.556 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Power symbol for net \"+3V3\" (IPC net name)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "global power"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "+3V3_0_1"
-				(polyline
-					(pts
-						(xy -0.762 1.27) (xy 0 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 2.54) (xy 0.762 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 0) (xy 0 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "+3V3_1_1"
-				(pin power_in line
-					(at 0 0 90)
-					(length 0)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "pfc_plugin:GND"
 			(power global)
 			(pin_numbers
@@ -1182,6 +1043,145 @@
 						)
 					)
 					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "pfc_plugin:+3V3"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "+3V3"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol for net \"+3V3\" (IPC net name)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "+3V3_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+3V3_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3493,68 +3493,25 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "pfc_plugin:+3V3")
-		(at 38.1 25.4 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "65dbb0d5-06dd-5b89-ba3d-e2993ef28e0d")
-		(property "Reference" "#PWR001"
-			(at 38.1 29.21 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
+	(global_label "VSENS"
+		(shape passive)
+		(at 38.1 25.4 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify left)
 		)
-		(property "Value" "+3V3"
-			(at 38.1 21.844 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
+		(uuid "9b556481-c77b-5ebf-bf21-e205e74c4a05")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 38.1 25.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 38.1 25.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol for net \"+3V3\" (IPC net name)"
-			(at 38.1 25.4 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "7aeba34f-4cdf-5a00-9835-0af0da258870")
-		)
-		(instances
-			(project "pfc_plugin"
-				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR001")
-					(unit 1)
-				)
 			)
 		)
 	)
@@ -3651,7 +3608,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9b556481-c77b-5ebf-bf21-e205e74c4a05")
+		(uuid "1cb3517f-f93a-5ebe-b21c-ceea96d09ff3")
 	)
 	(wire
 		(pts
@@ -3661,7 +3618,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1cb3517f-f93a-5ebe-b21c-ceea96d09ff3")
+		(uuid "785102b9-dc7d-57f7-b619-b94b29f4658b")
 	)
 	(symbol
 		(lib_id "pfc_plugin:R")
@@ -3756,7 +3713,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "785102b9-dc7d-57f7-b619-b94b29f4658b")
+		(uuid "bbd168c2-56f0-5b48-9c17-aa8f6ff4e163")
 	)
 	(symbol
 		(lib_id "pfc_plugin:GND")
@@ -3766,8 +3723,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ae8609b7-ff59-5b91-8ffb-c925be8e8423")
-		(property "Reference" "#PWR002"
+		(uuid "65dbb0d5-06dd-5b89-ba3d-e2993ef28e0d")
+		(property "Reference" "#PWR001"
 			(at 38.1 95.25 0)
 			(effects
 				(font
@@ -3812,12 +3769,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f00e61c9-6660-534d-ad71-4a8a275b4d0a")
+			(uuid "7aeba34f-4cdf-5a00-9835-0af0da258870")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR002")
+					(reference "#PWR001")
 					(unit 1)
 				)
 			)
@@ -3831,13 +3788,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bbd168c2-56f0-5b48-9c17-aa8f6ff4e163")
+		(uuid "92cb8026-39eb-5eee-8fc3-7d746311a385")
 	)
 	(junction
 		(at 38.1 35.56)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "92cb8026-39eb-5eee-8fc3-7d746311a385")
+		(uuid "2a258a1b-a2ef-5cfe-8bf6-9c4c7156a794")
 	)
 	(symbol
 		(lib_id "pfc_plugin:C")
@@ -3932,8 +3889,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "1cd33641-b4c8-55aa-b0e1-3a806bcc33e4")
-		(property "Reference" "#PWR003"
+		(uuid "ae8609b7-ff59-5b91-8ffb-c925be8e8423")
+		(property "Reference" "#PWR002"
 			(at 58.42 49.53 0)
 			(effects
 				(font
@@ -3978,12 +3935,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "fee5949d-c11e-5d6f-a712-0165ebd8d38e")
+			(uuid "f00e61c9-6660-534d-ad71-4a8a275b4d0a")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR003")
+					(reference "#PWR002")
 					(unit 1)
 				)
 			)
@@ -3993,7 +3950,7 @@
 		(at 58.42 35.56)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "2a258a1b-a2ef-5cfe-8bf6-9c4c7156a794")
+		(uuid "d5d2913f-0f94-5669-a4ae-a1c6eda0ef93")
 	)
 	(wire
 		(pts
@@ -4003,13 +3960,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d5d2913f-0f94-5669-a4ae-a1c6eda0ef93")
+		(uuid "621b8abb-eea3-55cc-9215-8e8e3168296f")
 	)
 	(junction
 		(at 38.1 81.28)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "621b8abb-eea3-55cc-9215-8e8e3168296f")
+		(uuid "874064ee-9ee9-51e3-bdc4-0d618f03d3a3")
 	)
 	(symbol
 		(lib_id "pfc_plugin:C")
@@ -4104,8 +4061,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "4a09453e-ea8c-586b-8ff1-7dedf7200bdf")
-		(property "Reference" "#PWR004"
+		(uuid "1cd33641-b4c8-55aa-b0e1-3a806bcc33e4")
+		(property "Reference" "#PWR003"
 			(at 58.42 95.25 0)
 			(effects
 				(font
@@ -4150,12 +4107,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "985796de-2019-5256-b4ae-48723abd703b")
+			(uuid "fee5949d-c11e-5d6f-a712-0165ebd8d38e")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR004")
+					(reference "#PWR003")
 					(unit 1)
 				)
 			)
@@ -4165,7 +4122,7 @@
 		(at 58.42 81.28)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "874064ee-9ee9-51e3-bdc4-0d618f03d3a3")
+		(uuid "93c5f343-a82f-5489-b482-fd4bab9737ae")
 	)
 	(wire
 		(pts
@@ -4175,7 +4132,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "93c5f343-a82f-5489-b482-fd4bab9737ae")
+		(uuid "c205315d-0d1b-5b74-9dc0-b968247002ca")
 	)
 	(global_label "IL_S"
 		(shape passive)
@@ -4187,7 +4144,7 @@
 			)
 			(justify right)
 		)
-		(uuid "c205315d-0d1b-5b74-9dc0-b968247002ca")
+		(uuid "66d39ccd-bbd0-5364-a1ec-cee116c4c428")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 106.68 40.64 0)
 			(effects
@@ -4207,7 +4164,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "66d39ccd-bbd0-5364-a1ec-cee116c4c428")
+		(uuid "78047468-902a-541a-96fd-7fb3fe08171b")
 	)
 	(global_label "IL_S"
 		(shape passive)
@@ -4219,7 +4176,7 @@
 			)
 			(justify right)
 		)
-		(uuid "78047468-902a-541a-96fd-7fb3fe08171b")
+		(uuid "fd9e89b2-126e-5aec-bc18-591ef82e26ec")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 106.68 76.2 0)
 			(effects
@@ -4324,7 +4281,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fd9e89b2-126e-5aec-bc18-591ef82e26ec")
+		(uuid "833fa5de-2c4c-5b45-9722-18427aefd9eb")
 	)
 	(global_label "VCF1_S"
 		(shape passive)
@@ -4336,7 +4293,7 @@
 			)
 			(justify right)
 		)
-		(uuid "833fa5de-2c4c-5b45-9722-18427aefd9eb")
+		(uuid "bef45345-db31-5060-b74d-85a1289a6518")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 60.96 116.84 0)
 			(effects
@@ -4356,7 +4313,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bef45345-db31-5060-b74d-85a1289a6518")
+		(uuid "36d4492c-d400-5883-9ec9-6f7f833bf90e")
 	)
 	(symbol
 		(lib_id "pfc_plugin:R")
@@ -4451,7 +4408,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "36d4492c-d400-5883-9ec9-6f7f833bf90e")
+		(uuid "7962ae50-07c9-5dcc-8254-462cb9762b57")
 	)
 	(global_label "VTH"
 		(shape passive)
@@ -4463,7 +4420,7 @@
 			)
 			(justify right)
 		)
-		(uuid "7962ae50-07c9-5dcc-8254-462cb9762b57")
+		(uuid "4211addf-ad06-5ce9-beb6-d0c0395db641")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 60.96 106.68 0)
 			(effects
@@ -4483,7 +4440,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4211addf-ad06-5ce9-beb6-d0c0395db641")
+		(uuid "f8cd67f5-cfab-55e9-bdf3-c76f06db778c")
 	)
 	(symbol
 		(lib_id "pfc_plugin:R")
@@ -4578,7 +4535,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f8cd67f5-cfab-55e9-bdf3-c76f06db778c")
+		(uuid "a1fc4038-5326-50f9-98cf-bde6d921babd")
 	)
 	(global_label "VBUS_S"
 		(shape passive)
@@ -4590,7 +4547,7 @@
 			)
 			(justify right)
 		)
-		(uuid "a1fc4038-5326-50f9-98cf-bde6d921babd")
+		(uuid "30bffd04-2787-569f-ab29-c77e8593a74b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 60.96 132.08 0)
 			(effects
@@ -4610,7 +4567,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "30bffd04-2787-569f-ab29-c77e8593a74b")
+		(uuid "a1da8faf-2027-563b-848c-1b1ade64d274")
 	)
 	(wire
 		(pts
@@ -4620,7 +4577,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a1da8faf-2027-563b-848c-1b1ade64d274")
+		(uuid "c05c16dd-8c76-5511-ac7e-b6b6d4be1f29")
 	)
 	(wire
 		(pts
@@ -4630,13 +4587,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c05c16dd-8c76-5511-ac7e-b6b6d4be1f29")
+		(uuid "931dcd5d-3f88-5d62-90e7-a0bc58323c99")
 	)
 	(junction
 		(at 88.9 116.84)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "931dcd5d-3f88-5d62-90e7-a0bc58323c99")
+		(uuid "e6a9b81e-d00d-52af-8253-9b1390cbd1b8")
 	)
 	(wire
 		(pts
@@ -4646,7 +4603,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e6a9b81e-d00d-52af-8253-9b1390cbd1b8")
+		(uuid "4f492e78-51b5-55b7-8d31-a14cd24058d5")
 	)
 	(wire
 		(pts
@@ -4656,7 +4613,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4f492e78-51b5-55b7-8d31-a14cd24058d5")
+		(uuid "6a533400-812a-5419-b6c3-b9f8684c1d26")
 	)
 	(wire
 		(pts
@@ -4666,7 +4623,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6a533400-812a-5419-b6c3-b9f8684c1d26")
+		(uuid "c678b519-05ba-555d-a9cc-091187df4358")
 	)
 	(symbol
 		(lib_id "pfc_plugin:R")
@@ -4761,8 +4718,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c910bd3d-a44a-59eb-8f17-c89f31056338")
-		(property "Reference" "#PWR005"
+		(uuid "4a09453e-ea8c-586b-8ff1-7dedf7200bdf")
+		(property "Reference" "#PWR004"
 			(at 93.98 146.05 0)
 			(effects
 				(font
@@ -4807,12 +4764,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f27e3fac-da81-5b53-8e16-166bde15c856")
+			(uuid "985796de-2019-5256-b4ae-48723abd703b")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR005")
+					(reference "#PWR004")
 					(unit 1)
 				)
 			)
@@ -4822,7 +4779,7 @@
 		(at 93.98 132.08)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "c678b519-05ba-555d-a9cc-091187df4358")
+		(uuid "43dee483-7d10-5f54-bae1-79133d2d7ecc")
 	)
 	(symbol
 		(lib_id "pfc_plugin:C")
@@ -4917,8 +4874,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "1a4c200d-04ea-522f-98e8-1e82844e5d42")
-		(property "Reference" "#PWR006"
+		(uuid "c910bd3d-a44a-59eb-8f17-c89f31056338")
+		(property "Reference" "#PWR005"
 			(at 101.6 130.81 0)
 			(effects
 				(font
@@ -4963,12 +4920,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0a44fec3-9943-55c4-bb33-db5314b24dc4")
+			(uuid "f27e3fac-da81-5b53-8e16-166bde15c856")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR006")
+					(reference "#PWR005")
 					(unit 1)
 				)
 			)
@@ -4978,7 +4935,7 @@
 		(at 101.6 116.84)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "43dee483-7d10-5f54-bae1-79133d2d7ecc")
+		(uuid "059af827-2e65-5b85-b7f1-fd46ac23ad66")
 	)
 	(symbol
 		(lib_id "pfc_plugin:C")
@@ -5073,8 +5030,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "27a067fa-d095-55e9-8590-69986ec414d5")
-		(property "Reference" "#PWR007"
+		(uuid "1a4c200d-04ea-522f-98e8-1e82844e5d42")
+		(property "Reference" "#PWR006"
 			(at 109.22 146.05 0)
 			(effects
 				(font
@@ -5119,12 +5076,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "14f903df-1efd-5e6d-bb97-f3c425b58200")
+			(uuid "0a44fec3-9943-55c4-bb33-db5314b24dc4")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR007")
+					(reference "#PWR006")
 					(unit 1)
 				)
 			)
@@ -5134,7 +5091,7 @@
 		(at 109.22 132.08)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "059af827-2e65-5b85-b7f1-fd46ac23ad66")
+		(uuid "138a6694-6159-545d-a4e8-96ae9d99f300")
 	)
 	(symbol
 		(lib_id "pfc_plugin:R")
@@ -5229,7 +5186,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "138a6694-6159-545d-a4e8-96ae9d99f300")
+		(uuid "d79bbc81-b520-54ef-ab2f-d75796e8cb8c")
 	)
 	(global_label "VCF2_S"
 		(shape passive)
@@ -5241,7 +5198,7 @@
 			)
 			(justify right)
 		)
-		(uuid "d79bbc81-b520-54ef-ab2f-d75796e8cb8c")
+		(uuid "5b174f1c-9125-51ad-a4e3-7b0436f5b11d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 60.96 157.48 0)
 			(effects
@@ -5261,7 +5218,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5b174f1c-9125-51ad-a4e3-7b0436f5b11d")
+		(uuid "c6ef95d2-e0d5-5f61-9282-9c43bc70908d")
 	)
 	(symbol
 		(lib_id "pfc_plugin:R")
@@ -5356,7 +5313,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c6ef95d2-e0d5-5f61-9282-9c43bc70908d")
+		(uuid "d945b4dc-6dda-53be-b7c1-ef22a4c809ac")
 	)
 	(global_label "VTH"
 		(shape passive)
@@ -5368,7 +5325,7 @@
 			)
 			(justify right)
 		)
-		(uuid "d945b4dc-6dda-53be-b7c1-ef22a4c809ac")
+		(uuid "5043bf52-cb43-5049-9768-df96b6f15e0d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 60.96 147.32 0)
 			(effects
@@ -5388,7 +5345,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5043bf52-cb43-5049-9768-df96b6f15e0d")
+		(uuid "e064e991-8885-5a67-ba24-65e442248d1b")
 	)
 	(symbol
 		(lib_id "pfc_plugin:R")
@@ -5483,7 +5440,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e064e991-8885-5a67-ba24-65e442248d1b")
+		(uuid "1ebc9042-94a4-5217-aa93-fc156856e0a4")
 	)
 	(global_label "VCF1_S"
 		(shape passive)
@@ -5495,7 +5452,7 @@
 			)
 			(justify right)
 		)
-		(uuid "1ebc9042-94a4-5217-aa93-fc156856e0a4")
+		(uuid "addf212a-d02b-5495-b915-14b054b73b88")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 60.96 172.72 0)
 			(effects
@@ -5515,7 +5472,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "addf212a-d02b-5495-b915-14b054b73b88")
+		(uuid "c5b0eeb7-9afa-5c2c-a5f9-4866e471ca71")
 	)
 	(wire
 		(pts
@@ -5525,7 +5482,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c5b0eeb7-9afa-5c2c-a5f9-4866e471ca71")
+		(uuid "5a5f7982-53c1-5138-aaaa-e016be9bdb88")
 	)
 	(wire
 		(pts
@@ -5535,13 +5492,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5a5f7982-53c1-5138-aaaa-e016be9bdb88")
+		(uuid "9faa2a4e-b31c-57e4-bebc-22777ad237be")
 	)
 	(junction
 		(at 88.9 157.48)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "9faa2a4e-b31c-57e4-bebc-22777ad237be")
+		(uuid "52e68836-5dd4-5841-87a2-be48b05a23d3")
 	)
 	(wire
 		(pts
@@ -5551,7 +5508,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "52e68836-5dd4-5841-87a2-be48b05a23d3")
+		(uuid "83049acf-4c1a-565c-9137-464af981436d")
 	)
 	(wire
 		(pts
@@ -5561,7 +5518,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "83049acf-4c1a-565c-9137-464af981436d")
+		(uuid "957d970d-065d-58dc-9a40-1ca573875932")
 	)
 	(wire
 		(pts
@@ -5571,7 +5528,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "957d970d-065d-58dc-9a40-1ca573875932")
+		(uuid "e53b153b-46f6-5fc9-bc14-ad66ffbe2a1c")
 	)
 	(symbol
 		(lib_id "pfc_plugin:R")
@@ -5666,8 +5623,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0103bc3a-3dc1-5bb0-93e6-75c4896e2363")
-		(property "Reference" "#PWR008"
+		(uuid "27a067fa-d095-55e9-8590-69986ec414d5")
+		(property "Reference" "#PWR007"
 			(at 93.98 186.69 0)
 			(effects
 				(font
@@ -5712,12 +5669,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "00a08801-911e-5c63-89c8-b15d1f63a6ae")
+			(uuid "14f903df-1efd-5e6d-bb97-f3c425b58200")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR008")
+					(reference "#PWR007")
 					(unit 1)
 				)
 			)
@@ -5727,7 +5684,7 @@
 		(at 93.98 172.72)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "e53b153b-46f6-5fc9-bc14-ad66ffbe2a1c")
+		(uuid "25c0ea80-cc13-5d4b-8a1c-2ab0319a60c2")
 	)
 	(symbol
 		(lib_id "pfc_plugin:C")
@@ -5822,8 +5779,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "6c9efeb6-657f-5ad0-9a8a-18ec049bf014")
-		(property "Reference" "#PWR009"
+		(uuid "0103bc3a-3dc1-5bb0-93e6-75c4896e2363")
+		(property "Reference" "#PWR008"
 			(at 101.6 171.45 0)
 			(effects
 				(font
@@ -5868,12 +5825,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6e2462c1-eb2b-501a-82a5-669f90dfa7cb")
+			(uuid "00a08801-911e-5c63-89c8-b15d1f63a6ae")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR009")
+					(reference "#PWR008")
 					(unit 1)
 				)
 			)
@@ -5883,7 +5840,7 @@
 		(at 101.6 157.48)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "25c0ea80-cc13-5d4b-8a1c-2ab0319a60c2")
+		(uuid "8bfef6d8-61f1-5f80-b163-f512985032fd")
 	)
 	(symbol
 		(lib_id "pfc_plugin:C")
@@ -5978,8 +5935,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "60cb7f3f-6137-5c22-9330-2068cddde401")
-		(property "Reference" "#PWR010"
+		(uuid "6c9efeb6-657f-5ad0-9a8a-18ec049bf014")
+		(property "Reference" "#PWR009"
 			(at 109.22 186.69 0)
 			(effects
 				(font
@@ -6024,12 +5981,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "471a9a32-b407-5965-8e97-6a6e8046b6e0")
+			(uuid "6e2462c1-eb2b-501a-82a5-669f90dfa7cb")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR010")
+					(reference "#PWR009")
 					(unit 1)
 				)
 			)
@@ -6039,7 +5996,7 @@
 		(at 109.22 172.72)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "8bfef6d8-61f1-5f80-b163-f512985032fd")
+		(uuid "d0923eff-db5a-5e76-bcd4-906921f94eaf")
 	)
 	(wire
 		(pts
@@ -6049,7 +6006,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d0923eff-db5a-5e76-bcd4-906921f94eaf")
+		(uuid "acd3299c-8d72-54f3-b97e-6fe045085ecf")
 	)
 	(global_label "VTH"
 		(shape passive)
@@ -6061,7 +6018,7 @@
 			)
 			(justify right)
 		)
-		(uuid "acd3299c-8d72-54f3-b97e-6fe045085ecf")
+		(uuid "7a01b29d-ec91-5d17-91dd-6127a8e9161e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 106.68 198.12 0)
 			(effects
@@ -6081,7 +6038,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7a01b29d-ec91-5d17-91dd-6127a8e9161e")
+		(uuid "abc14f32-c205-5e3f-83f2-d6a5b344f2a0")
 	)
 	(global_label "VCF2_S"
 		(shape passive)
@@ -6093,7 +6050,7 @@
 			)
 			(justify right)
 		)
-		(uuid "abc14f32-c205-5e3f-83f2-d6a5b344f2a0")
+		(uuid "65665004-90a1-54a8-8f55-9fcc0deaa9a3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 106.68 203.2 0)
 			(effects
@@ -6198,8 +6155,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0014cc74-c18d-5cf1-85d6-d2dfe2a64e35")
-		(property "Reference" "#PWR011"
+		(uuid "60cb7f3f-6137-5c22-9330-2068cddde401")
+		(property "Reference" "#PWR010"
 			(at 71.12 234.95 0)
 			(effects
 				(font
@@ -6244,12 +6201,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1dd8994c-980a-5f02-b02c-85b31e11fe27")
+			(uuid "471a9a32-b407-5965-8e97-6a6e8046b6e0")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR011")
+					(reference "#PWR010")
 					(unit 1)
 				)
 			)
@@ -6263,7 +6220,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "65665004-90a1-54a8-8f55-9fcc0deaa9a3")
+		(uuid "b2e1112c-7772-58f2-93f7-67d7bd0699dd")
 	)
 	(symbol
 		(lib_id "pfc_plugin:R")
@@ -6358,8 +6315,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "5d85902d-eb93-5093-89bc-eac2c9d1b356")
-		(property "Reference" "#PWR012"
+		(uuid "0014cc74-c18d-5cf1-85d6-d2dfe2a64e35")
+		(property "Reference" "#PWR011"
 			(at 71.12 252.73 0)
 			(effects
 				(font
@@ -6404,12 +6361,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d1890cd6-714c-50ec-9748-b70a624e48a8")
+			(uuid "1dd8994c-980a-5f02-b02c-85b31e11fe27")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR012")
+					(reference "#PWR011")
 					(unit 1)
 				)
 			)
@@ -6419,7 +6376,7 @@
 		(at 71.12 238.76)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "b2e1112c-7772-58f2-93f7-67d7bd0699dd")
+		(uuid "8c195633-ae99-50f1-93d0-27026d4f11d4")
 	)
 	(wire
 		(pts
@@ -6429,7 +6386,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8c195633-ae99-50f1-93d0-27026d4f11d4")
+		(uuid "e9ff039b-f07d-5704-af75-b70e1b828b3e")
 	)
 	(global_label "VBUS_S"
 		(shape passive)
@@ -6441,7 +6398,7 @@
 			)
 			(justify right)
 		)
-		(uuid "e9ff039b-f07d-5704-af75-b70e1b828b3e")
+		(uuid "d4b57e94-768b-5f84-8547-932bdf57242f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 106.68 243.84 0)
 			(effects
@@ -6558,7 +6515,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d4b57e94-768b-5f84-8547-932bdf57242f")
+		(uuid "1d3fc98a-d6ed-50d3-ba7d-074d331f8b1c")
 	)
 	(global_label "nFAULT"
 		(shape passive)
@@ -6570,7 +6527,7 @@
 			)
 			(justify right)
 		)
-		(uuid "1d3fc98a-d6ed-50d3-ba7d-074d331f8b1c")
+		(uuid "ecde152c-34b7-58f1-b221-70cb18047a56")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 213.36 58.42 0)
 			(effects
@@ -6675,8 +6632,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "4515bb14-1f7f-5719-bae3-0d1daaa8480a")
-		(property "Reference" "#PWR013"
+		(uuid "5d85902d-eb93-5093-89bc-eac2c9d1b356")
+		(property "Reference" "#PWR012"
 			(at 228.6 54.61 0)
 			(effects
 				(font
@@ -6721,12 +6678,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0e8ac7e9-3555-56b5-aec1-3a5d7e136a09")
+			(uuid "d1890cd6-714c-50ec-9748-b70a624e48a8")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR013")
+					(reference "#PWR012")
 					(unit 1)
 				)
 			)
@@ -6736,7 +6693,7 @@
 		(at 228.6 58.42)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "ecde152c-34b7-58f1-b221-70cb18047a56")
+		(uuid "98367a33-aedb-57be-a4c3-bbb7b2aa8983")
 	)
 	(wire
 		(pts
@@ -6746,7 +6703,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "98367a33-aedb-57be-a4c3-bbb7b2aa8983")
+		(uuid "f5054651-a386-52ad-8876-69ef2cbdeee9")
 	)
 	(global_label "SUP_EN"
 		(shape passive)
@@ -6758,7 +6715,7 @@
 			)
 			(justify right)
 		)
-		(uuid "f5054651-a386-52ad-8876-69ef2cbdeee9")
+		(uuid "16054e9b-4d0e-575a-a1c7-388d4c7c7a34")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 241.3 63.5 0)
 			(effects
@@ -6778,7 +6735,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "16054e9b-4d0e-575a-a1c7-388d4c7c7a34")
+		(uuid "b91992c0-cd28-5f5a-93e4-85620ef9d3ca")
 	)
 	(label "HOLD_N"
 		(at 241.3 68.58 180)
@@ -6788,7 +6745,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "b91992c0-cd28-5f5a-93e4-85620ef9d3ca")
+		(uuid "db85060d-299a-5209-a6d8-4324173c721d")
 	)
 	(symbol
 		(lib_id "pfc_plugin:+3V3")
@@ -6798,8 +6755,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "2e143803-92c3-5bca-aa64-3d0ea8583527")
-		(property "Reference" "#PWR014"
+		(uuid "4515bb14-1f7f-5719-bae3-0d1daaa8480a")
+		(property "Reference" "#PWR013"
 			(at 261.62 57.15 0)
 			(effects
 				(font
@@ -6844,12 +6801,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "715c21eb-f913-5bb8-a3bd-0d5169480bfc")
+			(uuid "0e8ac7e9-3555-56b5-aec1-3a5d7e136a09")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR014")
+					(reference "#PWR013")
 					(unit 1)
 				)
 			)
@@ -6863,8 +6820,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "be082bb7-52c5-541e-803e-b5b4dd4c7695")
-		(property "Reference" "#PWR015"
+		(uuid "2e143803-92c3-5bca-aa64-3d0ea8583527")
+		(property "Reference" "#PWR014"
 			(at 261.62 80.01 0)
 			(effects
 				(font
@@ -6909,12 +6866,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0ec44ccd-666b-5fd7-a8d3-a1ca6ae1dce9")
+			(uuid "715c21eb-f913-5bb8-a3bd-0d5169480bfc")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR015")
+					(reference "#PWR014")
 					(unit 1)
 				)
 			)
@@ -7015,7 +6972,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "db85060d-299a-5209-a6d8-4324173c721d")
+		(uuid "7fe08e66-11da-50fd-9c71-341979621152")
 	)
 	(label "TRIP"
 		(at 276.86 63.5 0)
@@ -7025,7 +6982,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7fe08e66-11da-50fd-9c71-341979621152")
+		(uuid "499fef53-5d67-5b90-9a1d-05ddd5fd55e4")
 	)
 	(symbol
 		(lib_id "pfc_plugin:R")
@@ -7120,7 +7077,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "499fef53-5d67-5b90-9a1d-05ddd5fd55e4")
+		(uuid "c55b5f4c-aa98-54e3-a430-9b3e08ac9f4d")
 	)
 	(label "OK_INT"
 		(at 326.39 63.5 0)
@@ -7130,7 +7087,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c55b5f4c-aa98-54e3-a430-9b3e08ac9f4d")
+		(uuid "3fa98ade-97ec-5e2c-8a0f-b2f384eb1a3d")
 	)
 	(wire
 		(pts
@@ -7140,7 +7097,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3fa98ade-97ec-5e2c-8a0f-b2f384eb1a3d")
+		(uuid "cecc03cc-e042-52fe-b9ba-9e8a94452f8d")
 	)
 	(global_label "PFC_OK"
 		(shape passive)
@@ -7152,7 +7109,7 @@
 			)
 			(justify left)
 		)
-		(uuid "cecc03cc-e042-52fe-b9ba-9e8a94452f8d")
+		(uuid "2951d6cf-f525-5efd-8e9b-e7245cef6570")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 353.06 63.5 0)
 			(effects
@@ -7260,7 +7217,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2951d6cf-f525-5efd-8e9b-e7245cef6570")
+		(uuid "7a936251-39bc-5df2-976e-a5720213b35d")
 	)
 	(global_label "PFC_GATE_EN"
 		(shape passive)
@@ -7272,7 +7229,7 @@
 			)
 			(justify right)
 		)
-		(uuid "7a936251-39bc-5df2-976e-a5720213b35d")
+		(uuid "8c72b542-9fa1-521a-ac79-0268979bc8e3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 223.52 106.68 0)
 			(effects
@@ -7377,8 +7334,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "37bc89ea-42b5-511d-818e-d34c425208de")
-		(property "Reference" "#PWR016"
+		(uuid "be082bb7-52c5-541e-803e-b5b4dd4c7695")
+		(property "Reference" "#PWR015"
 			(at 231.14 120.65 0)
 			(effects
 				(font
@@ -7423,12 +7380,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "7353cb72-6b17-581b-806b-33511484d5a8")
+			(uuid "0ec44ccd-666b-5fd7-a8d3-a1ca6ae1dce9")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR016")
+					(reference "#PWR015")
 					(unit 1)
 				)
 			)
@@ -7438,7 +7395,7 @@
 		(at 231.14 106.68)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "8c72b542-9fa1-521a-ac79-0268979bc8e3")
+		(uuid "7cbcedee-e22a-50bf-87e6-13e5792e9045")
 	)
 	(wire
 		(pts
@@ -7448,7 +7405,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7cbcedee-e22a-50bf-87e6-13e5792e9045")
+		(uuid "8ac39f01-0b09-5557-adec-d8d4074e078a")
 	)
 	(label "TRIP"
 		(at 245.11 111.76 180)
@@ -7458,7 +7415,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "8ac39f01-0b09-5557-adec-d8d4074e078a")
+		(uuid "3323e26b-7b39-555b-8c68-56285a89ea0b")
 	)
 	(wire
 		(pts
@@ -7468,7 +7425,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3323e26b-7b39-555b-8c68-56285a89ea0b")
+		(uuid "edccc86a-5c7e-5268-8ce3-66cb520fef0b")
 	)
 	(label "HOLD_N"
 		(at 279.4 109.22 0)
@@ -7478,7 +7435,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "edccc86a-5c7e-5268-8ce3-66cb520fef0b")
+		(uuid "36b528eb-5d35-5cab-8967-11394146c055")
 	)
 	(symbol
 		(lib_id "pfc_plugin:74LVC2G00")
@@ -7576,7 +7533,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "36b528eb-5d35-5cab-8967-11394146c055")
+		(uuid "743482af-3ff9-5ef7-a3fd-fb3be9769c33")
 	)
 	(global_label "PFC_GATE_EN"
 		(shape passive)
@@ -7588,7 +7545,7 @@
 			)
 			(justify right)
 		)
-		(uuid "743482af-3ff9-5ef7-a3fd-fb3be9769c33")
+		(uuid "1a2277ae-3ca2-57d3-a4ae-41affda1cc92")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 241.3 139.7 0)
 			(effects
@@ -7608,7 +7565,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1a2277ae-3ca2-57d3-a4ae-41affda1cc92")
+		(uuid "d2b5103b-9578-5a21-ae6e-596a206f517d")
 	)
 	(label "OK_INT"
 		(at 241.3 144.78 180)
@@ -7618,7 +7575,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "d2b5103b-9578-5a21-ae6e-596a206f517d")
+		(uuid "4210c6fd-45fa-5353-9967-e7f8e6745029")
 	)
 	(symbol
 		(lib_id "pfc_plugin:74LVC2G04")
@@ -7715,7 +7672,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4210c6fd-45fa-5353-9967-e7f8e6745029")
+		(uuid "665d27d7-573f-5cb4-ae6b-18a4c8c2e4fd")
 	)
 	(wire
 		(pts
@@ -7725,7 +7682,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "665d27d7-573f-5cb4-ae6b-18a4c8c2e4fd")
+		(uuid "ded99672-e7ab-572f-8be5-8577f00ba4e2")
 	)
 	(wire
 		(pts
@@ -7735,13 +7692,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ded99672-e7ab-572f-8be5-8577f00ba4e2")
+		(uuid "1d9321d9-e7d2-55ce-a37b-7d06c0c5b3ab")
 	)
 	(junction
 		(at 284.48 142.24)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "1d9321d9-e7d2-55ce-a37b-7d06c0c5b3ab")
+		(uuid "cbce1193-f1c5-5f18-91f7-1c6fb4437d53")
 	)
 	(global_label "DRV_DIS"
 		(shape passive)
@@ -7753,7 +7710,7 @@
 			)
 			(justify left)
 		)
-		(uuid "cbce1193-f1c5-5f18-91f7-1c6fb4437d53")
+		(uuid "71b4b70a-e5b3-5120-95c5-1838657a624f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 289.56 132.08 0)
 			(effects
@@ -7773,7 +7730,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "71b4b70a-e5b3-5120-95c5-1838657a624f")
+		(uuid "e0649f42-c17d-57a2-8895-d09a39e556a7")
 	)
 	(global_label "DRV_EN"
 		(shape passive)
@@ -7785,7 +7742,7 @@
 			)
 			(justify left)
 		)
-		(uuid "e0649f42-c17d-57a2-8895-d09a39e556a7")
+		(uuid "95aa2d73-1b4b-5da3-af51-9f80968e0811")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 353.06 142.24 0)
 			(effects
@@ -7890,8 +7847,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a29e18e4-dec1-578e-b275-4413d83a7748")
-		(property "Reference" "#PWR017"
+		(uuid "37bc89ea-42b5-511d-818e-d34c425208de")
+		(property "Reference" "#PWR016"
 			(at 337.82 156.21 0)
 			(effects
 				(font
@@ -7936,12 +7893,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "76a93a84-9dc0-54bc-a07d-372eddcc63e7")
+			(uuid "7353cb72-6b17-581b-806b-33511484d5a8")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR017")
+					(reference "#PWR016")
 					(unit 1)
 				)
 			)
@@ -7951,7 +7908,7 @@
 		(at 337.82 142.24)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "95aa2d73-1b4b-5da3-af51-9f80968e0811")
+		(uuid "a50368f3-2abd-5439-aeed-aeb97e5ba122")
 	)
 	(symbol
 		(lib_id "pfc_plugin:R")
@@ -8046,8 +8003,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "92767781-03c4-5329-8e34-a62b51ea0bf4")
-		(property "Reference" "#PWR018"
+		(uuid "a29e18e4-dec1-578e-b275-4413d83a7748")
+		(property "Reference" "#PWR017"
 			(at 312.42 100.33 0)
 			(effects
 				(font
@@ -8092,12 +8049,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9fbf8040-57d2-59e3-9d34-deabe05bd4de")
+			(uuid "76a93a84-9dc0-54bc-a07d-372eddcc63e7")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR018")
+					(reference "#PWR017")
 					(unit 1)
 				)
 			)
@@ -8111,7 +8068,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a50368f3-2abd-5439-aeed-aeb97e5ba122")
+		(uuid "5a994499-649f-5b41-adfc-4ac6e3b186d6")
 	)
 	(wire
 		(pts
@@ -8121,7 +8078,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5a994499-649f-5b41-adfc-4ac6e3b186d6")
+		(uuid "48dbed22-7b5a-5594-ac02-45caf6a13f64")
 	)
 	(global_label "SUP_EN"
 		(shape passive)
@@ -8133,7 +8090,7 @@
 			)
 			(justify left)
 		)
-		(uuid "48dbed22-7b5a-5594-ac02-45caf6a13f64")
+		(uuid "47866596-b770-5ba7-80c5-d9f7b85c03fb")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 317.5 109.22 0)
 			(effects
@@ -8238,7 +8195,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "47866596-b770-5ba7-80c5-d9f7b85c03fb")
+		(uuid "9cb4d790-0f1d-5b80-aac1-12169d590b2b")
 	)
 	(symbol
 		(lib_id "pfc_plugin:+3V3")
@@ -8248,8 +8205,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "0a951ae7-16bc-5d70-9785-e663adf4b7b0")
-		(property "Reference" "#PWR019"
+		(uuid "92767781-03c4-5329-8e34-a62b51ea0bf4")
+		(property "Reference" "#PWR018"
 			(at 215.9 177.8 0)
 			(effects
 				(font
@@ -8294,12 +8251,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5242c677-be7d-53bf-889e-d196942da245")
+			(uuid "9fbf8040-57d2-59e3-9d34-deabe05bd4de")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR019")
+					(reference "#PWR018")
 					(unit 1)
 				)
 			)
@@ -8313,8 +8270,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f863ca1c-80f9-5c53-ae96-33d2933ca954")
-		(property "Reference" "#PWR020"
+		(uuid "0a951ae7-16bc-5d70-9785-e663adf4b7b0")
+		(property "Reference" "#PWR019"
 			(at 215.9 199.39 0)
 			(effects
 				(font
@@ -8359,12 +8316,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "607f5d88-b6e7-5d6e-9eea-1d35690151f2")
+			(uuid "5242c677-be7d-53bf-889e-d196942da245")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR020")
+					(reference "#PWR019")
 					(unit 1)
 				)
 			)
@@ -8374,7 +8331,7 @@
 		(at 215.9 173.99)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "9cb4d790-0f1d-5b80-aac1-12169d590b2b")
+		(uuid "a77f082f-4cb0-531a-bb30-8383589b6469")
 	)
 	(wire
 		(pts
@@ -8384,7 +8341,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a77f082f-4cb0-531a-bb30-8383589b6469")
+		(uuid "60d60a84-3d2f-56c0-b066-274799ae8a9d")
 	)
 	(symbol
 		(lib_id "pfc_plugin:C")
@@ -8479,8 +8436,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e843ef06-d150-532a-8566-8b48e66ca440")
-		(property "Reference" "#PWR021"
+		(uuid "f863ca1c-80f9-5c53-ae96-33d2933ca954")
+		(property "Reference" "#PWR020"
 			(at 233.68 187.96 0)
 			(effects
 				(font
@@ -8525,12 +8482,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "3840d1a6-0bfd-561e-a9a7-7ae30c4faa59")
+			(uuid "607f5d88-b6e7-5d6e-9eea-1d35690151f2")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR021")
+					(reference "#PWR020")
 					(unit 1)
 				)
 			)
@@ -8629,7 +8586,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "60d60a84-3d2f-56c0-b066-274799ae8a9d")
+		(uuid "745d4071-b06a-5ea6-bd96-ca18a60bbc8e")
 	)
 	(symbol
 		(lib_id "pfc_plugin:+3V3")
@@ -8639,8 +8596,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "13e7dfb4-3c4d-5695-be74-f12d50685d20")
-		(property "Reference" "#PWR022"
+		(uuid "e843ef06-d150-532a-8566-8b48e66ca440")
+		(property "Reference" "#PWR021"
 			(at 251.46 177.8 0)
 			(effects
 				(font
@@ -8685,12 +8642,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f5542aa8-fce4-5611-b282-8d0bdad9232d")
+			(uuid "3840d1a6-0bfd-561e-a9a7-7ae30c4faa59")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR022")
+					(reference "#PWR021")
 					(unit 1)
 				)
 			)
@@ -8704,8 +8661,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "8d03e248-135a-5271-9027-18142fca55b0")
-		(property "Reference" "#PWR023"
+		(uuid "13e7dfb4-3c4d-5695-be74-f12d50685d20")
+		(property "Reference" "#PWR022"
 			(at 251.46 199.39 0)
 			(effects
 				(font
@@ -8750,12 +8707,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "7db8de00-3489-55d8-b53d-88cfd9ed50a4")
+			(uuid "f5542aa8-fce4-5611-b282-8d0bdad9232d")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR023")
+					(reference "#PWR022")
 					(unit 1)
 				)
 			)
@@ -8765,7 +8722,7 @@
 		(at 251.46 173.99)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "745d4071-b06a-5ea6-bd96-ca18a60bbc8e")
+		(uuid "d8983322-9a99-5768-8cc4-44a8c5e61f0d")
 	)
 	(wire
 		(pts
@@ -8775,7 +8732,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d8983322-9a99-5768-8cc4-44a8c5e61f0d")
+		(uuid "997d163c-ad1e-5b6a-8eb6-a46121dc917c")
 	)
 	(symbol
 		(lib_id "pfc_plugin:C")
@@ -8870,8 +8827,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d84413e4-4240-5a85-96c2-bb35016b35a9")
-		(property "Reference" "#PWR024"
+		(uuid "8d03e248-135a-5271-9027-18142fca55b0")
+		(property "Reference" "#PWR023"
 			(at 269.24 187.96 0)
 			(effects
 				(font
@@ -8916,12 +8873,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "37cececf-5991-50a8-a2b9-79e5891a9987")
+			(uuid "7db8de00-3489-55d8-b53d-88cfd9ed50a4")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR024")
+					(reference "#PWR023")
 					(unit 1)
 				)
 			)
@@ -9020,7 +8977,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "997d163c-ad1e-5b6a-8eb6-a46121dc917c")
+		(uuid "56dce363-1c45-573c-9ab9-67f60505d040")
 	)
 	(symbol
 		(lib_id "pfc_plugin:+3V3")
@@ -9030,8 +8987,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "fb5d6462-e737-54d6-8ae2-cbd880ced12a")
-		(property "Reference" "#PWR025"
+		(uuid "d84413e4-4240-5a85-96c2-bb35016b35a9")
+		(property "Reference" "#PWR024"
 			(at 287.02 177.8 0)
 			(effects
 				(font
@@ -9076,12 +9033,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "bf90c942-a57a-5ce2-8388-6655341e8e74")
+			(uuid "37cececf-5991-50a8-a2b9-79e5891a9987")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR025")
+					(reference "#PWR024")
 					(unit 1)
 				)
 			)
@@ -9095,8 +9052,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ed525598-657c-51dd-bc15-820532a6b3ab")
-		(property "Reference" "#PWR026"
+		(uuid "fb5d6462-e737-54d6-8ae2-cbd880ced12a")
+		(property "Reference" "#PWR025"
 			(at 287.02 199.39 0)
 			(effects
 				(font
@@ -9141,12 +9098,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "b561337a-0f9b-5cd7-804d-9869fc669597")
+			(uuid "bf90c942-a57a-5ce2-8388-6655341e8e74")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR026")
+					(reference "#PWR025")
 					(unit 1)
 				)
 			)
@@ -9156,7 +9113,7 @@
 		(at 287.02 173.99)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "56dce363-1c45-573c-9ab9-67f60505d040")
+		(uuid "b4c11eb0-c4c0-53e7-b787-6cb18b13e82b")
 	)
 	(wire
 		(pts
@@ -9166,7 +9123,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b4c11eb0-c4c0-53e7-b787-6cb18b13e82b")
+		(uuid "dbe270b2-d16c-5f7e-92f0-7f57fea7db44")
 	)
 	(symbol
 		(lib_id "pfc_plugin:C")
@@ -9261,8 +9218,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f3bfbbad-7578-586c-a177-0ddeae722ff6")
-		(property "Reference" "#PWR027"
+		(uuid "ed525598-657c-51dd-bc15-820532a6b3ab")
+		(property "Reference" "#PWR026"
 			(at 304.8 187.96 0)
 			(effects
 				(font
@@ -9307,12 +9264,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "35f9fb7a-0714-598d-ad50-044c920d8e5d")
+			(uuid "b561337a-0f9b-5cd7-804d-9869fc669597")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR027")
+					(reference "#PWR026")
 					(unit 1)
 				)
 			)
@@ -9413,7 +9370,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "dbe270b2-d16c-5f7e-92f0-7f57fea7db44")
+		(uuid "22fcc2d9-73e2-523a-b7b0-d6bd65ab1c96")
 	)
 	(symbol
 		(lib_id "pfc_plugin:+3V3")
@@ -9423,8 +9380,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "5992df7c-4836-59bf-9baf-936d3643249a")
-		(property "Reference" "#PWR028"
+		(uuid "f3bfbbad-7578-586c-a177-0ddeae722ff6")
+		(property "Reference" "#PWR027"
 			(at 325.12 175.26 0)
 			(effects
 				(font
@@ -9469,12 +9426,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a7a14898-f3cd-5194-9046-5e786af20b97")
+			(uuid "35f9fb7a-0714-598d-ad50-044c920d8e5d")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR028")
+					(reference "#PWR027")
 					(unit 1)
 				)
 			)
@@ -9488,8 +9445,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "21bf33f4-bd98-5eb0-b00d-357fdfe480f4")
-		(property "Reference" "#PWR029"
+		(uuid "5992df7c-4836-59bf-9baf-936d3643249a")
+		(property "Reference" "#PWR028"
 			(at 325.12 201.93 0)
 			(effects
 				(font
@@ -9534,12 +9491,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "db475d29-9811-5abf-9603-9052411275e1")
+			(uuid "a7a14898-f3cd-5194-9046-5e786af20b97")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR029")
+					(reference "#PWR028")
 					(unit 1)
 				)
 			)
@@ -9549,7 +9506,7 @@
 		(at 325.12 171.45)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "22fcc2d9-73e2-523a-b7b0-d6bd65ab1c96")
+		(uuid "0360f972-1425-5b28-a1c2-401edd54bb12")
 	)
 	(wire
 		(pts
@@ -9559,7 +9516,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0360f972-1425-5b28-a1c2-401edd54bb12")
+		(uuid "cef6a8e2-0e64-511e-9779-d613542509c3")
 	)
 	(symbol
 		(lib_id "pfc_plugin:C")
@@ -9654,8 +9611,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f7b89b4d-8ad0-5cce-8804-fd6f896577e5")
-		(property "Reference" "#PWR030"
+		(uuid "21bf33f4-bd98-5eb0-b00d-357fdfe480f4")
+		(property "Reference" "#PWR029"
 			(at 342.9 185.42 0)
 			(effects
 				(font
@@ -9700,12 +9657,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "44177b6b-b65b-5b5a-99b9-a08de0d9cc00")
+			(uuid "db475d29-9811-5abf-9603-9052411275e1")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR030")
+					(reference "#PWR029")
 					(unit 1)
 				)
 			)
@@ -9806,7 +9763,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cef6a8e2-0e64-511e-9779-d613542509c3")
+		(uuid "c1317309-b75c-56fb-8ab3-32214b274996")
 	)
 	(symbol
 		(lib_id "pfc_plugin:+3V3")
@@ -9816,8 +9773,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "837cf858-5b90-5429-85a0-767a3e89a56e")
-		(property "Reference" "#PWR031"
+		(uuid "f7b89b4d-8ad0-5cce-8804-fd6f896577e5")
+		(property "Reference" "#PWR030"
 			(at 360.68 175.26 0)
 			(effects
 				(font
@@ -9862,12 +9819,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "b6c2b990-22e2-593f-9d9a-05fa91f3b93b")
+			(uuid "44177b6b-b65b-5b5a-99b9-a08de0d9cc00")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR031")
+					(reference "#PWR030")
 					(unit 1)
 				)
 			)
@@ -9881,8 +9838,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "53bc0c68-f021-56ee-813a-e222cf368bef")
-		(property "Reference" "#PWR032"
+		(uuid "837cf858-5b90-5429-85a0-767a3e89a56e")
+		(property "Reference" "#PWR031"
 			(at 360.68 201.93 0)
 			(effects
 				(font
@@ -9927,12 +9884,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "aa2b2928-d94c-5e45-ae1e-b1ea2a4f9e61")
+			(uuid "b6c2b990-22e2-593f-9d9a-05fa91f3b93b")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR032")
+					(reference "#PWR031")
 					(unit 1)
 				)
 			)
@@ -9942,7 +9899,7 @@
 		(at 360.68 171.45)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "c1317309-b75c-56fb-8ab3-32214b274996")
+		(uuid "025cb993-b051-560e-95fb-6f8d5345b4d3")
 	)
 	(wire
 		(pts
@@ -9952,7 +9909,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "025cb993-b051-560e-95fb-6f8d5345b4d3")
+		(uuid "4032117d-354b-5116-ab2d-b3f47de86612")
 	)
 	(symbol
 		(lib_id "pfc_plugin:C")
@@ -10047,8 +10004,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "4187c887-da62-581a-a537-a88f1c0ae2d3")
-		(property "Reference" "#PWR033"
+		(uuid "53bc0c68-f021-56ee-813a-e222cf368bef")
+		(property "Reference" "#PWR032"
 			(at 378.46 185.42 0)
 			(effects
 				(font
@@ -10093,12 +10050,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f0162a14-6262-59ff-9930-df01868e38c0")
+			(uuid "aa2b2928-d94c-5e45-ae1e-b1ea2a4f9e61")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR033")
+					(reference "#PWR032")
 					(unit 1)
 				)
 			)
@@ -10197,8 +10154,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "291d7e53-4de6-53dd-8dfe-5c29ccb3d92a")
-		(property "Reference" "#PWR034"
+		(uuid "4187c887-da62-581a-a537-a88f1c0ae2d3")
+		(property "Reference" "#PWR033"
 			(at 281.94 52.07 0)
 			(effects
 				(font
@@ -10243,12 +10200,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ea8966df-04e5-51af-a8f4-65b5ea74451b")
+			(uuid "f0162a14-6262-59ff-9930-df01868e38c0")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR034")
+					(reference "#PWR033")
 					(unit 1)
 				)
 			)
@@ -10262,8 +10219,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ec7d96fb-65c3-5470-9c5b-1432a6c9bda1")
-		(property "Reference" "#PWR035"
+		(uuid "291d7e53-4de6-53dd-8dfe-5c29ccb3d92a")
+		(property "Reference" "#PWR034"
 			(at 281.94 62.23 0)
 			(effects
 				(font
@@ -10308,12 +10265,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1052839c-9198-5aeb-8ce1-8ce374a6ff5c")
+			(uuid "ea8966df-04e5-51af-a8f4-65b5ea74451b")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR035")
+					(reference "#PWR034")
 					(unit 1)
 				)
 			)
@@ -10423,7 +10380,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4032117d-354b-5116-ab2d-b3f47de86612")
+		(uuid "06074966-cf00-53c5-9192-1f68ddb2e022")
 	)
 	(symbol
 		(lib_id "pfc_plugin:5V")
@@ -10433,8 +10390,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ce3f6591-c754-5ecf-a3a3-17bd183bbc52")
-		(property "Reference" "#PWR036"
+		(uuid "ec7d96fb-65c3-5470-9c5b-1432a6c9bda1")
+		(property "Reference" "#PWR035"
 			(at 226.06 229.87 0)
 			(effects
 				(font
@@ -10479,12 +10436,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5ec1f186-c391-54b7-8ff4-e07daac27549")
+			(uuid "1052839c-9198-5aeb-8ce1-8ce374a6ff5c")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR036")
+					(reference "#PWR035")
 					(unit 1)
 				)
 			)
@@ -10583,8 +10540,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "6c4bd780-b1c5-5831-82ab-ed3a0bca529d")
-		(property "Reference" "#PWR037"
+		(uuid "ce3f6591-c754-5ecf-a3a3-17bd183bbc52")
+		(property "Reference" "#PWR036"
 			(at 226.06 240.03 0)
 			(effects
 				(font
@@ -10629,12 +10586,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "88f9bb7d-d300-5dcb-a15e-27ec1bed37b8")
+			(uuid "5ec1f186-c391-54b7-8ff4-e07daac27549")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR037")
+					(reference "#PWR036")
 					(unit 1)
 				)
 			)
@@ -10644,7 +10601,7 @@
 		(at 226.06 226.06)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "06074966-cf00-53c5-9192-1f68ddb2e022")
+		(uuid "d4eb4171-7820-5ffb-8c28-513da6d36fa6")
 	)
 	(wire
 		(pts
@@ -10654,7 +10611,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d4eb4171-7820-5ffb-8c28-513da6d36fa6")
+		(uuid "3307ad79-41d8-52b5-95a2-64cd93a50073")
 	)
 	(wire
 		(pts
@@ -10664,13 +10621,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3307ad79-41d8-52b5-95a2-64cd93a50073")
+		(uuid "5815d70d-6920-5e18-a625-47e501092392")
 	)
 	(junction
 		(at 246.38 226.06)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "5815d70d-6920-5e18-a625-47e501092392")
+		(uuid "74e50e79-2e36-50f8-b54d-5eef5e3f467f")
 	)
 	(wire
 		(pts
@@ -10680,7 +10637,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "74e50e79-2e36-50f8-b54d-5eef5e3f467f")
+		(uuid "dac3f8b4-ef6f-51b6-9035-763385b53c58")
 	)
 	(symbol
 		(lib_id "pfc_plugin:GND")
@@ -10690,8 +10647,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "07ae8b8a-a7a4-54ac-8713-ea8d94287733")
-		(property "Reference" "#PWR038"
+		(uuid "6c4bd780-b1c5-5831-82ab-ed3a0bca529d")
+		(property "Reference" "#PWR037"
 			(at 242.57 228.6 0)
 			(effects
 				(font
@@ -10737,12 +10694,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c096b78b-5f54-53df-afd2-958a3350916d")
+			(uuid "88f9bb7d-d300-5dcb-a15e-27ec1bed37b8")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR038")
+					(reference "#PWR037")
 					(unit 1)
 				)
 			)
@@ -10756,7 +10713,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "dac3f8b4-ef6f-51b6-9035-763385b53c58")
+		(uuid "f7ffe162-a3e7-5e23-9a3a-1b32a5f6b527")
 	)
 	(symbol
 		(lib_id "pfc_plugin:+3V3")
@@ -10766,8 +10723,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d998d9e0-ff66-5620-8ba9-c1fc8edb2eeb")
-		(property "Reference" "#PWR039"
+		(uuid "07ae8b8a-a7a4-54ac-8713-ea8d94287733")
+		(property "Reference" "#PWR038"
 			(at 304.8 229.87 0)
 			(effects
 				(font
@@ -10812,12 +10769,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "509dfeac-1cbc-58c6-b6b1-022bd031bf58")
+			(uuid "c096b78b-5f54-53df-afd2-958a3350916d")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR039")
+					(reference "#PWR038")
 					(unit 1)
 				)
 			)
@@ -10916,8 +10873,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "ffa4e83d-61b8-511d-b6a9-80ff78c88dcc")
-		(property "Reference" "#PWR040"
+		(uuid "d998d9e0-ff66-5620-8ba9-c1fc8edb2eeb")
+		(property "Reference" "#PWR039"
 			(at 294.64 240.03 0)
 			(effects
 				(font
@@ -10962,12 +10919,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "45ded44d-5fab-5e9f-98dc-862f70a228c8")
+			(uuid "509dfeac-1cbc-58c6-b6b1-022bd031bf58")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR040")
+					(reference "#PWR039")
 					(unit 1)
 				)
 			)
@@ -10977,7 +10934,7 @@
 		(at 294.64 226.06)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "f7ffe162-a3e7-5e23-9a3a-1b32a5f6b527")
+		(uuid "2f168844-a836-5a4e-9668-bd252ba9cd8c")
 	)
 	(symbol
 		(lib_id "pfc_plugin:C")
@@ -11072,7 +11029,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2f168844-a836-5a4e-9668-bd252ba9cd8c")
+		(uuid "572f6030-91a4-5588-8c4e-74aafddf2dfc")
 	)
 	(symbol
 		(lib_id "pfc_plugin:GND")
@@ -11082,8 +11039,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "4a297a06-85fa-5a35-876a-68af265ce959")
-		(property "Reference" "#PWR041"
+		(uuid "ffa4e83d-61b8-511d-b6a9-80ff78c88dcc")
+		(property "Reference" "#PWR040"
 			(at 279.4 242.57 0)
 			(effects
 				(font
@@ -11128,12 +11085,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "bc23d1e2-ea61-5d33-8bf0-fc7c1f255e2a")
+			(uuid "45ded44d-5fab-5e9f-98dc-862f70a228c8")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR041")
+					(reference "#PWR040")
 					(unit 1)
 				)
 			)
@@ -11229,8 +11186,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "091c17da-8223-5e35-8480-f2d730ec8013")
-		(property "Reference" "#PWR042"
+		(uuid "4a297a06-85fa-5a35-876a-68af265ce959")
+		(property "Reference" "#PWR041"
 			(at 213.36 255.27 0)
 			(effects
 				(font
@@ -11275,12 +11232,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "4010f0ef-b4b4-51e0-b3b3-522bbde8e74b")
+			(uuid "bc23d1e2-ea61-5d33-8bf0-fc7c1f255e2a")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR042")
+					(reference "#PWR041")
 					(unit 1)
 				)
 			)
@@ -11376,8 +11333,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "46a5fd82-4523-52e1-9f59-a16b00d8f95c")
-		(property "Reference" "#PWR043"
+		(uuid "091c17da-8223-5e35-8480-f2d730ec8013")
+		(property "Reference" "#PWR042"
 			(at 227.33 252.73 0)
 			(effects
 				(font
@@ -11422,12 +11379,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2a2f8d51-58da-5942-8157-9c40a84b7499")
+			(uuid "4010f0ef-b4b4-51e0-b3b3-522bbde8e74b")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR043")
+					(reference "#PWR042")
 					(unit 1)
 				)
 			)
@@ -11525,7 +11482,7 @@
 			)
 			(justify left)
 		)
-		(uuid "572f6030-91a4-5588-8c4e-74aafddf2dfc")
+		(uuid "a17d90be-fb93-5785-9474-0b705208f663")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 241.3 248.92 0)
 			(effects
@@ -11629,7 +11586,7 @@
 			)
 			(justify left)
 		)
-		(uuid "a17d90be-fb93-5785-9474-0b705208f663")
+		(uuid "a96ebae3-25c9-5c78-8840-c8f3cbfed9f0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 255.27 248.92 0)
 			(effects
@@ -11733,7 +11690,7 @@
 			)
 			(justify left)
 		)
-		(uuid "a96ebae3-25c9-5c78-8840-c8f3cbfed9f0")
+		(uuid "76b4e872-3e71-5de9-a4a8-46d1853d08d6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 269.24 248.92 0)
 			(effects
@@ -11837,7 +11794,7 @@
 			)
 			(justify left)
 		)
-		(uuid "76b4e872-3e71-5de9-a4a8-46d1853d08d6")
+		(uuid "2323e1e2-4843-5839-8f5d-d9ce2421b0dd")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 283.21 248.92 0)
 			(effects
@@ -11941,7 +11898,7 @@
 			)
 			(justify left)
 		)
-		(uuid "2323e1e2-4843-5839-8f5d-d9ce2421b0dd")
+		(uuid "c461d561-3ce3-5a81-9341-272ac36d52f5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 213.36 262.89 0)
 			(effects
@@ -12043,8 +12000,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "09496155-4533-5b0a-b32b-6c6946dc9a64")
-		(property "Reference" "#PWR044"
+		(uuid "46a5fd82-4523-52e1-9f59-a16b00d8f95c")
+		(property "Reference" "#PWR043"
 			(at 227.33 269.24 0)
 			(effects
 				(font
@@ -12089,12 +12046,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ef7b7fbd-6873-5307-9aa5-642ea1f32efa")
+			(uuid "2a2f8d51-58da-5942-8157-9c40a84b7499")
 		)
 		(instances
 			(project "pfc_plugin"
 				(path "/a553dbfe-81c6-5ec3-9345-f1745b1a7ec2/3798be50-fb41-513b-ba0f-16b0f5dd5938"
-					(reference "#PWR044")
+					(reference "#PWR043")
 					(unit 1)
 				)
 			)
@@ -12192,7 +12149,7 @@
 			)
 			(justify left)
 		)
-		(uuid "c461d561-3ce3-5a81-9341-272ac36d52f5")
+		(uuid "e4409a78-1207-58e2-823c-9cb2ad786497")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 241.3 262.89 0)
 			(effects
@@ -12296,7 +12253,7 @@
 			)
 			(justify left)
 		)
-		(uuid "e4409a78-1207-58e2-823c-9cb2ad786497")
+		(uuid "00eb813e-8516-594d-9a56-937bc6b67265")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 255.27 262.89 0)
 			(effects
@@ -12398,7 +12355,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "00eb813e-8516-594d-9a56-937bc6b67265")
+		(uuid "8be01c55-0db5-506b-8113-98ea39dccc97")
 	)
 	(symbol
 		(lib_id "pfc_plugin:TESTPAD")
@@ -12492,7 +12449,7 @@
 			)
 			(justify left)
 		)
-		(uuid "8be01c55-0db5-506b-8113-98ea39dccc97")
+		(uuid "efe5b892-8549-5fcc-a474-a2261833585d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 283.21 262.89 0)
 			(effects
@@ -12513,7 +12470,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "efe5b892-8549-5fcc-a474-a2261833585d")
+		(uuid "3843959d-3366-5690-8e66-07e4af497f9b")
 	)
 	(text "A fault sets TRIP, which stays until PFC_GATE_EN goes low. PFC_OK is low during a trip and while a fault is present."
 		(exclude_from_sim no)
@@ -12524,7 +12481,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "3843959d-3366-5690-8e66-07e4af497f9b")
+		(uuid "d6c78b18-01dd-5fe7-9a3c-2214d97421a9")
 	)
 	(text "DRV_EN = PFC_GATE_EN and no trip, without the FPGA. DRV_DIS is its inverse for DRV41."
 		(exclude_from_sim no)
@@ -12535,7 +12492,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d6c78b18-01dd-5fe7-9a3c-2214d97421a9")
+		(uuid "167d5b0d-6537-557c-a373-6a2738160e97")
 	)
 	(text "SUP_EN: enable and fault pin of the five UCC33420 (low for 200 us on a fault); the pull-up must be at least 18k. From 5 V: five inputs of 10 uA would leave 2.4 V of 3.3 V."
 		(exclude_from_sim no)
@@ -12546,7 +12503,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "167d5b0d-6537-557c-a373-6a2738160e97")
+		(uuid "53d96c55-d757-53aa-b85b-3c70b8ad4c30")
 	)
 	(text "C613-C616: 0.11 us at the 5k inputs of U62, against steps from the mains copper. TP1-TP12: bare pads on side B; the cell nodes can be probed at R116-R326."
 		(exclude_from_sim no)
@@ -12557,7 +12514,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "53d96c55-d757-53aa-b85b-3c70b8ad4c30")
+		(uuid "6624abce-437e-5036-914e-03d069e18c02")
 	)
 	(embedded_fonts no)
 )
