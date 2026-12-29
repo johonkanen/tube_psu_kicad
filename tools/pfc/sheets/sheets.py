@@ -60,10 +60,18 @@ def power_stage():
         sh.wire(gp, (gp[0] - g(2), gp[1]))
         sh.glabel(f"G{c}", gp[0] - g(2), gp[1], 180)
         a, b = vert(sh, "R", f"R{c}6", 162, (yt + yb) // 2 - 3)                   # balancing resistor across the FET
-        sh.wire(P(162, yt), a)
-        sh.wire(b, P(162, yb))
-    for _, yn in nodes:
-        sh.junction(*P(162, yn))
+        if top == "SW":                                                             # R316 and R326 in series across CF2: they cross the SW wire without a joint
+            sh.wire(above, a)
+        else:
+            sh.wire(P(162, yt), a)
+        if bot == "SW":
+            above = b
+        else:
+            sh.wire(b, P(162, yb))
+    sh.label("BAL3", *P(162, 85), 0)
+    for n, yn in nodes:
+        if n != "SW":
+            sh.junction(*P(162, yn))
     for _, yn in nodes[1:-1]:
         sh.junction(*P(xc, yn))
     # horizontal node wires, right ends

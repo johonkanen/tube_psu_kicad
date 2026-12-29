@@ -83,7 +83,7 @@
         "clearance": 0.13
       },
       {
-        "name": "C1N",
+        "name": "BAL3",
         "priority": 2,
         "track_width": 0.2,
         "via_diameter": 0.6,
@@ -102,7 +102,7 @@
         "clearance": 0.13
       },
       {
-        "name": "C1N_1of3",
+        "name": "C1N",
         "priority": 3,
         "track_width": 0.2,
         "via_diameter": 0.6,
@@ -121,7 +121,7 @@
         "clearance": 0.13
       },
       {
-        "name": "C1N_2of3",
+        "name": "C1N_1of3",
         "priority": 4,
         "track_width": 0.2,
         "via_diameter": 0.6,
@@ -140,7 +140,7 @@
         "clearance": 0.13
       },
       {
-        "name": "C1P",
+        "name": "C1N_2of3",
         "priority": 5,
         "track_width": 0.2,
         "via_diameter": 0.6,
@@ -159,7 +159,7 @@
         "clearance": 0.13
       },
       {
-        "name": "C1P_1of3",
+        "name": "C1P",
         "priority": 6,
         "track_width": 0.2,
         "via_diameter": 0.6,
@@ -178,7 +178,7 @@
         "clearance": 0.13
       },
       {
-        "name": "C1P_2of3",
+        "name": "C1P_1of3",
         "priority": 7,
         "track_width": 0.2,
         "via_diameter": 0.6,
@@ -197,7 +197,7 @@
         "clearance": 0.13
       },
       {
-        "name": "C2N",
+        "name": "C1P_2of3",
         "priority": 8,
         "track_width": 0.2,
         "via_diameter": 0.6,
@@ -216,7 +216,7 @@
         "clearance": 0.13
       },
       {
-        "name": "C2N_1of3",
+        "name": "C2N",
         "priority": 9,
         "track_width": 0.2,
         "via_diameter": 0.6,
@@ -235,7 +235,7 @@
         "clearance": 0.13
       },
       {
-        "name": "C2N_2of3",
+        "name": "C2N_1of3",
         "priority": 10,
         "track_width": 0.2,
         "via_diameter": 0.6,
@@ -254,7 +254,7 @@
         "clearance": 0.13
       },
       {
-        "name": "C2P",
+        "name": "C2N_2of3",
         "priority": 11,
         "track_width": 0.2,
         "via_diameter": 0.6,
@@ -273,7 +273,7 @@
         "clearance": 0.13
       },
       {
-        "name": "C2P_1of3",
+        "name": "C2P",
         "priority": 12,
         "track_width": 0.2,
         "via_diameter": 0.6,
@@ -292,7 +292,7 @@
         "clearance": 0.13
       },
       {
-        "name": "C2P_2of3",
+        "name": "C2P_1of3",
         "priority": 13,
         "track_width": 0.2,
         "via_diameter": 0.6,
@@ -311,7 +311,7 @@
         "clearance": 0.13
       },
       {
-        "name": "DCP",
+        "name": "C2P_2of3",
         "priority": 14,
         "track_width": 0.2,
         "via_diameter": 0.6,
@@ -330,7 +330,7 @@
         "clearance": 0.13
       },
       {
-        "name": "DCP_1of3",
+        "name": "DCP",
         "priority": 15,
         "track_width": 0.2,
         "via_diameter": 0.6,
@@ -349,7 +349,7 @@
         "clearance": 0.13
       },
       {
-        "name": "DCP_2of3",
+        "name": "DCP_1of3",
         "priority": 16,
         "track_width": 0.2,
         "via_diameter": 0.6,
@@ -368,7 +368,7 @@
         "clearance": 0.13
       },
       {
-        "name": "GND",
+        "name": "DCP_2of3",
         "priority": 17,
         "track_width": 0.2,
         "via_diameter": 0.6,
@@ -387,7 +387,7 @@
         "clearance": 0.13
       },
       {
-        "name": "SNUB_C1N",
+        "name": "GND",
         "priority": 18,
         "track_width": 0.2,
         "via_diameter": 0.6,
@@ -406,7 +406,7 @@
         "clearance": 0.13
       },
       {
-        "name": "SNUB_C2N",
+        "name": "SNUB_C1N",
         "priority": 19,
         "track_width": 0.2,
         "via_diameter": 0.6,
@@ -425,7 +425,7 @@
         "clearance": 0.13
       },
       {
-        "name": "SNUB_SW",
+        "name": "SNUB_C2N",
         "priority": 20,
         "track_width": 0.2,
         "via_diameter": 0.6,
@@ -444,7 +444,7 @@
         "clearance": 0.13
       },
       {
-        "name": "SW",
+        "name": "SNUB_SW",
         "priority": 21,
         "track_width": 0.2,
         "via_diameter": 0.6,
@@ -463,8 +463,27 @@
         "clearance": 0.13
       },
       {
-        "name": "sig",
+        "name": "SW",
         "priority": 22,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": "",
+        "clearance": 0.13
+      },
+      {
+        "name": "sig",
+        "priority": 23,
         "track_width": 0.2,
         "via_diameter": 0.6,
         "via_drill": 0.3,
@@ -489,6 +508,10 @@
       {
         "netclass": "sig",
         "pattern": "+3V3"
+      },
+      {
+        "netclass": "BAL3",
+        "pattern": "/02 Power stage/BAL3"
       },
       {
         "netclass": "AC1",

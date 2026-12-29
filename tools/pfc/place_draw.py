@@ -7,7 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.patches import Polygon, Rectangle  # noqa: E402
 
-COL = {"DC+": "#c0392b", "C1P": "#e67e22", "C2P": "#e0b000", "SW": "#8e44ad", "C2N": "#2e9e5b", "C1N": "#1f9ea8", "AC1": "#d6308a", "AC2": "#7a4a2b", "GND": "#333333", "sig": "#3a78c2", None: "#aaaaaa"}
+COL = {"DC+": "#c0392b", "C1P": "#e67e22", "C2P": "#e0b000", "SW": "#8e44ad", "BAL3": "#b48ad0", "C2N": "#2e9e5b", "C1N": "#1f9ea8", "AC1": "#d6308a", "AC2": "#7a4a2b", "GND": "#333333", "sig": "#3a78c2", None: "#aaaaaa"}
 d = json.load(sys.stdin)
 fig, ax = plt.subplots(1, 2, figsize=(24, 11.2))
 for a, s, t in zip(ax, "BA", ("Side B (front), facing west", "Side A (back), facing the plate, seen through the board from side B")):

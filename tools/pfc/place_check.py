@@ -12,8 +12,9 @@ BAR_GAP, HOLE_GAP, FLOAT_OUT, FLOAT_IN = 0.38, 0.25, 1.0, 0.5   # bar to live pa
 BAR_U = (15.8, 36.0)
 # net -> (group, highest voltage above GND). Groups at one potential need no distance among themselves
 CELL = {"11": "C1P", "21": "C2P", "31": "SW", "32": "C2N", "22": "C1N"}
-VOLT = {"DC+": 400, "C1P": 400, "C2P": 400, "SW": 400, "C2N": 267, "C1N": 133, "AC1": 400, "AC2": 400, "GND": 0, "sig": 15}
-NEXT = {frozenset(p) for p in (("DC+", "C1P"), ("C1P", "C2P"), ("C2P", "SW"), ("SW", "C2N"), ("C2N", "C1N"), ("C1N", "GND"), ("C2P", "C2N"))}      # not C1P - C1N: that is CF1, 267 V
+VOLT = {"DC+": 400, "C1P": 400, "C2P": 400, "SW": 400, "BAL3": 400, "C2N": 267, "C1N": 133, "AC1": 400, "AC2": 400, "GND": 0, "sig": 15}
+NEXT = {frozenset(p) for p in (("DC+", "C1P"), ("C1P", "C2P"), ("C2P", "SW"), ("SW", "C2N"), ("C2N", "C1N"), ("C1N", "GND"), ("C2P", "C2N"),
+                              ("C2P", "BAL3"), ("SW", "BAL3"), ("BAL3", "C2N"))}      # not C1P - C1N: that is CF1, 267 V
 LOW = {"EPC2019": 0.82, "SI8271GB-IS": 1.75, "IPL60R065P7AUMA1": 1.1, "ACS733KLATR-20AB-T": 2.65, "SN74LVC2G00DCUR": 0.9}
 HEIGHT = {"R_0402": 0.4, "C_0402": 0.55, "R_0603": 0.55, "C_0603": 0.9, "R_1206": 0.65, "C_1206": 1.6, "C_1210": 2.0, "VSSOP": 1.1, "SOT-23": 1.45, "SOT-363": 1.1}
 

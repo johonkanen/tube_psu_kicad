@@ -2999,16 +2999,6 @@
 		)
 		(uuid "9c77e6fa-7183-54f2-b7de-01f495e7fba6")
 	)
-	(wire
-		(pts
-			(xy 205.74 101.6) (xy 205.74 111.76)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a2a99ed4-1ab3-52bf-9bf5-d00782312f3b")
-	)
 	(symbol
 		(lib_id "pfc_plugin:EPC2019")
 		(at 190.5 125.73 0)
@@ -3119,7 +3109,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5551119a-1322-593a-8982-4d3dfe3d3306")
+		(uuid "a2a99ed4-1ab3-52bf-9bf5-d00782312f3b")
 	)
 	(wire
 		(pts
@@ -3129,7 +3119,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "673d639b-7180-5488-a2a9-064fbc9586a5")
+		(uuid "5551119a-1322-593a-8982-4d3dfe3d3306")
 	)
 	(wire
 		(pts
@@ -3139,7 +3129,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "02950771-2192-525d-984e-177915357b5e")
+		(uuid "673d639b-7180-5488-a2a9-064fbc9586a5")
 	)
 	(global_label "G32"
 		(shape passive)
@@ -3151,7 +3141,7 @@
 			)
 			(justify right)
 		)
-		(uuid "c460a54c-bc9e-5f90-9448-c894af206fd4")
+		(uuid "02950771-2192-525d-984e-177915357b5e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 182.88 125.73 0)
 			(effects
@@ -3250,13 +3240,13 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 111.76) (xy 205.74 121.92)
+			(xy 205.74 101.6) (xy 205.74 121.92)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e4babf49-359d-543b-8c35-3203be8a94be")
+		(uuid "c460a54c-bc9e-5f90-9448-c894af206fd4")
 	)
 	(wire
 		(pts
@@ -3266,7 +3256,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f3cc315c-3822-59c9-b8e3-5808ffef8b88")
+		(uuid "e4babf49-359d-543b-8c35-3203be8a94be")
 	)
 	(symbol
 		(lib_id "pfc_plugin:EPC2019")
@@ -3378,7 +3368,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e0b7ee54-ac45-52aa-825e-e600c47e0002")
+		(uuid "f3cc315c-3822-59c9-b8e3-5808ffef8b88")
 	)
 	(wire
 		(pts
@@ -3388,7 +3378,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9ec61bb1-730e-59fb-8f1f-4af1e2c879b4")
+		(uuid "e0b7ee54-ac45-52aa-825e-e600c47e0002")
 	)
 	(wire
 		(pts
@@ -3398,7 +3388,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bafc3b1d-6c20-5042-b378-399670381c48")
+		(uuid "9ec61bb1-730e-59fb-8f1f-4af1e2c879b4")
 	)
 	(global_label "G22"
 		(shape passive)
@@ -3410,7 +3400,7 @@
 			)
 			(justify right)
 		)
-		(uuid "d579d932-df7c-5aec-9321-bd6d773d00be")
+		(uuid "bafc3b1d-6c20-5042-b378-399670381c48")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 182.88 153.67 0)
 			(effects
@@ -3515,7 +3505,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "23a34efd-1067-5844-8ef7-b6ffc322aab4")
+		(uuid "d579d932-df7c-5aec-9321-bd6d773d00be")
 	)
 	(wire
 		(pts
@@ -3525,7 +3515,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "65fdc0b5-4b45-5369-a472-6fefb509afba")
+		(uuid "23a34efd-1067-5844-8ef7-b6ffc322aab4")
 	)
 	(symbol
 		(lib_id "pfc_plugin:EPC2019")
@@ -3637,7 +3627,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "14a12695-621a-5d88-9bf3-a6535b350f8f")
+		(uuid "65fdc0b5-4b45-5369-a472-6fefb509afba")
 	)
 	(wire
 		(pts
@@ -3647,7 +3637,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "179d4711-5d09-5641-9273-3d02d26b627f")
+		(uuid "14a12695-621a-5d88-9bf3-a6535b350f8f")
 	)
 	(wire
 		(pts
@@ -3657,7 +3647,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c14c55c7-82f8-5659-a525-771fe1d623aa")
+		(uuid "179d4711-5d09-5641-9273-3d02d26b627f")
 	)
 	(global_label "G12"
 		(shape passive)
@@ -3669,7 +3659,7 @@
 			)
 			(justify right)
 		)
-		(uuid "cf28f5fc-fc41-51f5-bf4c-3693a6f3ce08")
+		(uuid "c14c55c7-82f8-5659-a525-771fe1d623aa")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 182.88 181.61 0)
 			(effects
@@ -3774,7 +3764,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "634109fa-4bd5-5713-a449-b3905070281e")
+		(uuid "cf28f5fc-fc41-51f5-bf4c-3693a6f3ce08")
 	)
 	(wire
 		(pts
@@ -3783,6 +3773,16 @@
 		(stroke
 			(width 0)
 			(type default)
+		)
+		(uuid "634109fa-4bd5-5713-a449-b3905070281e")
+	)
+	(label "BAL3"
+		(at 205.74 107.95 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
 		)
 		(uuid "9cf2c065-4cbb-5ffd-ba36-77b5d88a263a")
 	)
@@ -3805,58 +3805,52 @@
 		(uuid "021462b1-f7ab-53c8-b71a-895ff7d6fd0d")
 	)
 	(junction
-		(at 205.74 111.76)
+		(at 205.74 139.7)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6b005518-a4fd-5d99-be61-2c4040b63972")
 	)
 	(junction
-		(at 205.74 139.7)
+		(at 205.74 167.64)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "2645a42c-c32c-5d4e-ad11-c5049bcc7ecd")
 	)
 	(junction
-		(at 205.74 167.64)
+		(at 205.74 195.58)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "052cccdd-dfbe-56d1-ba48-211a0e797551")
 	)
 	(junction
-		(at 205.74 195.58)
+		(at 193.04 55.88)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "483c5ca4-d8b4-5fe5-9963-a9086517452f")
 	)
 	(junction
-		(at 193.04 55.88)
+		(at 193.04 83.82)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f8cffe14-9e14-5328-854b-f336d513e361")
 	)
 	(junction
-		(at 193.04 83.82)
+		(at 193.04 111.76)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8c5ba636-5771-5890-8ad1-961d38ed8631")
 	)
 	(junction
-		(at 193.04 111.76)
+		(at 193.04 139.7)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "86f2f59e-45ca-5508-90b2-88869e273beb")
 	)
 	(junction
-		(at 193.04 139.7)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "2ab6083c-2388-5af5-acd8-c893c6da6067")
-	)
-	(junction
 		(at 193.04 167.64)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "4106bfd3-3ba5-5c34-8e5e-0f1a1663b720")
+		(uuid "2ab6083c-2388-5af5-acd8-c893c6da6067")
 	)
 	(wire
 		(pts
@@ -3866,7 +3860,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "aa51620d-4c2a-5971-bc3f-ef6898a60eeb")
+		(uuid "4106bfd3-3ba5-5c34-8e5e-0f1a1663b720")
 	)
 	(wire
 		(pts
@@ -3876,7 +3870,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e8dc8ec2-b96f-5300-8b0f-34967cfa3feb")
+		(uuid "aa51620d-4c2a-5971-bc3f-ef6898a60eeb")
 	)
 	(wire
 		(pts
@@ -3886,7 +3880,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0ec4952c-c575-5696-8019-6ac3e6df66f4")
+		(uuid "e8dc8ec2-b96f-5300-8b0f-34967cfa3feb")
 	)
 	(wire
 		(pts
@@ -3896,7 +3890,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "c4ddc336-a61f-5900-8aa5-6d106bd3c1c2")
+		(uuid "0ec4952c-c575-5696-8019-6ac3e6df66f4")
 	)
 	(wire
 		(pts
@@ -3906,7 +3900,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4efa865d-ab47-5f93-b9a2-4eef54ebac68")
+		(uuid "c4ddc336-a61f-5900-8aa5-6d106bd3c1c2")
 	)
 	(wire
 		(pts
@@ -3916,7 +3910,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "98a4e756-10d2-5d97-9ca3-f93bbf6df073")
+		(uuid "4efa865d-ab47-5f93-b9a2-4eef54ebac68")
 	)
 	(wire
 		(pts
@@ -3926,7 +3920,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "141bf1fe-73ce-57ea-90cc-d64567e08cc2")
+		(uuid "98a4e756-10d2-5d97-9ca3-f93bbf6df073")
 	)
 	(symbol
 		(lib_id "pfc_plugin:DC+")
@@ -4062,7 +4056,7 @@
 		(at 287.02 27.94)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "dfbe3681-312e-57c7-82f4-beef41f02571")
+		(uuid "141bf1fe-73ce-57ea-90cc-d64567e08cc2")
 	)
 	(symbol
 		(lib_id "pfc_plugin:GND")
@@ -4139,7 +4133,7 @@
 			)
 			(justify left)
 		)
-		(uuid "7e461ea8-792b-55ae-a900-6f706121b4a7")
+		(uuid "dfbe3681-312e-57c7-82f4-beef41f02571")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 332.74 55.88 0)
 			(effects
@@ -4161,7 +4155,7 @@
 			)
 			(justify left)
 		)
-		(uuid "a64faf7e-d184-5ba4-8a4e-7a8bab00a6c7")
+		(uuid "7e461ea8-792b-55ae-a900-6f706121b4a7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 281.94 83.82 0)
 			(effects
@@ -4183,7 +4177,7 @@
 			)
 			(justify left)
 		)
-		(uuid "bad6f237-f951-57db-82f3-43363482294b")
+		(uuid "a64faf7e-d184-5ba4-8a4e-7a8bab00a6c7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 281.94 139.7 0)
 			(effects
@@ -4205,7 +4199,7 @@
 			)
 			(justify left)
 		)
-		(uuid "63cbeabc-4894-56ee-ae91-d35a268be091")
+		(uuid "bad6f237-f951-57db-82f3-43363482294b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 332.74 167.64 0)
 			(effects
@@ -4310,7 +4304,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7f64d1c0-4887-5b3f-844e-259bd66e21cc")
+		(uuid "63cbeabc-4894-56ee-ae91-d35a268be091")
 	)
 	(wire
 		(pts
@@ -4320,19 +4314,19 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a67eead7-6968-502a-b1c4-496f806ac1ee")
+		(uuid "7f64d1c0-4887-5b3f-844e-259bd66e21cc")
 	)
 	(junction
 		(at 246.38 83.82)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "fada8f51-1f28-5a87-9979-18450e760dae")
+		(uuid "a67eead7-6968-502a-b1c4-496f806ac1ee")
 	)
 	(junction
 		(at 246.38 139.7)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "cb3619d2-e693-522e-8ab7-00c7bc3752fd")
+		(uuid "fada8f51-1f28-5a87-9979-18450e760dae")
 	)
 	(symbol
 		(lib_id "pfc_plugin:C")
@@ -4427,7 +4421,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "77d3f4ac-b641-5994-9818-1a5fb55034a6")
+		(uuid "cb3619d2-e693-522e-8ab7-00c7bc3752fd")
 	)
 	(wire
 		(pts
@@ -4437,19 +4431,19 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "20558497-8856-513f-8167-5cf55348825e")
+		(uuid "77d3f4ac-b641-5994-9818-1a5fb55034a6")
 	)
 	(junction
 		(at 261.62 83.82)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "0dd1b2d2-ca65-5cab-8611-1adb2d5aacc9")
+		(uuid "20558497-8856-513f-8167-5cf55348825e")
 	)
 	(junction
 		(at 261.62 139.7)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "7b13e265-d1ee-55ac-8acc-6e6746681932")
+		(uuid "0dd1b2d2-ca65-5cab-8611-1adb2d5aacc9")
 	)
 	(symbol
 		(lib_id "pfc_plugin:C")
@@ -4544,7 +4538,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "572157fe-f26e-5e2c-8657-09e5c0b257b7")
+		(uuid "7b13e265-d1ee-55ac-8acc-6e6746681932")
 	)
 	(wire
 		(pts
@@ -4554,19 +4548,19 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "35f512b6-0e9e-531f-81ca-7500dff41ff1")
+		(uuid "572157fe-f26e-5e2c-8657-09e5c0b257b7")
 	)
 	(junction
 		(at 276.86 83.82)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "02fe34d0-0b8c-5c8f-a64f-c57bc8752894")
+		(uuid "35f512b6-0e9e-531f-81ca-7500dff41ff1")
 	)
 	(junction
 		(at 276.86 139.7)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "fd42a816-6775-5322-9980-9cb64e52112c")
+		(uuid "02fe34d0-0b8c-5c8f-a64f-c57bc8752894")
 	)
 	(symbol
 		(lib_id "pfc_plugin:C")
@@ -4661,7 +4655,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5d4f4af8-0743-5879-b92a-b8a6fccfbc3d")
+		(uuid "fd42a816-6775-5322-9980-9cb64e52112c")
 	)
 	(wire
 		(pts
@@ -4671,19 +4665,19 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "66bb9a6c-9978-5e7a-a0b6-07ab6a03cbdf")
+		(uuid "5d4f4af8-0743-5879-b92a-b8a6fccfbc3d")
 	)
 	(junction
 		(at 297.18 55.88)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "47e13b30-0dca-5882-953f-b073de4772bd")
+		(uuid "66bb9a6c-9978-5e7a-a0b6-07ab6a03cbdf")
 	)
 	(junction
 		(at 297.18 167.64)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "d60bc56a-28ac-5ac4-ab93-5aad58c0f710")
+		(uuid "47e13b30-0dca-5882-953f-b073de4772bd")
 	)
 	(symbol
 		(lib_id "pfc_plugin:C")
@@ -4778,7 +4772,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "681af3f3-47fe-5d02-9e44-7a04d836892c")
+		(uuid "d60bc56a-28ac-5ac4-ab93-5aad58c0f710")
 	)
 	(wire
 		(pts
@@ -4788,19 +4782,19 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d51d9c0a-b497-5cbb-856b-88bcaf4d8c5d")
+		(uuid "681af3f3-47fe-5d02-9e44-7a04d836892c")
 	)
 	(junction
 		(at 312.42 55.88)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "9ae64fc1-6b15-5bc6-822a-ffec61d5bc37")
+		(uuid "d51d9c0a-b497-5cbb-856b-88bcaf4d8c5d")
 	)
 	(junction
 		(at 312.42 167.64)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "f1d802ad-559a-5eff-8a4a-df02cf391e68")
+		(uuid "9ae64fc1-6b15-5bc6-822a-ffec61d5bc37")
 	)
 	(symbol
 		(lib_id "pfc_plugin:C")
@@ -4895,7 +4889,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "30a485bc-8377-58c7-930c-8a3db6507b69")
+		(uuid "f1d802ad-559a-5eff-8a4a-df02cf391e68")
 	)
 	(wire
 		(pts
@@ -4905,19 +4899,19 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "182d8e97-6409-5eb9-a485-c9ecefe5aa4a")
+		(uuid "30a485bc-8377-58c7-930c-8a3db6507b69")
 	)
 	(junction
 		(at 327.66 55.88)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "8ce54fbd-010f-5b52-9591-ea4ca607bc85")
+		(uuid "182d8e97-6409-5eb9-a485-c9ecefe5aa4a")
 	)
 	(junction
 		(at 327.66 167.64)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "0f44bfa7-a1f9-50f5-94b6-395e95f3f493")
+		(uuid "8ce54fbd-010f-5b52-9591-ea4ca607bc85")
 	)
 	(symbol
 		(lib_id "pfc_plugin:C")
@@ -5012,7 +5006,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "2ce84ace-6cfc-5f97-9a21-bd51978c9db6")
+		(uuid "0f44bfa7-a1f9-50f5-94b6-395e95f3f493")
 	)
 	(wire
 		(pts
@@ -5022,19 +5016,19 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bc4115bb-d1c2-5592-add4-7387d8a6e7c9")
+		(uuid "2ce84ace-6cfc-5f97-9a21-bd51978c9db6")
 	)
 	(junction
 		(at 345.44 27.94)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "520463cc-bc9d-5f2c-915e-fb1d71818d28")
+		(uuid "bc4115bb-d1c2-5592-add4-7387d8a6e7c9")
 	)
 	(junction
 		(at 345.44 195.58)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "c9707c42-8db5-54c3-851a-fdd6e419758f")
+		(uuid "520463cc-bc9d-5f2c-915e-fb1d71818d28")
 	)
 	(symbol
 		(lib_id "pfc_plugin:C")
@@ -5129,7 +5123,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e12366db-cdc5-5556-8d6b-e630ef8847e7")
+		(uuid "c9707c42-8db5-54c3-851a-fdd6e419758f")
 	)
 	(wire
 		(pts
@@ -5139,19 +5133,19 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6393f30b-223d-5ec8-a583-cbf79c6204d1")
+		(uuid "e12366db-cdc5-5556-8d6b-e630ef8847e7")
 	)
 	(junction
 		(at 360.68 27.94)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "6f8b20a1-d2cb-5419-a749-52e19bedaece")
+		(uuid "6393f30b-223d-5ec8-a583-cbf79c6204d1")
 	)
 	(junction
 		(at 360.68 195.58)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "446f3457-947f-5be7-959b-af77ac4da696")
+		(uuid "6f8b20a1-d2cb-5419-a749-52e19bedaece")
 	)
 	(symbol
 		(lib_id "pfc_plugin:C")
@@ -5246,7 +5240,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7a69f982-363c-5007-97e7-ea8e90b7dca3")
+		(uuid "446f3457-947f-5be7-959b-af77ac4da696")
 	)
 	(wire
 		(pts
@@ -5256,19 +5250,19 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a98604dd-d94d-59f0-913d-940ed01d63f0")
+		(uuid "7a69f982-363c-5007-97e7-ea8e90b7dca3")
 	)
 	(junction
 		(at 375.92 27.94)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "8758bdc5-8fef-5113-ba71-76e2556c5a48")
+		(uuid "a98604dd-d94d-59f0-913d-940ed01d63f0")
 	)
 	(junction
 		(at 375.92 195.58)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "a8229a3e-dc70-5339-8eb3-691bc4475c82")
+		(uuid "8758bdc5-8fef-5113-ba71-76e2556c5a48")
 	)
 	(symbol
 		(lib_id "pfc_plugin:C")
@@ -5363,7 +5357,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e78d64c4-b66b-50a2-92f6-9aa9315bed7f")
+		(uuid "a8229a3e-dc70-5339-8eb3-691bc4475c82")
 	)
 	(wire
 		(pts
@@ -5373,7 +5367,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d35ad211-b038-5bca-8169-92bf2143e112")
+		(uuid "e78d64c4-b66b-50a2-92f6-9aa9315bed7f")
 	)
 	(symbol
 		(lib_id "pfc_plugin:R")
@@ -5555,7 +5549,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1917b7b4-a5e0-5b43-9ecf-18e3a497a9fa")
+		(uuid "d35ad211-b038-5bca-8169-92bf2143e112")
 	)
 	(wire
 		(pts
@@ -5565,7 +5559,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fb97a940-be24-51c7-90df-1af5d80c975b")
+		(uuid "1917b7b4-a5e0-5b43-9ecf-18e3a497a9fa")
 	)
 	(wire
 		(pts
@@ -5575,19 +5569,19 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d83ba48d-365b-578a-9802-eef5acfad450")
+		(uuid "fb97a940-be24-51c7-90df-1af5d80c975b")
 	)
 	(junction
 		(at 218.44 167.64)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "1446cdf5-2753-5fe3-8459-85a6fd85795e")
+		(uuid "d83ba48d-365b-578a-9802-eef5acfad450")
 	)
 	(junction
 		(at 218.44 195.58)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "ee890ca0-7b06-5840-a18c-71a103f9ee3a")
+		(uuid "1446cdf5-2753-5fe3-8459-85a6fd85795e")
 	)
 	(symbol
 		(lib_id "pfc_plugin:R")
@@ -5769,7 +5763,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d4eb1505-7d1a-51f5-b9ae-f209d0d17339")
+		(uuid "ee890ca0-7b06-5840-a18c-71a103f9ee3a")
 	)
 	(wire
 		(pts
@@ -5779,7 +5773,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "469f864b-d80f-5a4f-8a85-3233747c8b49")
+		(uuid "d4eb1505-7d1a-51f5-b9ae-f209d0d17339")
 	)
 	(wire
 		(pts
@@ -5789,19 +5783,19 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "832a0dcd-c914-5c60-9caa-8ae8f013f7f6")
+		(uuid "469f864b-d80f-5a4f-8a85-3233747c8b49")
 	)
 	(junction
 		(at 218.44 139.7)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "de6f9fea-51d7-5ac7-b0b3-3133274952ee")
+		(uuid "832a0dcd-c914-5c60-9caa-8ae8f013f7f6")
 	)
 	(junction
 		(at 218.44 167.64)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "d365f024-34f0-500f-91bf-47096bad504c")
+		(uuid "de6f9fea-51d7-5ac7-b0b3-3133274952ee")
 	)
 	(symbol
 		(lib_id "pfc_plugin:R")
@@ -5983,7 +5977,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a2bb1e5e-91b9-5e21-b1f3-f2887f960a0a")
+		(uuid "d365f024-34f0-500f-91bf-47096bad504c")
 	)
 	(wire
 		(pts
@@ -5993,7 +5987,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "953a6f54-a4fc-5d09-8204-563395b50f6d")
+		(uuid "a2bb1e5e-91b9-5e21-b1f3-f2887f960a0a")
 	)
 	(wire
 		(pts
@@ -6003,13 +5997,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fc019d32-0f34-5a18-addb-ec4687c80c27")
+		(uuid "953a6f54-a4fc-5d09-8204-563395b50f6d")
 	)
 	(junction
 		(at 218.44 139.7)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "4c63f086-6499-5873-82c8-1996c12c652f")
+		(uuid "fc019d32-0f34-5a18-addb-ec4687c80c27")
 	)
 	(symbol
 		(lib_id "pfc_plugin:D_TVS")
@@ -6105,7 +6099,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "74b0403d-41d7-5389-929d-f606ddf8c0d9")
+		(uuid "4c63f086-6499-5873-82c8-1996c12c652f")
 	)
 	(wire
 		(pts
@@ -6115,19 +6109,19 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "65e453af-0260-5e6d-b08b-ed96628a00c7")
+		(uuid "74b0403d-41d7-5389-929d-f606ddf8c0d9")
 	)
 	(junction
 		(at 218.44 27.94)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "5f2c5eef-c540-5c5b-9367-ea44997fcb53")
+		(uuid "65e453af-0260-5e6d-b08b-ed96628a00c7")
 	)
 	(junction
 		(at 218.44 55.88)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "d4d93168-7c28-5fc0-941f-7bf356d7d3f8")
+		(uuid "5f2c5eef-c540-5c5b-9367-ea44997fcb53")
 	)
 	(symbol
 		(lib_id "pfc_plugin:D_TVS")
@@ -6223,7 +6217,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "140e17e0-8a24-5bae-8930-04d846b79f00")
+		(uuid "d4d93168-7c28-5fc0-941f-7bf356d7d3f8")
 	)
 	(wire
 		(pts
@@ -6233,19 +6227,19 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "cf3541cf-6e2e-5798-95b8-ae0f0ae42f46")
+		(uuid "140e17e0-8a24-5bae-8930-04d846b79f00")
 	)
 	(junction
 		(at 231.14 167.64)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "02c8759b-a9e0-5b5b-84c8-11c652196259")
+		(uuid "cf3541cf-6e2e-5798-95b8-ae0f0ae42f46")
 	)
 	(junction
 		(at 231.14 195.58)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "072b71dc-b7a1-50c6-9ba5-e7accde59517")
+		(uuid "02c8759b-a9e0-5b5b-84c8-11c652196259")
 	)
 	(symbol
 		(lib_id "pfc_plugin:ACS733")
@@ -6384,7 +6378,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a15801f1-e3e7-526f-94f2-6d0e952bef5b")
+		(uuid "072b71dc-b7a1-50c6-9ba5-e7accde59517")
 	)
 	(global_label "AC1"
 		(shape passive)
@@ -6396,7 +6390,7 @@
 			)
 			(justify right)
 		)
-		(uuid "24847011-0843-5f5c-86ff-5d0cdfb262d8")
+		(uuid "a15801f1-e3e7-526f-94f2-6d0e952bef5b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 55.88 111.76 0)
 			(effects
@@ -6501,7 +6495,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0e2260e6-e211-516e-bd77-752b9672ad78")
+		(uuid "24847011-0843-5f5c-86ff-5d0cdfb262d8")
 	)
 	(wire
 		(pts
@@ -6511,7 +6505,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7de03a92-9459-564a-908f-950859bd84d2")
+		(uuid "0e2260e6-e211-516e-bd77-752b9672ad78")
 	)
 	(wire
 		(pts
@@ -6521,7 +6515,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "77bba658-799d-5ab7-bef7-2e41b919f873")
+		(uuid "7de03a92-9459-564a-908f-950859bd84d2")
 	)
 	(label "L_IN"
 		(at 76.2 147.32 0)
@@ -6531,7 +6525,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6140b3bc-4471-528e-8451-8707c81b95d7")
+		(uuid "77bba658-799d-5ab7-bef7-2e41b919f873")
 	)
 	(wire
 		(pts
@@ -6541,7 +6535,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "665943b5-7b6c-5a33-b80c-6735117b9626")
+		(uuid "6140b3bc-4471-528e-8451-8707c81b95d7")
 	)
 	(wire
 		(pts
@@ -6551,7 +6545,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "54cc6115-7a48-5cf5-93d5-e75eabd669de")
+		(uuid "665943b5-7b6c-5a33-b80c-6735117b9626")
 	)
 	(wire
 		(pts
@@ -6561,7 +6555,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "61728a69-f6f1-534b-9191-285e485ca604")
+		(uuid "54cc6115-7a48-5cf5-93d5-e75eabd669de")
 	)
 	(global_label "SW"
 		(shape passive)
@@ -6573,7 +6567,7 @@
 			)
 			(justify left)
 		)
-		(uuid "88d7e4f9-7277-5124-ac7c-ba8a89cf546d")
+		(uuid "61728a69-f6f1-534b-9191-285e485ca604")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 165.1 111.76 0)
 			(effects
@@ -6589,7 +6583,7 @@
 		(at 165.1 111.76)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "1467d73c-c312-54db-9302-04f28b125c04")
+		(uuid "88d7e4f9-7277-5124-ac7c-ba8a89cf546d")
 	)
 	(wire
 		(pts
@@ -6599,7 +6593,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b1920ea6-3310-551b-bae4-66c72c9659eb")
+		(uuid "1467d73c-c312-54db-9302-04f28b125c04")
 	)
 	(wire
 		(pts
@@ -6609,7 +6603,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "24ca11cf-7322-5a8e-b2e2-136261764507")
+		(uuid "b1920ea6-3310-551b-bae4-66c72c9659eb")
 	)
 	(symbol
 		(lib_id "pfc_plugin:+3V3")
@@ -6684,7 +6678,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "caebb584-159c-5a3f-ae60-3d97e9e81547")
+		(uuid "24ca11cf-7322-5a8e-b2e2-136261764507")
 	)
 	(symbol
 		(lib_id "pfc_plugin:C")
@@ -6840,7 +6834,7 @@
 		(at 106.68 101.6)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "0b51bbd1-3f86-55b1-9897-a972e07b584d")
+		(uuid "caebb584-159c-5a3f-ae60-3d97e9e81547")
 	)
 	(wire
 		(pts
@@ -6850,7 +6844,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "ea348152-eb54-55c2-80d2-c8bc8e3890cb")
+		(uuid "0b51bbd1-3f86-55b1-9897-a972e07b584d")
 	)
 	(global_label "IL_S"
 		(shape passive)
@@ -6862,7 +6856,7 @@
 			)
 			(justify left)
 		)
-		(uuid "feb8b8e1-cb98-5a42-8aeb-cca23302d52a")
+		(uuid "ea348152-eb54-55c2-80d2-c8bc8e3890cb")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 102.87 114.3 0)
 			(effects
@@ -7032,7 +7026,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fd7c4ba7-7dda-50c6-856b-9b29ba77cde9")
+		(uuid "feb8b8e1-cb98-5a42-8aeb-cca23302d52a")
 	)
 	(wire
 		(pts
@@ -7042,7 +7036,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7f51e97e-9cc1-59df-a4ff-2d458c794cfb")
+		(uuid "fd7c4ba7-7dda-50c6-856b-9b29ba77cde9")
 	)
 	(symbol
 		(lib_id "pfc_plugin:R")
@@ -7198,7 +7192,7 @@
 		(at 137.16 116.84)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "a431e88e-06c3-5ad9-ae06-cf2d25afc5bd")
+		(uuid "7f51e97e-9cc1-59df-a4ff-2d458c794cfb")
 	)
 	(wire
 		(pts
@@ -7208,7 +7202,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3f5d8850-a2cb-535e-bf45-bfddf25c4474")
+		(uuid "a431e88e-06c3-5ad9-ae06-cf2d25afc5bd")
 	)
 	(global_label "nFAULT"
 		(shape passive)
@@ -7220,7 +7214,7 @@
 			)
 			(justify left)
 		)
-		(uuid "f64819cb-428e-5b15-a87f-edf7429175ab")
+		(uuid "3f5d8850-a2cb-535e-bf45-bfddf25c4474")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 102.87 119.38 0)
 			(effects
@@ -7240,7 +7234,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "abf5e48e-9da6-5f76-999a-de1e4db3d80c")
+		(uuid "f64819cb-428e-5b15-a87f-edf7429175ab")
 	)
 	(wire
 		(pts
@@ -7250,7 +7244,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8ad70572-9cdd-5dc1-9ce4-1253099de4ed")
+		(uuid "abf5e48e-9da6-5f76-999a-de1e4db3d80c")
 	)
 	(wire
 		(pts
@@ -7260,13 +7254,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9062e593-dcfd-57a4-bfd0-87b1aee4d449")
+		(uuid "8ad70572-9cdd-5dc1-9ce4-1253099de4ed")
 	)
 	(junction
 		(at 101.6 124.46)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "68add0e7-8265-574c-ad43-1caa455e95e3")
+		(uuid "9062e593-dcfd-57a4-bfd0-87b1aee4d449")
 	)
 	(symbol
 		(lib_id "pfc_plugin:GND")
@@ -7426,7 +7420,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "eb0758b2-08dc-53a8-8f5d-4e4263bf53e9")
+		(uuid "68add0e7-8265-574c-ad43-1caa455e95e3")
 	)
 	(global_label "IL_S"
 		(shape passive)
@@ -7438,7 +7432,7 @@
 			)
 			(justify right)
 		)
-		(uuid "3c5de058-49f2-5a03-9d29-2a940c12ce70")
+		(uuid "eb0758b2-08dc-53a8-8f5d-4e4263bf53e9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 60.96 172.72 0)
 			(effects
@@ -7458,7 +7452,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "042dfcc6-fde8-5612-b932-b0441b01de47")
+		(uuid "3c5de058-49f2-5a03-9d29-2a940c12ce70")
 	)
 	(global_label "PFC_IL_MEAS"
 		(shape passive)
@@ -7470,7 +7464,7 @@
 			)
 			(justify left)
 		)
-		(uuid "5adc3564-65fa-5559-8354-1f3250a902c3")
+		(uuid "042dfcc6-fde8-5612-b932-b0441b01de47")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 101.6 172.72 0)
 			(effects
@@ -7636,7 +7630,7 @@
 		(at 88.9 172.72)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "fabc08de-c5b6-5fab-96f3-909c5e35581c")
+		(uuid "5adc3564-65fa-5559-8354-1f3250a902c3")
 	)
 	(symbol
 		(lib_id "pfc_plugin:IPL60R065P7")
@@ -7742,7 +7736,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "0ca8f360-85ae-5450-a92b-ec8e18254588")
+		(uuid "fabc08de-c5b6-5fab-96f3-909c5e35581c")
 	)
 	(wire
 		(pts
@@ -7752,7 +7746,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "92f7a33c-6f87-5476-8acb-a31d04a78e77")
+		(uuid "0ca8f360-85ae-5450-a92b-ec8e18254588")
 	)
 	(wire
 		(pts
@@ -7762,7 +7756,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "6cff0c9c-8360-5bfc-9356-e380e685ecc9")
+		(uuid "92f7a33c-6f87-5476-8acb-a31d04a78e77")
 	)
 	(global_label "G41"
 		(shape passive)
@@ -7774,7 +7768,7 @@
 			)
 			(justify right)
 		)
-		(uuid "06e2dcdb-2ad5-5b42-a671-e3aaf3a61fce")
+		(uuid "6cff0c9c-8360-5bfc-9356-e380e685ecc9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 66.04 41.91 0)
 			(effects
@@ -7794,7 +7788,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "570c291d-66e4-50e3-9c41-e2c037269c63")
+		(uuid "06e2dcdb-2ad5-5b42-a671-e3aaf3a61fce")
 	)
 	(wire
 		(pts
@@ -7804,13 +7798,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "81e9d801-6142-5712-9374-dae4591be779")
+		(uuid "570c291d-66e4-50e3-9c41-e2c037269c63")
 	)
 	(junction
 		(at 78.74 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "05485654-327b-5a94-8d09-5b2fff9d6080")
+		(uuid "81e9d801-6142-5712-9374-dae4591be779")
 	)
 	(symbol
 		(lib_id "pfc_plugin:IPL60R065P7")
@@ -7916,7 +7910,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e5e3429c-8329-5ae7-b98c-d718b0cfcf90")
+		(uuid "05485654-327b-5a94-8d09-5b2fff9d6080")
 	)
 	(wire
 		(pts
@@ -7926,7 +7920,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b5c40ee8-6ba7-588d-bbcf-5bad120d034a")
+		(uuid "e5e3429c-8329-5ae7-b98c-d718b0cfcf90")
 	)
 	(wire
 		(pts
@@ -7936,7 +7930,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "36ccab8d-cfd9-5412-b4ed-7b8ac3b44d1b")
+		(uuid "b5c40ee8-6ba7-588d-bbcf-5bad120d034a")
 	)
 	(global_label "G42"
 		(shape passive)
@@ -7948,7 +7942,7 @@
 			)
 			(justify right)
 		)
-		(uuid "3a3746d2-c0f8-530c-8f4d-ce961f6020b8")
+		(uuid "36ccab8d-cfd9-5412-b4ed-7b8ac3b44d1b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 66.04 69.85 0)
 			(effects
@@ -7968,7 +7962,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "afeec322-3dd6-52a1-ae0f-0c51b813abe9")
+		(uuid "3a3746d2-c0f8-530c-8f4d-ce961f6020b8")
 	)
 	(wire
 		(pts
@@ -7978,13 +7972,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "1fc437ef-4142-52d0-a37f-d0e89be2900f")
+		(uuid "afeec322-3dd6-52a1-ae0f-0c51b813abe9")
 	)
 	(junction
 		(at 78.74 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "f0ded212-2971-58c1-8346-a26648d8cb8f")
+		(uuid "1fc437ef-4142-52d0-a37f-d0e89be2900f")
 	)
 	(symbol
 		(lib_id "pfc_plugin:DC+")
@@ -8124,13 +8118,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e30b3e67-575b-5572-ae5b-4e3c82429042")
+		(uuid "f0ded212-2971-58c1-8346-a26648d8cb8f")
 	)
 	(junction
 		(at 78.74 55.88)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "e7895612-dbf8-5047-9c0d-2cf8131ca180")
+		(uuid "e30b3e67-575b-5572-ae5b-4e3c82429042")
 	)
 	(global_label "AC2"
 		(shape passive)
@@ -8142,7 +8136,7 @@
 			)
 			(justify left)
 		)
-		(uuid "6dcb7189-cc65-53de-8557-cbe942fcc33e")
+		(uuid "e7895612-dbf8-5047-9c0d-2cf8131ca180")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 91.44 55.88 0)
 			(effects
@@ -8163,7 +8157,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8c305e19-a71a-567d-98be-1c4d8f77efb8")
+		(uuid "6dcb7189-cc65-53de-8557-cbe942fcc33e")
 	)
 	(text "Flying capacitors 3 x 220 nF each: about 11.5 V pp ripple at 300 kHz, 540 W. D1, D2 and the snubbers R1-R3 / C11-C13 are places only (not fitted)."
 		(exclude_from_sim no)
@@ -8174,7 +8168,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "bae7bd01-04fb-5341-9c21-c554418fe29f")
+		(uuid "8c305e19-a71a-567d-98be-1c4d8f77efb8")
 	)
 	(text "R116-R326: 47k across every FET. With the gates off they charge CF1 and CF2 to 2/3 and 1/3 of DC+ (needed at power-up: 161 V highest FET voltage)."
 		(exclude_from_sim no)
@@ -8185,7 +8179,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "100055a1-a0b0-53dd-9a36-8fbe9f771fdc")
+		(uuid "bae7bd01-04fb-5341-9c21-c554418fe29f")
 	)
 	(text "While switching they balance only slowly (30 ms); the duty trim from VCF1 / VCF2 stays necessary."
 		(exclude_from_sim no)
@@ -8196,7 +8190,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ed12839e-c768-554b-9405-53d35bcc8039")
+		(uuid "100055a1-a0b0-53dd-9a36-8fbe9f771fdc")
 	)
 	(text "U1 sees +66 mV/A for current from AC1 to the switch node, zero at 1.65 V. Its own fault level is 10.8 A (VOC / VCC = 0.108); the 7 A limit is on sheet 7."
 		(exclude_from_sim no)
@@ -8207,7 +8201,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f546958b-8661-5d93-99d7-f188a7547433")
+		(uuid "ed12839e-c768-554b-9405-53d35bcc8039")
 	)
 	(text "R6 / C16: the sensor allows at most 220 pF at its output and at least 50k."
 		(exclude_from_sim no)
@@ -8218,7 +8212,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f643c2e6-115b-50cf-8a83-aa5d62056f25")
+		(uuid "f546958b-8661-5d93-99d7-f188a7547433")
 	)
 	(embedded_fonts no)
 )

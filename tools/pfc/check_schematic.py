@@ -38,8 +38,10 @@ gate_src = {"11": "C1P", "21": "C2P", "31": "SW", "32": "C2N", "22": "C1N", "12"
 drain = {"11": "DC+", "21": "C1P", "31": "C2P", "32": "SW", "22": "C2N", "12": "C1N"}
 for c, s in gate_src.items():
     put(f"G{c}", f"Q{c}.1 R{c}1.* R{c}2.* R{c}3.*")
-    put(drain[c], f"Q{c}.3 Q{c}.5 R{c}6.*")
-    put(s, f"Q{c}.2 Q{c}.4 Q{c}.6 Q{c}.7 R{c}3.* R{c}6.* DRV{c}.5 C{c}3.* C{c}4.*")
+    put(drain[c], f"Q{c}.3 Q{c}.5")
+    put("BAL3" if drain[c] == "SW" else drain[c], f"R{c}6.*")                      # R316 and R326 in series across CF2, no joint with SW (owner 2026-12-29)
+    put("BAL3" if s == "SW" else s, f"R{c}6.*")
+    put(s, f"Q{c}.2 Q{c}.4 Q{c}.6 Q{c}.7 R{c}3.* DRV{c}.5 C{c}3.* C{c}4.*")
     put(f"on{c}", f"DRV{c}.7 R{c}1.*")
     put(f"off{c}", f"DRV{c}.6 R{c}2.*")
     put(f"PFC_PWM{c[0]}{'HL'[int(c[1]) - 1]}", f"R{c}4.* R{c}5.*")

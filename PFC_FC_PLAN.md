@@ -142,6 +142,9 @@ EPC91107 divider values:
 | 56k | 165 / 170 V | 1.0 W | 0.16 / 0.32 W |
 | 100k | 193 / 198 V (rating 200 V) | 0.5 W | 0.09 / 0.18 W |
 
+- **R316 and R326 are in series across CF2, without a joint with SW** (net BAL3, owner 2026-12-29); the other four stay one across each FET. Highest FET voltage at power-up, 253 V: 155 V with 0.66 µF,
+  161 V with 0.73 µF, as before; the two inner FETs see 141 V instead of 115 V. Switching without the trim, the cells move by 1–3 V. It saves 0.2 W.
+  **The joint with C1P must stay:** without it the outer FETs reach 195 V with 0.66 µF and 200 V with 0.73 µF (rating 200 V).
 - While switching, the resistors give a balancing current of (difference of two neighbouring cell voltages) / R, at any duty.
   With 47k that is slow (10 and 31 ms) and weak against timing errors: 540 W with 8 ns driver errors and no trim deviates
   15 V with or without them. **They support the duty trim, they do not replace it.**
